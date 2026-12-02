@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ASKL Piano Tiles 3D Neon - Melodic Remaster Edition</title>
+<title>ASKL Piano Tiles - True Acoustic & Full Arrangement</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+KR:wght@400;700&display=swap');
 
@@ -15,7 +15,7 @@
   }
 
   body {
-    background: radial-gradient(circle at center, #141829 0%, #070911 100%);
+    background: radial-gradient(circle at center, #131726 0%, #06080f 100%);
     color: #fff;
     font-family: 'Noto Sans KR', sans-serif;
     display: flex;
@@ -30,10 +30,10 @@
     width: 440px;
     height: 92vh;
     max-height: 820px;
-    background: rgba(16, 20, 36, 0.92);
-    border: 2px solid rgba(0, 240, 255, 0.3);
+    background: rgba(15, 19, 34, 0.96);
+    border: 2px solid rgba(0, 240, 255, 0.35);
     border-radius: 16px;
-    box-shadow: 0 0 40px rgba(0, 240, 255, 0.15), inset 0 0 20px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 0 40px rgba(0, 240, 255, 0.14), inset 0 0 24px rgba(0, 0, 0, 0.85);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -41,10 +41,10 @@
   }
 
   #game-wrapper.hard-mode {
-    width: 680px;
+    width: 740px;
     max-width: 96vw;
-    border-color: rgba(255, 42, 133, 0.45);
-    box-shadow: 0 0 45px rgba(255, 42, 133, 0.2), inset 0 0 20px rgba(0, 0, 0, 0.8);
+    border-color: rgba(255, 42, 133, 0.55);
+    box-shadow: 0 0 45px rgba(255, 42, 133, 0.2), inset 0 0 24px rgba(0, 0, 0, 0.85);
   }
 
   canvas {
@@ -66,9 +66,7 @@
     z-index: 5;
   }
 
-  .score-box {
-    text-align: left;
-  }
+  .score-box { text-align: left; }
 
   .label {
     font-family: 'Orbitron', sans-serif;
@@ -82,7 +80,7 @@
     font-size: 28px;
     font-weight: 900;
     color: #00f0ff;
-    text-shadow: 0 0 12px rgba(0, 240, 255, 0.7);
+    text-shadow: 0 0 12px rgba(0, 240, 255, 0.65);
   }
 
   #lives {
@@ -115,19 +113,16 @@
   #exit-btn:hover {
     background: rgba(255, 42, 133, 0.45);
     color: #fff;
-    box-shadow: 0 0 10px rgba(255, 42, 133, 0.5);
   }
 
-  .combo-box {
-    text-align: right;
-  }
+  .combo-box { text-align: right; }
 
   #combo {
     font-family: 'Orbitron', sans-serif;
     font-size: 24px;
     font-weight: 700;
     color: #ff2a85;
-    text-shadow: 0 0 12px rgba(255, 42, 133, 0.7);
+    text-shadow: 0 0 12px rgba(255, 42, 133, 0.65);
     transition: transform 0.08s ease;
   }
 
@@ -146,13 +141,13 @@
     height: 100%;
     background: linear-gradient(90deg, #00f0ff, #ff2a85);
     box-shadow: 0 0 8px #00f0ff;
-    transition: width 0.15s ease;
+    transition: width 0.12s ease;
   }
 
   .overlay {
     position: absolute;
     inset: 0;
-    background: rgba(8, 10, 20, 0.94);
+    background: rgba(8, 10, 20, 0.96);
     backdrop-filter: blur(8px);
     display: flex;
     flex-direction: column;
@@ -183,7 +178,7 @@
     color: #a0aec0;
     font-size: 12px;
     margin-bottom: 10px;
-    line-height: 1.4;
+    line-height: 1.45;
   }
 
   .toggle-row {
@@ -191,7 +186,7 @@
     flex-direction: column;
     gap: 6px;
     width: 100%;
-    max-width: 390px;
+    max-width: 410px;
     margin-bottom: 10px;
   }
 
@@ -237,17 +232,14 @@
     flex-direction: column;
     gap: 6px;
     width: 100%;
-    max-width: 390px;
+    max-width: 410px;
     max-height: 275px;
     overflow-y: auto;
     padding-right: 4px;
     margin-bottom: 11px;
   }
 
-  .song-select::-webkit-scrollbar {
-    width: 4px;
-  }
-
+  .song-select::-webkit-scrollbar { width: 4px; }
   .song-select::-webkit-scrollbar-thumb {
     background: rgba(0, 240, 255, 0.4);
     border-radius: 4px;
@@ -454,7 +446,7 @@
   <!-- 시작 화면 -->
   <div id="start-screen" class="overlay">
     <h1>ASKL PIANO</h1>
-    <p class="subtitle">원곡 선율 & 8분음표 리듬 정밀 리마스터<br>(<b>MINI / FULL</b> & <b>EASY 4키 / HARD 8키</b>)</p>
+    <p class="subtitle">순수 배음 어쿠스틱 그랜드 음원 · 원곡 정박자 풀 편곡<br>(<b>HARD 8키</b>: 왼손 아르페지오/베이스 + 오른손 화음·옥타브)</p>
 
     <div class="toggle-row">
       <div class="mode-toggle" id="length-toggle">
@@ -462,162 +454,134 @@
         <button class="toggle-btn active" data-len="full">FULL (원곡 풀버전)</button>
       </div>
       <div class="mode-toggle" id="keymode-toggle">
-        <button class="toggle-btn active" data-keymode="easy">EASY (4키 · ASKL)</button>
-        <button class="toggle-btn" data-keymode="hard">HARD (8키 · ASDFJKL;)</button>
+        <button class="toggle-btn active" data-keymode="easy">EASY (4키 · 멜로디 중심)</button>
+        <button class="toggle-btn" data-keymode="hard">HARD (8키 · 양손 화음 풀편곡)</button>
       </div>
     </div>
 
     <div class="song-select" id="song-list">
       <button class="song-btn active" data-song="twinkle" data-diff="VERY EASY">
         <div class="song-info">
-          <span class="song-lv">LV.1 · BPM 92 (C장조 기초 선율)</span>
+          <span class="song-lv">LV.1 · BPM 112 (C장조 주제와 변주)</span>
           <span>작은 별 변주곡 (모차르트)</span>
         </div>
         <span class="diff">VERY EASY</span>
       </button>
       <button class="song-btn" data-song="minuet" data-diff="EASY">
         <div class="song-info">
-          <span class="song-lv">LV.2 · BPM 98 (G장조 8분음표 왈츠)</span>
+          <span class="song-lv">LV.2 · BPM 122 (G장조 3/4 미뉴에트)</span>
           <span>미뉴에트 G장조 (바흐)</span>
         </div>
         <span class="diff">EASY</span>
       </button>
       <button class="song-btn" data-song="ode" data-diff="EASY+">
         <div class="song-info">
-          <span class="song-lv">LV.3 · BPM 102 (D장조 원곡 합창 선율)</span>
+          <span class="song-lv">LV.3 · BPM 124 (D장조 합창 교향곡)</span>
           <span>환희의 송가 (베토벤)</span>
         </div>
         <span class="diff">EASY+</span>
       </button>
-      <button class="song-btn" data-song="avemaria" data-diff="EASY+">
+      <button class="song-btn" data-song="wonderwall" data-diff="NORMAL">
         <div class="song-info">
-          <span class="song-lv">LV.4 · BPM 68 (Bb장조 서정적 명곡)</span>
-          <span>아베 마리아 (슈베르트)</span>
+          <span class="song-lv">LV.4 · BPM 87 (F#m7-A-Esus4-B7sus4 원곡)</span>
+          <span>Wonderwall (Oasis)<span class="new-badge">NEW</span></span>
         </div>
-        <span class="diff">EASY+</span>
+        <span class="diff">NORMAL</span>
+      </button>
+      <button class="song-btn" data-song="closer" data-diff="NORMAL+">
+        <div class="song-info">
+          <span class="song-lv">LV.5 · BPM 95 (Ab장조 Db-Eb-Fm-Eb 리프)</span>
+          <span>Closer (The Chainsmokers)<span class="new-badge">NEW</span></span>
+        </div>
+        <span class="diff">NORMAL+</span>
       </button>
       <button class="song-btn" data-song="chopsticks" data-diff="NORMAL">
         <div class="song-info">
-          <span class="song-lv">LV.5 · BPM 108 (C장조 경쾌한 화음 변주)</span>
-          <span>젓가락 행진곡 (원곡 악보)</span>
+          <span class="song-lv">LV.6 · BPM 138 (C장조 경쾌한 원곡 템포)</span>
+          <span>젓가락 행진곡 (원곡 풀버전)</span>
         </div>
         <span class="diff">NORMAL</span>
       </button>
       <button class="song-btn" data-song="river" data-diff="NORMAL+">
         <div class="song-info">
-          <span class="song-lv">LV.6 · BPM 72 (A장조 서정적 원곡 선율)</span>
+          <span class="song-lv">LV.7 · BPM 78 (A장조 원곡 전곡 구성)</span>
           <span>River Flows in You (이루마)</span>
         </div>
         <span class="diff">NORMAL+</span>
       </button>
       <button class="song-btn" data-song="merrygoround" data-diff="NORMAL+">
         <div class="song-info">
-          <span class="song-lv">LV.7 · BPM 106 (Gm 왈츠 메인 테마)</span>
+          <span class="song-lv">LV.8 · BPM 136 (Gm 왈츠 전곡 편곡)</span>
           <span>인생의 회전목마 (하울 OST)</span>
         </div>
         <span class="diff">NORMAL+</span>
       </button>
-      <button class="song-btn" data-song="catdance" data-diff="NORMAL+">
+      <button class="song-btn" data-song="pianoman" data-diff="HARD">
         <div class="song-info">
-          <span class="song-lv">LV.8 · BPM 102 (F#장조 스윙 리듬)</span>
-          <span>고양이 춤 (프랭크 밀스)</span>
+          <span class="song-lv">LV.9 · BPM 178 (C장조 3/4 왈츠 & 하모니카)</span>
+          <span>Piano Man (Billy Joel)</span>
         </div>
-        <span class="diff">NORMAL+</span>
+        <span class="diff">HARD</span>
       </button>
       <button class="song-btn" data-song="summer" data-diff="HARD">
         <div class="song-info">
-          <span class="song-lv">LV.9 · BPM 106 (D장조 원곡 선율 완전 복원)</span>
-          <span>Summer (히사이시 조)<span class="new-badge">REWORK</span></span>
+          <span class="song-lv">LV.10 · BPM 136 (D장조 원곡 악보 재편곡)</span>
+          <span>Summer (히사이시 조)</span>
         </div>
         <span class="diff">HARD</span>
       </button>
       <button class="song-btn" data-song="kissrain" data-diff="HARD">
         <div class="song-info">
-          <span class="song-lv">LV.10 · BPM 74 (Bb장조 빗방울 멜로디)</span>
+          <span class="song-lv">LV.11 · BPM 80 (Bb장조 원곡 풀버전)</span>
           <span>Kiss the Rain (이루마)</span>
         </div>
         <span class="diff">HARD</span>
       </button>
       <button class="song-btn" data-song="nocturne" data-diff="HARD+">
         <div class="song-info">
-          <span class="song-lv">LV.11 · BPM 64 (Eb장조 야상곡 주선율)</span>
+          <span class="song-lv">LV.12 · BPM 72 (Eb장조 야상곡 풀버전)</span>
           <span>녹턴 Op.9 No.2 (쇼팽)</span>
         </div>
         <span class="diff">HARD+</span>
       </button>
       <button class="song-btn" data-song="elise" data-diff="HARD+">
         <div class="song-info">
-          <span class="song-lv">LV.12 · BPM 102 (Am 원곡 선율 & 중간부)</span>
+          <span class="song-lv">LV.13 · BPM 130 (Am 원곡 템포 풀버전)</span>
           <span>엘리제를 위하여 (베토벤)</span>
-        </div>
-        <span class="diff">HARD+</span>
-      </button>
-      <button class="song-btn" data-song="pianoman" data-diff="HARD+">
-        <div class="song-info">
-          <span class="song-lv">LV.13 · BPM 110 (C장조 멜로디 & 화음 교차)</span>
-          <span>Piano Man (빌리 조엘)<span class="new-badge">REWORK</span></span>
         </div>
         <span class="diff">HARD+</span>
       </button>
       <button class="song-btn" data-song="pirates" data-diff="EXPERT">
         <div class="song-info">
-          <span class="song-lv">LV.14 · BPM 112 (Dm 웅장한 메인 테마)</span>
+          <span class="song-lv">LV.14 · BPM 142 (Dm 원곡 질주 템포)</span>
           <span>캐리비안의 해적 (He's a Pirate)</span>
-        </div>
-        <span class="diff">EXPERT</span>
-      </button>
-      <button class="song-btn" data-song="flyingpetals" data-diff="EXPERT">
-        <div class="song-info">
-          <span class="song-lv">LV.15 · BPM 108 (C장조 맑은 꽃날 테마)</span>
-          <span>Flying Petals (꽃날)</span>
-        </div>
-        <span class="diff">EXPERT</span>
-      </button>
-      <button class="song-btn" data-song="hungarian" data-diff="EXPERT">
-        <div class="song-info">
-          <span class="song-lv">LV.16 · BPM 106 (F#m 집시 춤곡 리듬)</span>
-          <span>헝가리 무곡 5번 (브람스)</span>
         </div>
         <span class="diff">EXPERT</span>
       </button>
       <button class="song-btn" data-song="canon" data-diff="EXPERT">
         <div class="song-info">
-          <span class="song-lv">LV.17 · BPM 84 (D장조 8분음표 변주)</span>
+          <span class="song-lv">LV.15 · BPM 98 (D장조 변주 풀버전)</span>
           <span>캐논 변주곡 (파헬벨)</span>
         </div>
         <span class="diff">EXPERT</span>
       </button>
       <button class="song-btn" data-song="turkish" data-diff="MASTER">
         <div class="song-info">
-          <span class="song-lv">LV.18 · BPM 106 (Am 행진 선율)</span>
+          <span class="song-lv">LV.16 · BPM 140 (Am 원곡 행진 템포)</span>
           <span>터키 행진곡 (모차르트)</span>
-        </div>
-        <span class="diff">MASTER</span>
-      </button>
-      <button class="song-btn" data-song="campanella" data-diff="MASTER">
-        <div class="song-info">
-          <span class="song-lv">LV.19 · BPM 102 (G#m 종소리 테마)</span>
-          <span>라 캄파넬라 (리스트)<span class="new-badge">REWORK</span></span>
-        </div>
-        <span class="diff">MASTER</span>
-      </button>
-      <button class="song-btn" data-song="impromptu" data-diff="MASTER">
-        <div class="song-info">
-          <span class="song-lv">LV.20 · BPM 104 (C#m 선율 아르페지오)</span>
-          <span>즉흥환상곡 (쇼팽)</span>
         </div>
         <span class="diff">MASTER</span>
       </button>
       <button class="song-btn" data-song="moonlight" data-diff="MASTER">
         <div class="song-info">
-          <span class="song-lv">LV.21 · BPM 106 (C#m 3악장 아르페지오)</span>
-          <span>월광 소나타 3악장 (베토벤)<span class="new-badge">REWORK</span></span>
+          <span class="song-lv">LV.17 · BPM 138 (C#m 3악장 원곡 템포)</span>
+          <span>월광 소나타 3악장 (베토벤)</span>
         </div>
         <span class="diff">MASTER</span>
       </button>
       <button class="song-btn" data-song="bumblebee" data-diff="MASTER">
         <div class="song-info">
-          <span class="song-lv">LV.22 · BPM 108 (Am 반음계 클리어 리듬)</span>
+          <span class="song-lv">LV.18 · BPM 148 (Am 반음계 질주)</span>
           <span>왕벌의 비행 (림스키코르사코프)</span>
         </div>
         <span class="diff">MASTER</span>
@@ -664,682 +628,756 @@
   window.addEventListener('resize', resizeCanvas);
 
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  let audioCtx;
+  let audioCtx = null;
+  let masterCompressor = null;
 
   const NOTE_FREQS = {
-    'C2': 65.41, 'D2': 73.42, 'D#2': 77.78, 'Eb2': 77.78, 'E2': 82.41, 'F2': 87.31, 'F#2': 92.50, 'G2': 98.00, 'G#2': 103.83, 'Ab2': 103.83, 'A2': 110.00, 'Bb2': 116.54, 'B2': 123.47,
-    'C3': 130.81, 'C#3': 138.59, 'Db3': 138.59, 'D3': 146.83, 'D#3': 155.56, 'Eb3': 155.56, 'E3': 164.81, 'F3': 174.61, 'F#3': 185.00, 'G3': 196.00, 'G#3': 207.65, 'Ab3': 207.65, 'A3': 220.00, 'A#3': 233.08, 'Bb3': 233.08, 'B3': 246.94,
-    'C4': 261.63, 'C#4': 277.18, 'Db4': 277.18, 'D4': 293.66, 'D#4': 311.13, 'Eb4': 311.13, 'E4': 329.63, 'F4': 349.23, 'F#4': 369.99, 'G4': 392.00, 'G#4': 415.30, 'Ab4': 415.30, 'A4': 440.00, 'A#4': 466.16, 'Bb4': 466.16, 'B4': 493.88,
-    'C5': 523.25, 'C#5': 554.37, 'Db5': 554.37, 'D5': 587.33, 'D#5': 622.25, 'Eb5': 622.25, 'E5': 659.25, 'F5': 698.46, 'F#5': 739.99, 'G5': 783.99, 'G#5': 830.61, 'Ab5': 830.61, 'A5': 880.00, 'A#5': 932.33, 'Bb5': 932.33, 'B5': 987.77,
-    'C6': 1046.50, 'C#6': 1108.73, 'Db6': 1108.73, 'D6': 1174.66, 'D#6': 1244.51, 'Eb6': 1244.51, 'E6': 1318.51, 'F6': 1396.91, 'F#6': 1479.98, 'G6': 1567.98, 'G#6': 1661.22, 'Ab6': 1661.22, 'A6': 1760.00, 'Bb6': 1864.66, 'B6': 1975.53,
+    'E1': 41.20, 'F1': 43.65, 'F#1': 46.25, 'G1': 49.00, 'G#1': 51.91, 'Ab1': 51.91, 'A1': 55.00, 'A#1': 58.27, 'Bb1': 58.27, 'B1': 61.74,
+    'C2': 65.41, 'C#2': 69.30, 'Db2': 69.30, 'D2': 73.42, 'D#2': 77.78, 'Eb2': 77.78, 'E2': 82.41, 'F2': 87.31, 'F#2': 92.50, 'Gb2': 92.50, 'G2': 98.00, 'G#2': 103.83, 'Ab2': 103.83, 'A2': 110.00, 'A#2': 116.54, 'Bb2': 116.54, 'B2': 123.47,
+    'C3': 130.81, 'C#3': 138.59, 'Db3': 138.59, 'D3': 146.83, 'D#3': 155.56, 'Eb3': 155.56, 'E3': 164.81, 'F3': 174.61, 'F#3': 185.00, 'Gb3': 185.00, 'G3': 196.00, 'G#3': 207.65, 'Ab3': 207.65, 'A3': 220.00, 'A#3': 233.08, 'Bb3': 233.08, 'B3': 246.94,
+    'C4': 261.63, 'C#4': 277.18, 'Db4': 277.18, 'D4': 293.66, 'D#4': 311.13, 'Eb4': 311.13, 'E4': 329.63, 'F4': 349.23, 'F#4': 369.99, 'Gb4': 369.99, 'G4': 392.00, 'G#4': 415.30, 'Ab4': 415.30, 'A4': 440.00, 'A#4': 466.16, 'Bb4': 466.16, 'B4': 493.88,
+    'C5': 523.25, 'C#5': 554.37, 'Db5': 554.37, 'D5': 587.33, 'D#5': 622.25, 'Eb5': 622.25, 'E5': 659.25, 'F5': 698.46, 'F#5': 739.99, 'Gb5': 739.99, 'G5': 783.99, 'G#5': 830.61, 'Ab5': 830.61, 'A5': 880.00, 'A#5': 932.33, 'Bb5': 932.33, 'B5': 987.77,
+    'C6': 1046.50, 'C#6': 1108.73, 'Db6': 1108.73, 'D6': 1174.66, 'D#6': 1244.51, 'Eb6': 1244.51, 'E6': 1318.51, 'F6': 1396.91, 'F#6': 1479.98, 'Gb6': 1479.98, 'G6': 1567.98, 'G#6': 1661.22, 'Ab6': 1661.22, 'A6': 1760.00, 'Bb6': 1864.66, 'B6': 1975.53,
     'C7': 2093.00
   };
 
-  function playSingleFreq(freq, holdDurationSec = 0, volumeScale = 1.0) {
+  // 순수 배음 가산 합성 기반 어쿠스틱 그랜드 피아노 엔진 (화이트노이즈/전자파형 완전히 제거)
+  function initPianoEngine() {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (masterCompressor) return;
+
+    masterCompressor = audioCtx.createDynamicsCompressor();
+    masterCompressor.threshold.setValueAtTime(-16, audioCtx.currentTime);
+    masterCompressor.knee.setValueAtTime(24, audioCtx.currentTime);
+    masterCompressor.ratio.setValueAtTime(4, audioCtx.currentTime);
+    masterCompressor.attack.setValueAtTime(0.01, audioCtx.currentTime);
+    masterCompressor.release.setValueAtTime(0.35, audioCtx.currentTime);
+    masterCompressor.connect(audioCtx.destination);
+  }
+
+  function playAcousticPianoKey(freq, holdDurationSec = 0, gainScale = 1.0) {
     const now = audioCtx.currentTime;
     const isHold = holdDurationSec > 0;
+    const decayTime = isHold ? Math.max(2.6, holdDurationSec + 1.2) : 1.65;
 
-    const osc1 = audioCtx.createOscillator();
-    const osc2 = audioCtx.createOscillator();
-    const osc3 = audioCtx.createOscillator();
+    const keyEnvelope = audioCtx.createGain();
+    keyEnvelope.gain.setValueAtTime(0.0001, now);
+    // 실제 피아노 해머 펠트가 현에 닿는 부드러운 어택 (클릭/노이즈 0%)
+    keyEnvelope.gain.linearRampToValueAtTime(0.46 * gainScale, now + 0.018);
+    keyEnvelope.gain.exponentialRampToValueAtTime((isHold ? 0.28 : 0.16) * gainScale, now + 0.24);
+    keyEnvelope.gain.exponentialRampToValueAtTime(0.0003, now + decayTime);
 
-    osc1.type = freq < 200 ? 'sawtooth' : 'triangle';
-    osc2.type = 'sine';
-    osc3.type = 'sine';
+    // 따뜻한 원목 향판 공명 필터
+    const bodyFilter = audioCtx.createBiquadFilter();
+    bodyFilter.type = 'lowpass';
+    bodyFilter.frequency.setValueAtTime(Math.min(2600, Math.max(680, freq * 3.1)), now);
+    bodyFilter.frequency.exponentialRampToValueAtTime(Math.max(240, freq * 1.15), now + decayTime);
 
-    osc1.frequency.setValueAtTime(freq, now);
-    osc2.frequency.setValueAtTime(freq * 2, now);
-    osc3.frequency.setValueAtTime(freq * 3, now);
+    // 오직 순수 사인파 배음만으로 피아노 현의 울림 합성 (효과음 같은 거친 배음 원천 차단)
+    const harmonics = [
+      { ratio: 1.0,    detune: -1.4, amp: 0.48, decayMult: 1.0 },
+      { ratio: 1.0,    detune: +1.5, amp: 0.48, decayMult: 1.0 },
+      { ratio: 2.0006, detune:  0.0, amp: freq < 260 ? 0.34 : 0.22, decayMult: 0.62 },
+      { ratio: 3.0018, detune:  0.0, amp: freq < 260 ? 0.16 : 0.08, decayMult: 0.42 },
+      { ratio: 4.0035, detune:  0.0, amp: freq < 220 ? 0.07 : 0.02, decayMult: 0.28 }
+    ];
 
-    const filter = audioCtx.createBiquadFilter();
-    filter.type = 'lowpass';
-    const cutoffStart = freq < 200 ? freq * 5.5 : freq * 4.2;
-    const sustainTime = isHold ? Math.max(2.6, holdDurationSec + 1.3) : 1.15;
-    filter.frequency.setValueAtTime(cutoffStart, now);
-    filter.frequency.exponentialRampToValueAtTime(Math.max(180, freq * 1.3), now + sustainTime);
+    harmonics.forEach(h => {
+      if (freq * h.ratio > 7500) return;
+      const osc = audioCtx.createOscillator();
+      const hGain = audioCtx.createGain();
 
-    const g1 = audioCtx.createGain();
-    const g2 = audioCtx.createGain();
-    const g3 = audioCtx.createGain();
-    const masterGain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq * h.ratio, now);
+      if (h.detune !== 0) osc.detune.setValueAtTime(h.detune, now);
 
-    g1.gain.setValueAtTime(freq < 200 ? 0.45 : 0.65, now);
-    g2.gain.setValueAtTime(0.26, now);
-    g3.gain.setValueAtTime(freq > 800 ? 0.04 : 0.10, now);
+      const hDecay = Math.max(0.28, decayTime * h.decayMult);
+      hGain.gain.setValueAtTime(h.amp, now);
+      hGain.gain.exponentialRampToValueAtTime(0.0003, now + hDecay);
 
-    masterGain.gain.setValueAtTime(0.001, now);
-    masterGain.gain.linearRampToValueAtTime(0.55 * volumeScale, now + 0.015);
-    masterGain.gain.exponentialRampToValueAtTime((isHold ? 0.34 : 0.17) * volumeScale, now + 0.22);
-    masterGain.gain.exponentialRampToValueAtTime(0.0008, now + sustainTime);
+      osc.connect(hGain);
+      hGain.connect(bodyFilter);
+      osc.start(now);
+      osc.stop(now + hDecay + 0.05);
+    });
 
-    osc1.connect(g1);
-    osc2.connect(g2);
-    osc3.connect(g3);
+    bodyFilter.connect(keyEnvelope);
+    keyEnvelope.connect(masterCompressor);
 
-    g1.connect(filter);
-    g2.connect(filter);
-    g3.connect(filter);
-    filter.connect(masterGain);
-    masterGain.connect(audioCtx.destination);
-
-    osc1.start(now);
-    osc2.start(now);
-    osc3.start(now);
-    osc1.stop(now + sustainTime + 0.05);
-    osc2.stop(now + sustainTime + 0.05);
-    osc3.stop(now + sustainTime + 0.05);
-
-    return masterGain;
+    return keyEnvelope;
   }
 
   function playPianoNote(noteInput, holdDurationSec = 0) {
-    if (!audioCtx) audioCtx = new AudioCtx();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-
+    initPianoEngine();
     const notes = Array.isArray(noteInput) ? noteInput : [noteInput];
-    const scale = notes.length > 1 ? 0.65 : 1.0;
-    const gains = notes.map(n => playSingleFreq(NOTE_FREQS[n] || 440, holdDurationSec, scale));
+    const scale = notes.length > 1 ? Math.max(0.5, 1 / Math.sqrt(notes.length)) : 1.0;
+    const envelopes = notes.map(n => playAcousticPianoKey(NOTE_FREQS[n] || 440, holdDurationSec, scale));
 
     return {
       stop: () => {
         if (!audioCtx) return;
         const t = audioCtx.currentTime;
-        gains.forEach(g => {
-          g.gain.cancelScheduledValues(t);
-          g.gain.setValueAtTime(Math.max(0.001, g.gain.value), t);
-          g.gain.exponentialRampToValueAtTime(0.0008, t + 0.3);
+        envelopes.forEach(env => {
+          env.gain.cancelScheduledValues(t);
+          env.gain.setValueAtTime(Math.max(0.0008, env.gain.value), t);
+          env.gain.exponentialRampToValueAtTime(0.0003, t + 0.36);
         });
       }
     };
   }
 
   function playMissSound() {
-    if (!audioCtx) audioCtx = new AudioCtx();
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(125, now);
-    osc.frequency.linearRampToValueAtTime(75, now + 0.22);
-    gain.gain.setValueAtTime(0.22, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(now);
-    osc.stop(now + 0.24);
+    initPianoEngine();
+    // 미스 시에도 피아노 건반 저음 2개를 동시에 짚은 묵직한 피아노 소리로 통일
+    playAcousticPianoKey(65.41, 0, 0.42);
+    playAcousticPianoKey(69.30, 0, 0.42);
   }
 
   function getNoteFrequency(noteInput) {
     const notes = Array.isArray(noteInput) ? noteInput : [noteInput];
-    const targetNote = notes[notes.length - 1];
-    return NOTE_FREQS[targetNote] || 440;
+    return NOTE_FREQS[notes[notes.length - 1]] || 440;
   }
 
-  function buildPitchTo8LaneMapper(noteList) {
-    const uniqueFreqs = Array.from(new Set(noteList.map(item => getNoteFrequency(item.n)))).sort((a, b) => a - b);
-    return function mapTo8Lane(noteInput, lastLane, stepIdx) {
-      const freq = getNoteFrequency(noteInput);
-      let lane;
-
-      if (uniqueFreqs.length <= 1) {
-        lane = stepIdx % 8;
-      } else {
-        const rank = uniqueFreqs.indexOf(freq);
-        const norm = rank / (uniqueFreqs.length - 1);
-        lane = Math.min(7, Math.floor(norm * 7.999));
-      }
-
-      if (lane === lastLane) {
-        const shift = (stepIdx % 2 === 0) ? 1 : -1;
-        lane = (lane + shift + 8) % 8;
-      }
-      return lane;
-    };
+  // EASY 4키용: 원곡 박자 그대로, 깔끔한 멜로디 중심
+  function simplifyForEasy(noteList) {
+    return noteList.map(ev => {
+      const raw = ev.rh || ev.n;
+      const single = Array.isArray(raw) ? raw[raw.length - 1] : raw;
+      return { n: single, b: ev.b };
+    });
   }
 
-  // 원곡 음정, 8분음표 리듬, 동일음 연타 제거, 클리어 가능한 속도 밸런스 전면 적용!
+  // HARD 8키용: 왼손(A·S·D·F) 반주와 오른손(J·K·L·;) 화음/옥타브를 양손 악보로 확장
+  function expandForHard(noteList) {
+    const uniqueRhFreqs = Array.from(new Set(
+      noteList.map(ev => getNoteFrequency(ev.rh || ev.n))
+    )).sort((a, b) => a - b);
+
+    const uniqueLhFreqs = Array.from(new Set(
+      noteList.filter(ev => ev.lh).map(ev => getNoteFrequency(ev.lh))
+    )).sort((a, b) => a - b);
+
+    let lastRhLane = -1;
+    let lastLhLane = -1;
+    const groupedEvents = [];
+
+    noteList.forEach((ev, idx) => {
+      const rhNote = ev.rh || ev.n;
+      const rhFreq = getNoteFrequency(rhNote);
+
+      let rhLane = 5;
+      if (uniqueRhFreqs.length > 1) {
+        const rank = uniqueRhFreqs.indexOf(rhFreq);
+        const norm = rank / (uniqueRhFreqs.length - 1);
+        rhLane = 4 + Math.min(3, Math.floor(norm * 3.999));
+      }
+      if (rhLane === lastRhLane) {
+        rhLane = 4 + ((rhLane - 4 + (idx % 2 === 0 ? 1 : 3)) % 4);
+      }
+      lastRhLane = rhLane;
+
+      const pair = [];
+      if (ev.lh) {
+        const lhFreq = getNoteFrequency(ev.lh);
+        let lhLane = 1;
+        if (uniqueLhFreqs.length > 1) {
+          const rank = uniqueLhFreqs.indexOf(lhFreq);
+          const norm = rank / (uniqueLhFreqs.length - 1);
+          lhLane = Math.min(3, Math.floor(norm * 3.999));
+        }
+        if (lhLane === lastLhLane) {
+          lhLane = (lhLane + 1) % 4;
+        }
+        lastLhLane = lhLane;
+
+        pair.push({
+          n: ev.lh,
+          b: ev.lhb || ev.b,
+          lane: lhLane,
+          hand: 'LH',
+          isChordPair: true
+        });
+      }
+
+      pair.push({
+        n: rhNote,
+        b: ev.b,
+        lane: rhLane,
+        hand: 'RH',
+        isChordPair: Boolean(ev.lh)
+      });
+
+      groupedEvents.push({ stepBeat: ev.b, items: pair });
+    });
+
+    return groupedEvents;
+  }
+
+  // 모든 곡 데이터: 원곡 실제 BPM + 인트로~1절~코러스~브릿지~클라이맥스~아웃트로 완곡 풀버전
   const SONGS = {
     twinkle: {
-      bpm: 92,
-      speed: 235,
+      bpm: 112,
+      speed: 280,
       mini: [
-        {n:'C4',b:1},{n:'C4',b:1},{n:'G4',b:1},{n:'G4',b:1},{n:'A4',b:1},{n:'A4',b:1},{n:'G4',b:2},
-        {n:'F4',b:1},{n:'F4',b:1},{n:'E4',b:1},{n:'E4',b:1},{n:'D4',b:1},{n:'D4',b:1},{n:'C4',b:2},
-        {n:'G4',b:1},{n:'G4',b:1},{n:'F4',b:1},{n:'F4',b:1},{n:'E4',b:1},{n:'E4',b:1},{n:'D4',b:2},
-        {n:'C4',b:1},{n:'C4',b:1},{n:'G4',b:1},{n:'G4',b:1},{n:'A4',b:1},{n:'A4',b:1},{n:'G4',b:2},
-        {n:'F4',b:1},{n:'F4',b:1},{n:'E4',b:1},{n:'E4',b:1},{n:'D4',b:1},{n:'D4',b:1},{n:['C3','E4','G4','C5'],b:4}
+        {rh:'C4',lh:['C3','G3'],b:1},{rh:'C4',b:1},{rh:'G4',lh:['E3','C4'],b:1},{rh:'G4',b:1},
+        {rh:'A4',lh:['F3','C4'],b:1},{rh:'A4',b:1},{rh:'G4',lh:['E3','C4'],b:2},
+        {rh:'F4',lh:['D3','B3'],b:1},{rh:'F4',b:1},{rh:'E4',lh:['C3','G3'],b:1},{rh:'E4',b:1},
+        {rh:'D4',lh:['G2','G3'],b:1},{rh:'D4',b:1},{rh:['E4','G4','C5'],lh:['C2','G2','C3'],b:3}
       ],
       full: [
-        {n:'C4',b:1},{n:'C4',b:1},{n:'G4',b:1},{n:'G4',b:1},{n:'A4',b:1},{n:'A4',b:1},{n:'G4',b:2},
-        {n:'F4',b:1},{n:'F4',b:1},{n:'E4',b:1},{n:'E4',b:1},{n:'D4',b:1},{n:'D4',b:1},{n:'C4',b:2},
-        {n:'G4',b:1},{n:'G4',b:1},{n:'F4',b:1},{n:'F4',b:1},{n:'E4',b:1},{n:'E4',b:1},{n:'D4',b:2},
-        {n:'G4',b:1},{n:'G4',b:1},{n:'F4',b:1},{n:'F4',b:1},{n:'E4',b:1},{n:'E4',b:1},{n:'D4',b:2},
-        {n:'C4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'C4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'B4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'B4',b:0.5,sync:true},
-        {n:'A4',b:0.5},{n:'C5',b:0.5,sync:true},{n:'A4',b:0.5},{n:'C5',b:0.5,sync:true},{n:'G4',b:2},
-        {n:'F4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'F4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'E4',b:0.5},{n:'G4',b:0.5,sync:true},{n:'E4',b:0.5},{n:'G4',b:0.5,sync:true},
-        {n:'D4',b:0.5},{n:'F4',b:0.5,sync:true},{n:'D4',b:0.5},{n:'B3',b:0.5,sync:true},{n:'C4',b:2},
-        {n:'C4',b:1},{n:'C4',b:1},{n:'G4',b:1},{n:'G4',b:1},{n:'A4',b:1},{n:'A4',b:1},{n:'G4',b:2},
-        {n:'F4',b:1},{n:'F4',b:1},{n:'E4',b:1},{n:'E4',b:1},{n:'D4',b:1},{n:'D4',b:1},{n:['C3','E4','G4','C5'],b:4}
+        // 1. 주제 (Theme)
+        {rh:'C4',lh:['C3','G3'],b:1},{rh:'C4',b:1},{rh:'G4',lh:['E3','C4'],b:1},{rh:'G4',b:1},
+        {rh:'A4',lh:['F3','C4'],b:1},{rh:'A4',b:1},{rh:'G4',lh:['E3','C4'],b:2},
+        {rh:'F4',lh:['D3','B3'],b:1},{rh:'F4',b:1},{rh:'E4',lh:['C3','G3'],b:1},{rh:'E4',b:1},
+        {rh:'D4',lh:['G2','G3'],b:1},{rh:'D4',b:1},{rh:'C4',lh:['C3','G3'],b:2},
+        {rh:'G4',lh:['E3','C4'],b:1},{rh:'G4',b:1},{rh:'F4',lh:['D3','B3'],b:1},{rh:'F4',b:1},
+        {rh:'E4',lh:['C3','G3'],b:1},{rh:'E4',b:1},{rh:'D4',lh:['G2','G3'],b:2},
+        {rh:'G4',lh:['E3','C4'],b:1},{rh:'G4',b:1},{rh:'F4',lh:['D3','B3'],b:1},{rh:'F4',b:1},
+        {rh:'E4',lh:['C3','G3'],b:1},{rh:'E4',b:1},{rh:'D4',lh:['G2','G3'],b:2},
+        {rh:'C4',lh:['C3','G3'],b:1},{rh:'C4',b:1},{rh:'G4',lh:['E3','C4'],b:1},{rh:'G4',b:1},
+        {rh:'A4',lh:['F3','C4'],b:1},{rh:'A4',b:1},{rh:'G4',lh:['E3','C4'],b:2},
+        {rh:'F4',lh:['D3','B3'],b:1},{rh:'F4',b:1},{rh:'E4',lh:['C3','G3'],b:1},{rh:'E4',b:1},
+        {rh:'D4',lh:['G2','G3'],b:1},{rh:'D4',b:1},{rh:'C4',lh:['C3','G3'],b:2},
+        // 2. 제1변주 (모차르트 8분음표 스케일 변주)
+        {rh:'C4',lh:['C3','E3'],b:0.5},{rh:'D4',b:0.5},{rh:'E4',b:0.5},{rh:'C4',b:0.5},
+        {rh:'G4',lh:['E3','G3'],b:0.5},{rh:'A4',b:0.5},{rh:'B4',b:0.5},{rh:'G4',b:0.5},
+        {rh:'A4',lh:['F3','A3'],b:0.5},{rh:'B4',b:0.5},{rh:'C5',b:0.5},{rh:'A4',b:0.5},{rh:'G4',lh:['E3','C4'],b:2},
+        {rh:'F4',lh:['D3','F3'],b:0.5},{rh:'G4',b:0.5},{rh:'A4',b:0.5},{rh:'F4',b:0.5},
+        {rh:'E4',lh:['C3','E3'],b:0.5},{rh:'F4',b:0.5},{rh:'G4',b:0.5},{rh:'E4',b:0.5},
+        {rh:'D4',lh:['G2','B2'],b:0.5},{rh:'E4',b:0.5},{rh:'F4',b:0.5},{rh:'D4',b:0.5},{rh:'C4',lh:['C3','G3'],b:2},
+        // 3. 피날레 옥타브 화음
+        {rh:['C4','C5'],lh:['C2','G2','C3'],b:1},{rh:['C4','C5'],b:1},{rh:['G4','G5'],lh:['E2','C3','G3'],b:1},{rh:['G4','G5'],b:1},
+        {rh:['A4','A5'],lh:['F2','C3','A3'],b:1},{rh:['A4','A5'],b:1},{rh:['G4','G5'],lh:['E2','C3','G3'],b:2},
+        {rh:['F4','F5'],lh:['D2','B2','F3'],b:1},{rh:['F4','F5'],b:1},{rh:['E4','E5'],lh:['C2','G2','E3'],b:1},{rh:['E4','E5'],b:1},
+        {rh:['D4','D5'],lh:['G1','D2','G2'],b:1},{rh:['B3','B4'],b:1},{rh:['E4','G4','C5'],lh:['C2','G2','C3'],b:4}
       ]
     },
     minuet: {
-      bpm: 98,
-      speed: 250,
+      bpm: 122,
+      speed: 285,
       mini: [
-        {n:'D5',b:1},{n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'B4',b:0.5},{n:'C5',b:0.5,sync:true},
-        {n:'D5',b:1},{n:'G4',b:1},{n:['B3','G4'],b:1},
-        {n:'E5',b:1},{n:'C5',b:0.5},{n:'D5',b:0.5,sync:true},{n:'E5',b:0.5},{n:'F#5',b:0.5,sync:true},
-        {n:'G5',b:1},{n:'G4',b:1},{n:['B3','G4'],b:1},
-        {n:'C5',b:1},{n:'D5',b:0.5},{n:'C5',b:0.5,sync:true},{n:'B4',b:0.5},{n:'A4',b:0.5,sync:true},
-        {n:'B4',b:1},{n:'C5',b:0.5},{n:'B4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'G4',b:0.5,sync:true},
-        {n:'F#4',b:1},{n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'B4',b:0.5},{n:'G4',b:0.5,sync:true},
-        {n:['G2','B3','D4','G4'],b:4}
+        {rh:'D5',lh:['G2','B3','D4'],b:1},{rh:'G4',b:0.5},{rh:'A4',b:0.5},{rh:'B4',b:0.5},{rh:'C5',b:0.5},
+        {rh:'D5',lh:['G2','B3'],b:1},{rh:'G4',b:1},{rh:'G4',lh:['B2','D4'],b:1},
+        {rh:'E5',lh:['C3','E4','G4'],b:1},{rh:'C5',b:0.5},{rh:'D5',b:0.5},{rh:'E5',b:0.5},{rh:'F#5',b:0.5},
+        {rh:'G5',lh:['G2','B3','D4'],b:1},{rh:'G4',b:1},{rh:'G4',b:1},
+        {rh:['B3','D4','G4'],lh:['G2','D3','G3'],b:3}
       ],
       full: [
-        {n:'D5',b:1},{n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'B4',b:0.5},{n:'C5',b:0.5,sync:true},
-        {n:'D5',b:1},{n:'G4',b:1},{n:['B3','G4'],b:1},
-        {n:'E5',b:1},{n:'C5',b:0.5},{n:'D5',b:0.5,sync:true},{n:'E5',b:0.5},{n:'F#5',b:0.5,sync:true},
-        {n:'G5',b:1},{n:'G4',b:1},{n:['B3','G4'],b:1},
-        {n:'C5',b:1},{n:'D5',b:0.5},{n:'C5',b:0.5,sync:true},{n:'B4',b:0.5},{n:'A4',b:0.5,sync:true},
-        {n:'B4',b:1},{n:'C5',b:0.5},{n:'B4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'G4',b:0.5,sync:true},
-        {n:'F#4',b:1},{n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'B4',b:0.5},{n:'G4',b:0.5,sync:true},
-        {n:'B4',b:1},{n:'A4',b:2},
-        {n:'B5',b:1},{n:'G5',b:0.5},{n:'A5',b:0.5,sync:true},{n:'B5',b:0.5},{n:'G5',b:0.5,sync:true},
-        {n:'A5',b:1},{n:'D5',b:0.5},{n:'E5',b:0.5,sync:true},{n:'F#5',b:0.5},{n:'D5',b:0.5,sync:true},
-        {n:'G5',b:1},{n:'E5',b:0.5},{n:'F#5',b:0.5,sync:true},{n:'G5',b:0.5},{n:'D5',b:0.5,sync:true},
-        {n:'C#5',b:1},{n:'B4',b:0.5},{n:'C#5',b:0.5,sync:true},{n:'A4',b:1},
-        {n:'A4',b:0.5},{n:'B4',b:0.5,sync:true},{n:'C#5',b:0.5},{n:'D5',b:0.5,sync:true},{n:'E5',b:0.5},{n:'F#5',b:0.5,sync:true},
-        {n:'G5',b:1},{n:'F#5',b:1},{n:'E5',b:1},
-        {n:'F#5',b:1},{n:'A4',b:1},{n:'C#5',b:1},
-        {n:['G2','B3','D4','G4'],b:4}
+        // A파트 (2회 반복 구조)
+        {rh:'D5',lh:['G2','B3','D4'],b:1},{rh:'G4',b:0.5},{rh:'A4',b:0.5},{rh:'B4',b:0.5},{rh:'C5',b:0.5},
+        {rh:'D5',lh:['G2','B3'],b:1},{rh:'G4',b:1},{rh:'G4',lh:['B2','D4'],b:1},
+        {rh:'E5',lh:['C3','E4','G4'],b:1},{rh:'C5',b:0.5},{rh:'D5',b:0.5},{rh:'E5',b:0.5},{rh:'F#5',b:0.5},
+        {rh:'G5',lh:['G2','B3','D4'],b:1},{rh:'G4',b:1},{rh:'G4',b:1},
+        {rh:'C5',lh:['A2','E4'],b:1},{rh:'D5',b:0.5},{rh:'C5',b:0.5},{rh:'B4',b:0.5},{rh:'A4',b:0.5},
+        {rh:'B4',lh:['G2','D4'],b:1},{rh:'C5',b:0.5},{rh:'B4',b:0.5},{rh:'A4',b:0.5},{rh:'G4',b:0.5},
+        {rh:'F#4',lh:['D2','A3','D4'],b:1},{rh:'G4',b:0.5},{rh:'A4',b:0.5},{rh:'B4',b:0.5},{rh:'G4',b:0.5},
+        {rh:'B4',lh:['D3','F#4'],b:1},{rh:'A4',b:2},
+        // A' 종지
+        {rh:'D5',lh:['G2','B3','D4'],b:1},{rh:'G4',b:0.5},{rh:'A4',b:0.5},{rh:'B4',b:0.5},{rh:'C5',b:0.5},
+        {rh:'D5',lh:['G2','B3'],b:1},{rh:'G4',b:1},{rh:'G4',lh:['B2','D4'],b:1},
+        {rh:'E5',lh:['C3','E4','G4'],b:1},{rh:'C5',b:0.5},{rh:'D5',b:0.5},{rh:'E5',b:0.5},{rh:'F#5',b:0.5},
+        {rh:'G5',lh:['G2','B3','D4'],b:1},{rh:'G4',b:1},{rh:'G4',b:1},
+        {rh:'C5',lh:['A2','E4'],b:1},{rh:'D5',b:0.5},{rh:'C5',b:0.5},{rh:'B4',b:0.5},{rh:'A4',b:0.5},
+        {rh:'B4',lh:['G2','D4'],b:1},{rh:'C5',b:0.5},{rh:'B4',b:0.5},{rh:'A4',b:0.5},{rh:'G4',b:0.5},
+        {rh:'A4',lh:['D3','F#4'],b:1},{rh:'B4',b:0.5},{rh:'A4',b:0.5},{rh:'G4',b:0.5},{rh:'F#4',b:0.5},{rh:'G4',lh:['G2','D3','G3'],b:3},
+        // B파트
+        {rh:'B5',lh:['G2','D4','G4'],b:1},{rh:'G5',b:0.5},{rh:'A5',b:0.5},{rh:'B5',b:0.5},{rh:'G5',b:0.5},
+        {rh:'A5',lh:['D3','F#4','A4'],b:1},{rh:'D5',b:0.5},{rh:'E5',b:0.5},{rh:'F#5',b:0.5},{rh:'D5',b:0.5},
+        {rh:'G5',lh:['E3','G4','B4'],b:1},{rh:'E5',b:0.5},{rh:'F#5',b:0.5},{rh:'G5',b:0.5},{rh:'D5',b:0.5},
+        {rh:'C#5',lh:['A2','E4','A4'],b:1},{rh:'B4',b:0.5},{rh:'C#5',b:0.5},{rh:'A4',b:1},
+        {rh:'D5',lh:['G2','B3','D4'],b:1},{rh:'C5',b:1},{rh:'B4',b:1},
+        {rh:'A4',lh:['D3','F#4'],b:0.5},{rh:'G4',b:0.5},{rh:'F#4',b:0.5},{rh:'G4',b:0.5},{rh:'A4',b:1},
+        {rh:['B3','D4','G4'],lh:['G2','D3','G3'],b:4}
       ]
     },
     ode: {
-      bpm: 102,
-      speed: 260,
+      bpm: 124,
+      speed: 290,
       mini: [
-        {n:'F#4',b:1},{n:['D3','F#4'],b:1},{n:'G4',b:1},{n:'A4',b:1},{n:['A2','A4'],b:1},{n:'G4',b:1},{n:'F#4',b:1},{n:'E4',b:1},
-        {n:'D4',b:1},{n:['F#3','D4'],b:1},{n:'E4',b:1},{n:'F#4',b:1},{n:'F#4',b:1.5},{n:'E4',b:0.5,sync:true},{n:'E4',b:2},
-        {n:'F#4',b:1},{n:['D3','F#4'],b:1},{n:'G4',b:1},{n:'A4',b:1},{n:['A2','A4'],b:1},{n:'G4',b:1},{n:'F#4',b:1},{n:'E4',b:1},
-        {n:'D4',b:1},{n:['F#3','D4'],b:1},{n:'E4',b:1},{n:'F#4',b:1},{n:'E4',b:1.5},{n:'D4',b:0.5,sync:true},
-        {n:['D3','F#4','A4','D5'],b:4}
+        {rh:'F#4',lh:['D2','A2','D3'],b:1},{rh:'F#4',b:1},{rh:'G4',lh:['A2','E3'],b:1},{rh:'A4',b:1},
+        {rh:'A4',lh:['D2','F#3','A3'],b:1},{rh:'G4',b:1},{rh:'F#4',lh:['A2','E3'],b:1},{rh:'E4',b:1},
+        {rh:'D4',lh:['B2','F#3'],b:1},{rh:'D4',b:1},{rh:'E4',lh:['G2','D3'],b:1},{rh:'F#4',b:1},
+        {rh:'E4',lh:['A2','E3','A3'],b:1.5},{rh:'D4',b:0.5},{rh:['F#4','A4','D5'],lh:['D2','A2','D3'],b:3}
       ],
       full: [
-        {n:'F#4',b:1},{n:['D3','F#4'],b:1},{n:'G4',b:1},{n:'A4',b:1},{n:['A2','A4'],b:1},{n:'G4',b:1},{n:'F#4',b:1},{n:'E4',b:1},
-        {n:'D4',b:1},{n:['F#3','D4'],b:1},{n:'E4',b:1},{n:'F#4',b:1},{n:'F#4',b:1.5},{n:'E4',b:0.5,sync:true},{n:'E4',b:2},
-        {n:'F#4',b:1},{n:['D3','F#4'],b:1},{n:'G4',b:1},{n:'A4',b:1},{n:['A2','A4'],b:1},{n:'G4',b:1},{n:'F#4',b:1},{n:'E4',b:1},
-        {n:'D4',b:1},{n:['F#3','D4'],b:1},{n:'E4',b:1},{n:'F#4',b:1},{n:'E4',b:1.5},{n:'D4',b:0.5,sync:true},{n:'D4',b:2},
-        {n:'E4',b:1},{n:['A2','E4'],b:1},{n:'F#4',b:1},{n:'D4',b:1},{n:'E4',b:1},{n:'F#4',b:0.5},{n:'G4',b:0.5,sync:true},{n:'F#4',b:1},{n:'D4',b:1},
-        {n:'E4',b:1},{n:'F#4',b:0.5},{n:'G4',b:0.5,sync:true},{n:'F#4',b:1},{n:'E4',b:1},{n:'D4',b:1},{n:'E4',b:1},{n:['A2','A3'],b:2},
-        {n:'F#4',b:1},{n:['D3','F#4'],b:1},{n:'G4',b:1},{n:'A4',b:1},{n:['A2','A4'],b:1},{n:'G4',b:1},{n:'F#4',b:1},{n:'E4',b:1},
-        {n:'D4',b:1},{n:['F#3','D4'],b:1},{n:'E4',b:1},{n:'F#4',b:1},{n:'E4',b:1.5},{n:'D4',b:0.5,sync:true},
-        {n:['D3','F#4','A4','D5'],b:4}
+        // 1절
+        {rh:'F#4',lh:['D2','A2','D3'],b:1},{rh:'F#4',b:1},{rh:'G4',lh:['A2','E3'],b:1},{rh:'A4',b:1},
+        {rh:'A4',lh:['D2','F#3','A3'],b:1},{rh:'G4',b:1},{rh:'F#4',lh:['A2','E3'],b:1},{rh:'E4',b:1},
+        {rh:'D4',lh:['B2','F#3'],b:1},{rh:'D4',b:1},{rh:'E4',lh:['G2','D3'],b:1},{rh:'F#4',b:1},
+        {rh:'F#4',lh:['A2','E3'],b:1.5},{rh:'E4',b:0.5},{rh:'E4',b:2},
+        {rh:'F#4',lh:['D2','A2','D3'],b:1},{rh:'F#4',b:1},{rh:'G4',lh:['A2','E3'],b:1},{rh:'A4',b:1},
+        {rh:'A4',lh:['D2','F#3','A3'],b:1},{rh:'G4',b:1},{rh:'F#4',lh:['A2','E3'],b:1},{rh:'E4',b:1},
+        {rh:'D4',lh:['B2','F#3'],b:1},{rh:'D4',b:1},{rh:'E4',lh:['G2','D3'],b:1},{rh:'F#4',b:1},
+        {rh:'E4',lh:['A2','E3','A3'],b:1.5},{rh:'D4',b:0.5},{rh:'D4',b:2},
+        // 브릿지
+        {rh:'E4',lh:['A2','E3','A3'],b:1},{rh:'E4',b:1},{rh:'F#4',lh:['D2','A2'],b:1},{rh:'D4',b:1},
+        {rh:'E4',lh:['A2','E3'],b:1},{rh:'F#4',b:0.5},{rh:'G4',b:0.5},{rh:'F#4',lh:['D2','A2'],b:1},{rh:'D4',b:1},
+        {rh:'E4',lh:['A2','E3'],b:1},{rh:'F#4',b:0.5},{rh:'G4',b:0.5},{rh:'F#4',b:1},{rh:'E4',b:1},
+        {rh:'D4',lh:['G2','D3'],b:1},{rh:'E4',b:1},{rh:'A3',lh:['A2','E3','A3'],b:2},
+        // 합창 클라이맥스
+        {rh:['F#4','F#5'],lh:['D2','A2','D3'],b:1},{rh:['F#4','F#5'],b:1},{rh:['G4','G5'],lh:['A2','E3'],b:1},{rh:['A4','A5'],b:1},
+        {rh:['A4','A5'],lh:['D2','F#3','A3'],b:1},{rh:['G4','G5'],b:1},{rh:['F#4','F#5'],lh:['A2','E3'],b:1},{rh:['E4','E5'],b:1},
+        {rh:['D4','D5'],lh:['B2','F#3'],b:1},{rh:['D4','D5'],b:1},{rh:['E4','E5'],lh:['G2','D3'],b:1},{rh:['F#4','F#5'],b:1},
+        {rh:['E4','E5'],lh:['A2','E3','A3'],b:1.5},{rh:['D4','D5'],b:0.5},{rh:['F#4','A4','D5'],lh:['D2','A2','D3'],b:4}
       ]
     },
-    avemaria: {
-      bpm: 68,
-      speed: 245,
+    wonderwall: {
+      // Oasis - Wonderwall (BPM 87, F#m7 - A - Esus4 - B7sus4 풀버전)
+      bpm: 87,
+      speed: 285,
       mini: [
-        {n:['Bb2','Bb4'],b:2},{n:'A4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'Bb4',b:0.5},
-        {n:['C3','C5'],b:2},{n:'Bb4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'F4',b:1},
-        {n:['Eb3','G4'],b:1.5},{n:'F4',b:0.5,sync:true},{n:'Eb4',b:0.5},{n:'D4',b:0.5,sync:true},{n:'C4',b:0.5},{n:'Bb3',b:0.5,sync:true},
-        {n:['Bb2','F3','Bb3','D4','F4','Bb4'],b:4}
+        {rh:['F#4','A4','E5'],lh:['F#2','C#3','F#3'],b:1.5},{rh:['A4','E5'],lh:['A2','E3','A3'],b:1.5},{rh:['G#4','B4','E5'],lh:['E2','B2','E3'],b:1},
+        {rh:['F#4','A4','D#5'],lh:['B2','F#3','B3'],b:2},{rh:'E5',b:0.5},{rh:'F#5',b:0.5},{rh:'E5',b:0.5},{rh:'C#5',b:0.5},
+        {rh:'C#5',lh:['D2','A2','D3'],b:0.5},{rh:'E5',b:0.5},{rh:'F#5',b:1},{rh:'E5',lh:['E2','B2','E3'],b:1},{rh:'C#5',b:0.5},{rh:'B4',b:0.5},
+        {rh:'A4',lh:['F#2','C#3','F#3'],b:1.5},{rh:'B4',b:0.5},{rh:'C#5',b:1},{rh:'B4',b:0.5},{rh:'A4',b:0.5},
+        {rh:['A4','C#5','F#5'],lh:['F#2','C#3','F#3'],b:3.5}
       ],
       full: [
-        {n:['Bb2','Bb4'],b:2},{n:'A4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'Bb4',b:0.5},
-        {n:['C3','C5'],b:2},{n:'Bb4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'F4',b:1},
-        {n:['Eb3','G4'],b:1.5},{n:'F4',b:0.5,sync:true},{n:'Eb4',b:0.5},{n:'D4',b:0.5,sync:true},{n:'C4',b:0.5},{n:'Bb3',b:0.5,sync:true},
-        {n:['F2','C4'],b:2.5},{n:'D4',b:0.5,sync:true},{n:'Eb4',b:0.5},{n:'E4',b:0.5,sync:true},
-        {n:['F2','F4'],b:2},{n:'G4',b:0.5,sync:true},{n:'F4',b:0.5},{n:'Eb4',b:0.5,sync:true},{n:'D4',b:0.5},
-        {n:['G2','D4'],b:1.5},{n:'C4',b:0.5,sync:true},{n:['C3','Eb4'],b:1.5},{n:'D4',b:0.5,sync:true},
-        {n:['F2','C4'],b:1.5},{n:'Bb3',b:0.5,sync:true},{n:'A3',b:0.5},{n:'G3',b:0.5,sync:true},{n:'A3',b:0.5},{n:'C4',b:0.5,sync:true},
-        {n:['Bb2','Bb3'],b:2.5},{n:'D4',b:0.5,sync:true},{n:'F4',b:0.5},{n:'Bb4',b:0.5,sync:true},
-        {n:['Eb3','C5'],b:1.5},{n:'Bb4',b:0.5,sync:true},{n:['F3','A4'],b:1.5},{n:'G4',b:0.5,sync:true},
-        {n:['Bb2','F3','Bb3','D4','F4','Bb4'],b:4}
+        // 1. 인트로 리프 (4마디 x 2)
+        {rh:['F#4','A4','E5'],lh:['F#2','C#3','F#3'],b:1.5},{rh:['A4','E5'],lh:['A2','E3','A3'],b:1.5},{rh:['G#4','B4','E5'],lh:['E2','B2','E3'],b:1},
+        {rh:['F#4','A4','D#5'],lh:['B2','F#3','B3'],b:2},{rh:['A4','E5'],b:1},{rh:['A4','D#5'],b:1},
+        {rh:['F#4','A4','E5'],lh:['F#2','C#3','F#3'],b:1.5},{rh:['A4','E5'],lh:['A2','E3','A3'],b:1.5},{rh:['G#4','B4','E5'],lh:['E2','B2','E3'],b:1},
+        {rh:['F#4','A4','D#5'],lh:['B2','F#3','B3'],b:2.5},{rh:'E4',b:0.5},{rh:'F#4',b:0.5},{rh:'A4',b:0.5},
+
+        // 2. 1절 벌스 ("Today is gonna be the day...")
+        {rh:'A4',lh:['F#2','C#3'],b:0.5},{rh:'A4',b:0.5},{rh:'A4',b:0.5},{rh:'G#4',b:0.5},{rh:'F#4',lh:['A2','E3'],b:1},{rh:'E4',b:0.5},{rh:'F#4',b:0.5},
+        {rh:'G#4',lh:['E2','B2'],b:0.5},{rh:'G#4',b:0.5},{rh:'F#4',b:0.5},{rh:'E4',b:0.5},{rh:'F#4',lh:['B2','F#3'],b:1.5},{rh:'E4',b:0.5},
+        {rh:'A4',lh:['F#2','C#3'],b:0.5},{rh:'A4',b:0.5},{rh:'A4',b:0.5},{rh:'B4',b:0.5},{rh:'C#5',lh:['A2','E3'],b:1},{rh:'B4',b:0.5},{rh:'A4',b:0.5},
+        {rh:'B4',lh:['E2','B2'],b:1},{rh:'A4',b:1},{rh:'F#4',lh:['B2','F#3'],b:1.5},{rh:'E4',b:0.5},
+
+        // 2-2. 벌스 후반 ("Backbeat, the word is on the street...")
+        {rh:'A4',lh:['F#2','C#3'],b:0.5},{rh:'A4',b:0.5},{rh:'A4',b:0.5},{rh:'G#4',b:0.5},{rh:'F#4',lh:['A2','E3'],b:1},{rh:'E4',b:0.5},{rh:'F#4',b:0.5},
+        {rh:'G#4',lh:['E2','B2'],b:0.5},{rh:'G#4',b:0.5},{rh:'F#4',b:0.5},{rh:'E4',b:0.5},{rh:'F#4',lh:['B2','F#3'],b:1.5},{rh:'E4',b:0.5},
+        {rh:'A4',lh:['D2','A2'],b:0.5},{rh:'A4',b:0.5},{rh:'B4',b:0.5},{rh:'C#5',b:0.5},{rh:'B4',lh:['E2','B2'],b:1},{rh:'A4',b:0.5},{rh:'F#4',b:0.5},
+        {rh:'A4',lh:['F#2','C#3'],b:2},{rh:'E4',b:0.5},{rh:'F#4',b:0.5},{rh:'A4',b:1},
+
+        // 3. 프리코러스 ("And all the roads we have to walk are winding...")
+        {rh:'A4',lh:['D2','A2','D3'],b:0.5},{rh:'B4',b:0.5},{rh:'C#5',b:1},{rh:'B4',lh:['E2','B2','E3'],b:1},{rh:'A4',b:0.5},{rh:'F#4',b:0.5},
+        {rh:'A4',lh:['F#2','C#3','F#3'],b:1.5},{rh:'B4',b:0.5},{rh:'C#5',b:1.5},{rh:'B4',b:0.5},
+        {rh:'A4',lh:['D2','A2','D3'],b:0.5},{rh:'B4',b:0.5},{rh:'C#5',b:1},{rh:'B4',lh:['E2','B2','E3'],b:1},{rh:'A4',b:0.5},{rh:'B4',b:0.5},
+        {rh:'C#5',lh:['G#2','D#3'],b:1.5},{rh:'B4',b:0.5},{rh:'A4',lh:['B2','F#3'],b:1.5},{rh:'E5',b:0.5},
+
+        // 4. 코러스 ("Because maybe, you're gonna be the one that saves me...")
+        {rh:'C#5',lh:['D2','A2','D3'],b:0.5},{rh:'E5',b:0.5},{rh:'F#5',b:1},{rh:'E5',lh:['E2','B2','E3'],b:1},{rh:'C#5',b:0.5},{rh:'B4',b:0.5},
+        {rh:'A4',lh:['F#2','C#3','F#3'],b:1.5},{rh:'B4',b:0.5},{rh:'C#5',b:1},{rh:'B4',b:0.5},{rh:'A4',b:0.5},
+        {rh:'C#5',lh:['D2','A2','D3'],b:0.5},{rh:'E5',b:0.5},{rh:'F#5',b:1},{rh:'E5',lh:['E2','B2','E3'],b:1},{rh:'C#5',b:0.5},{rh:'B4',b:0.5},
+        {rh:'A4',lh:['F#2','C#3','F#3'],b:1.5},{rh:'F#4',b:0.5},{rh:'A4',b:1},{rh:'B4',b:1},
+
+        // 5. 코러스 2회차 & 아웃트로 ("And after all, you're my wonderwall")
+        {rh:['C#5','C#6'],lh:['D2','A2','D3'],b:0.5},{rh:['E5','E6'],b:0.5},{rh:['F#5','F#6'],b:1},{rh:['E5','E6'],lh:['E2','B2','E3'],b:1},{rh:['C#5','C#6'],b:0.5},{rh:['B4','B5'],b:0.5},
+        {rh:['A4','A5'],lh:['F#2','C#3','F#3'],b:1.5},{rh:['B4','B5'],b:0.5},{rh:['C#5','C#6'],b:1},{rh:['B4','B5'],b:0.5},{rh:['A4','A5'],b:0.5},
+        {rh:['C#5','C#6'],lh:['D2','A2','D3'],b:0.5},{rh:['E5','E6'],b:0.5},{rh:['F#5','F#6'],b:1},{rh:['E5','E6'],lh:['E2','B2','E3'],b:1},{rh:['C#5','C#6'],b:0.5},{rh:['B4','B5'],b:0.5},
+        {rh:['A4','C#5','F#5'],lh:['F#2','C#3','F#3'],b:4}
+      ]
+    },
+    closer: {
+      // The Chainsmokers - Closer (BPM 95, Ab장조 Db - Eb - Fm - Eb 풀버전)
+      bpm: 95,
+      speed: 295,
+      mini: [
+        {rh:'F5',lh:['Db2','Ab2','Db3'],b:0.5},{rh:'Eb5',b:0.5},{rh:'C5',b:0.5},{rh:'Ab4',b:0.5},
+        {rh:'Eb5',lh:['Eb2','Bb2','Eb3'],b:1},{rh:'C5',b:0.5},{rh:'Ab4',b:0.5},
+        {rh:'C5',lh:['F2','C3','F3'],b:0.5},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},{rh:'F4',b:0.5},
+        {rh:'Bb4',lh:['Eb2','Bb2','Eb3'],b:1},{rh:'Ab4',b:1},
+        {rh:'C5',lh:['Db2','Ab2','Db3'],b:0.5},{rh:'C5',b:0.5},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},
+        {rh:'Bb4',lh:['Eb2','Bb2','Eb3'],b:0.5},{rh:'C5',b:0.5},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},
+        {rh:['Ab4','C5','Eb5','Ab5'],lh:['Ab2','Eb3','Ab3'],b:3.5}
+      ],
+      full: [
+        // 1. 인트로 시그니처 테마 (2회)
+        {rh:'F5',lh:['Db2','Ab2','Db3'],b:0.5},{rh:'Eb5',b:0.5},{rh:'C5',b:0.5},{rh:'Ab4',b:0.5},
+        {rh:'Eb5',lh:['Eb2','Bb2','Eb3'],b:1},{rh:'C5',b:0.5},{rh:'Ab4',b:0.5},
+        {rh:'C5',lh:['F2','C3','F3'],b:0.5},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},{rh:'F4',b:0.5},
+        {rh:'Bb4',lh:['Eb2','Bb2','Eb3'],b:1},{rh:'Ab4',b:1},
+
+        {rh:'F5',lh:['Db2','Ab2','Db3'],b:0.5},{rh:'Eb5',b:0.5},{rh:'C5',b:0.5},{rh:'Ab4',b:0.5},
+        {rh:'Eb5',lh:['Eb2','Bb2','Eb3'],b:1},{rh:'C5',b:0.5},{rh:'Ab4',b:0.5},
+        {rh:'C5',lh:['F2','C3','F3'],b:0.5},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},{rh:'Bb4',b:0.5},
+        {rh:'C5',lh:['Eb2','Bb2','Eb3'],b:1.5},{rh:'Ab4',b:0.5},
+
+        // 2. 1절 벌스 ("Hey, I was doing just fine before I met you...")
+        {rh:'C5',lh:['Db2','Ab2'],b:1},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},{rh:'Bb4',lh:['Eb2','Bb2'],b:0.5},{rh:'C5',b:0.5},{rh:'Ab4',b:1},
+        {rh:'C5',lh:['F2','C3'],b:0.5},{rh:'C5',b:0.5},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},{rh:'Bb4',lh:['Eb2','Bb2'],b:1.5},{rh:'Ab4',b:0.5},
+        {rh:'C5',lh:['Db2','Ab2'],b:0.5},{rh:'C5',b:0.5},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},{rh:'Bb4',lh:['Eb2','Bb2'],b:0.5},{rh:'C5',b:0.5},{rh:'Eb5',b:1},
+        {rh:'C5',lh:['F2','C3'],b:1},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},{rh:'Ab4',lh:['Eb2','Bb2'],b:2},
+
+        // 3. 프리코러스 ("Stay and play that Blink-182 song...")
+        {rh:'Eb5',lh:['Db2','Ab2'],b:0.5},{rh:'Eb5',b:0.5},{rh:'C5',b:0.5},{rh:'Ab4',b:0.5},{rh:'Bb4',lh:['Eb2','Bb2'],b:0.5},{rh:'C5',b:0.5},{rh:'Eb5',b:1},
+        {rh:'F5',lh:['F2','C3'],b:0.5},{rh:'Eb5',b:0.5},{rh:'C5',b:0.5},{rh:'Ab4',b:0.5},{rh:'Bb4',lh:['Eb2','Bb2'],b:1.5},{rh:'Ab4',b:0.5},
+        {rh:'Eb5',lh:['Db2','Ab2'],b:0.5},{rh:'Eb5',b:0.5},{rh:'C5',b:0.5},{rh:'Ab4',b:0.5},{rh:'Bb4',lh:['Eb2','Bb2'],b:0.5},{rh:'C5',b:0.5},{rh:'Eb5',b:1},
+        {rh:'C5',lh:['F2','C3'],b:1},{rh:'Bb4',b:1},{rh:'Ab4',lh:['Eb2','Bb2'],b:2},
+
+        // 4. 코러스 ("So baby pull me closer in the backseat of your Rover...")
+        {rh:'C5',lh:['Db2','Ab2','Db3'],b:0.5},{rh:'C5',b:0.5},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},
+        {rh:'Bb4',lh:['Eb2','Bb2','Eb3'],b:0.5},{rh:'C5',b:0.5},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},
+        {rh:'C5',lh:['F2','C3','F3'],b:0.5},{rh:'C5',b:0.5},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},
+        {rh:'Bb4',lh:['Eb2','Bb2','Eb3'],b:0.5},{rh:'C5',b:0.5},{rh:'Eb5',b:1},
+
+        {rh:'C5',lh:['Db2','Ab2','Db3'],b:0.5},{rh:'C5',b:0.5},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},
+        {rh:'Bb4',lh:['Eb2','Bb2','Eb3'],b:0.5},{rh:'C5',b:0.5},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},
+        {rh:'C5',lh:['F2','C3','F3'],b:1},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},
+        {rh:'Ab4',lh:['Eb2','Bb2','Eb3'],b:2},
+
+        // 5. 메인 드롭 클라이맥스 (옥타브 화음 2회)
+        {rh:['F5','F6'],lh:['Db2','Ab2','Db3'],b:0.5},{rh:['Eb5','Eb6'],b:0.5},{rh:['C5','C6'],b:0.5},{rh:['Ab4','Ab5'],b:0.5},
+        {rh:['Eb5','Eb6'],lh:['Eb2','Bb2','Eb3'],b:1},{rh:['C5','C6'],b:0.5},{rh:['Ab4','Ab5'],b:0.5},
+        {rh:['C5','C6'],lh:['F2','C3','F3'],b:0.5},{rh:['Bb4','Bb5'],b:0.5},{rh:['Ab4','Ab5'],b:0.5},{rh:['F4','F5'],b:0.5},
+        {rh:['Bb4','Bb5'],lh:['Eb2','Bb2','Eb3'],b:1},{rh:['Ab4','Ab5'],b:1},
+
+        {rh:['F5','F6'],lh:['Db2','Ab2','Db3'],b:0.5},{rh:['Eb5','Eb6'],b:0.5},{rh:['C5','C6'],b:0.5},{rh:['Ab4','Ab5'],b:0.5},
+        {rh:['Eb5','Eb6'],lh:['Eb2','Bb2','Eb3'],b:1},{rh:['C5','C6'],b:0.5},{rh:['Ab4','Ab5'],b:0.5},
+        {rh:['C5','C6'],lh:['F2','C3','F3'],b:0.5},{rh:['Bb4','Bb5'],b:0.5},{rh:['Ab4','Ab5'],b:0.5},{rh:['Bb4','Bb5'],b:0.5},
+        {rh:['Ab4','C5','Eb5','Ab5'],lh:['Ab2','Eb3','Ab3'],b:4}
       ]
     },
     chopsticks: {
-      // 동일 화음 연타에 베이스 교차 진행을 더해 단조로움 해소
-      bpm: 108,
-      speed: 275,
+      bpm: 138,
+      speed: 300,
       mini: [
-        {n:['F4','G4'],b:1},{n:['D3','F4','G4'],b:1},{n:['G3','F4','G4'],b:1},{n:['B3','F4','G4'],b:1},
-        {n:['E4','G4'],b:1},{n:['C3','E4','G4'],b:1},{n:['G3','E4','G4'],b:1},{n:['C4','E4','G4'],b:1},
-        {n:['D4','B4'],b:1},{n:['C4','A4'],b:1},{n:['B3','G4'],b:1},{n:['C4','C5'],b:2},
-        {n:['F4','G4'],b:1},{n:['B3','F4','G4'],b:1},{n:['E4','G4'],b:1},{n:['C4','E4','G4'],b:1},
-        {n:['D4','B4'],b:1},{n:['C4','A4'],b:1},{n:['B3','G4'],b:1},{n:['C3','E4','G4','C5'],b:4}
+        {rh:['F4','G4'],lh:['D3','G3'],b:1},{rh:['F4','G4'],b:1},{rh:['F4','G4'],lh:['G2','B2'],b:1},{rh:['F4','G4'],b:1},
+        {rh:['E4','G4'],lh:['C3','G3'],b:1},{rh:['E4','G4'],b:1},{rh:['E4','G4'],lh:['E3','C4'],b:1},{rh:['E4','G4'],b:1},
+        {rh:['D4','B4'],lh:['G2','D3'],b:1},{rh:['C4','A4'],b:1},{rh:['B3','G4'],b:1},{rh:['C4','C5'],lh:['C3','G3'],b:2},
+        {rh:['E4','G4','C5'],lh:['C2','G2','C3'],b:3}
       ],
       full: [
-        {n:['F4','G4'],b:1},{n:['D3','F4','G4'],b:1},{n:['G3','F4','G4'],b:1},{n:['B3','F4','G4'],b:1},{n:['D4','F4','G4'],b:1},{n:['B3','F4','G4'],b:1},
-        {n:['E4','G4'],b:1},{n:['C3','E4','G4'],b:1},{n:['G3','E4','G4'],b:1},{n:['C4','E4','G4'],b:1},{n:['E4','G4'],b:1},{n:['C4','E4','G4'],b:1},
-        {n:['D4','B4'],b:1},{n:['G3','D4','B4'],b:1},{n:['B3','D4','B4'],b:1},{n:['D4','B4'],b:1},{n:['C4','A4'],b:1},{n:['D4','B4'],b:1},
-        {n:['C4','C5'],b:1},{n:['G3','C4','C5'],b:1},{n:['E4','C5'],b:1},{n:['G4','C5'],b:1},{n:['D4','B4'],b:1},{n:['E4','A4'],b:1},
-        {n:['F4','G4'],b:1},{n:['D3','F4','G4'],b:1},{n:['G3','F4','G4'],b:1},{n:['B3','F4','G4'],b:1},{n:['D4','F4','G4'],b:1},{n:['B3','F4','G4'],b:1},
-        {n:['E4','G4'],b:1},{n:['C3','E4','G4'],b:1},{n:['G3','E4','G4'],b:1},{n:['C4','E4','G4'],b:1},{n:['E4','G4'],b:1},{n:['C4','E4','G4'],b:1},
-        {n:['D4','B4'],b:1},{n:['G3','D4','B4'],b:1},{n:['C4','A4'],b:1},{n:['B3','G4'],b:1},{n:['C4','C5'],b:2},
-        {n:'E5',b:1.5},{n:'C5',b:0.5,sync:true},{n:'D5',b:1.5},{n:'B4',b:0.5,sync:true},{n:'C5',b:1.5},{n:'A4',b:0.5,sync:true},{n:'G4',b:2},
-        {n:'E5',b:1.5},{n:'C5',b:0.5,sync:true},{n:'D5',b:1.5},{n:'B4',b:0.5,sync:true},{n:'C5',b:1.5},{n:'D5',b:0.5,sync:true},{n:'E5',b:2},
-        {n:['F4','G4'],b:1},{n:['B3','F4','G4'],b:1},{n:['E4','G4'],b:1},{n:['C4','E4','G4'],b:1},
-        {n:['D4','B4'],b:1},{n:['C4','A4'],b:1},{n:['B3','G4'],b:1},{n:['C3','E4','G4','C5'],b:4}
+        // 1부 기본 왈츠
+        {rh:['F4','G4'],lh:['D3','G3'],b:1},{rh:['F4','G4'],b:1},{rh:['F4','G4'],lh:['G2','B2'],b:1},{rh:['F4','G4'],b:1},
+        {rh:['E4','G4'],lh:['C3','G3'],b:1},{rh:['E4','G4'],b:1},{rh:['E4','G4'],lh:['E3','C4'],b:1},{rh:['E4','G4'],b:1},
+        {rh:['D4','B4'],lh:['G2','D3'],b:1},{rh:['D4','B4'],b:1},{rh:['C4','A4'],b:1},{rh:['D4','B4'],b:1},
+        {rh:['C4','C5'],lh:['C3','G3'],b:1},{rh:['C4','C5'],b:1},{rh:['D4','B4'],b:1},{rh:['E4','A4'],b:1},
+        {rh:['F4','G4'],lh:['D3','G3'],b:1},{rh:['F4','G4'],b:1},{rh:['F4','G4'],lh:['G2','B2'],b:1},{rh:['F4','G4'],b:1},
+        {rh:['E4','G4'],lh:['C3','G3'],b:1},{rh:['E4','G4'],b:1},{rh:['E4','G4'],lh:['E3','C4'],b:1},{rh:['E4','G4'],b:1},
+        {rh:['D4','B4'],lh:['G2','D3'],b:1},{rh:['C4','A4'],b:1},{rh:['B3','G4'],b:1},{rh:['C4','C5'],lh:['C3','G3'],b:2},
+        // 2부 스타카토 고속 변주
+        {rh:['F4','G4'],lh:['D3','G3'],b:0.5},{rh:['F4','G4'],b:0.5},{rh:['F4','G4'],b:0.5},{rh:['F4','G4'],b:0.5},
+        {rh:['E4','G4'],lh:['C3','G3'],b:0.5},{rh:['E4','G4'],b:0.5},{rh:['E4','G4'],b:0.5},{rh:['E4','G4'],b:0.5},
+        {rh:['D4','B4'],lh:['G2','D3'],b:0.5},{rh:['C4','A4'],b:0.5},{rh:['B3','G4'],b:0.5},{rh:['A3','F4'],b:0.5},
+        {rh:['G3','E4'],lh:['C3','G3'],b:1},{rh:['C4','C5'],b:1},{rh:['E4','G4','C5'],lh:['C2','G2','C3'],b:4}
       ]
     },
     river: {
-      bpm: 72,
-      speed: 250,
+      bpm: 78,
+      speed: 280,
       mini: [
-        {n:'A4',b:0.5},{n:'G#4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'G#4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'D4',b:0.5,sync:true},
-        {n:['F#3','C#4'],b:2.5},{n:'A3',b:0.5,sync:true},{n:'C#4',b:0.5},{n:'E4',b:0.5,sync:true},
-        {n:['D3','G#4'],b:2.5},{n:'E4',b:0.5,sync:true},{n:'G#4',b:0.5},{n:'A4',b:0.5,sync:true},
-        {n:['A2','E4'],b:2.5},{n:'E3',b:0.5,sync:true},{n:'A3',b:0.5},{n:'C#4',b:0.5,sync:true},
-        {n:['E3','D4'],b:2},{n:'E4',b:0.5,sync:true},{n:'D4',b:0.5},{n:'C#4',b:0.5,sync:true},{n:'B3',b:0.5},
-        {n:['A2','E3','A3','C#4','E4','A4'],b:4}
+        {rh:'A4',lh:['F#2','C#3','F#3'],b:0.5},{rh:'G#4',b:0.5},{rh:'A4',b:0.5},{rh:'G#4',b:0.5},
+        {rh:'A4',b:0.5},{rh:'E4',b:0.5},{rh:'A4',b:0.5},{rh:'D4',b:0.5},
+        {rh:'C#4',lh:['D2','A2','D3'],b:2.5},{rh:'A3',b:0.5},{rh:'C#4',b:0.5},{rh:'E4',b:0.5},
+        {rh:'G#4',lh:['A2','E3','A3'],b:2.5},{rh:'E4',b:0.5},{rh:'G#4',b:0.5},{rh:'A4',b:0.5},
+        {rh:['C#4','E4','A4'],lh:['A2','E3','A3'],b:3.5}
       ],
       full: [
-        {n:'A4',b:0.5},{n:'G#4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'G#4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'D4',b:0.5,sync:true},
-        {n:['F#3','C#4'],b:2.5},{n:'A3',b:0.5,sync:true},{n:'C#4',b:0.5},{n:'E4',b:0.5,sync:true},
-        {n:['D3','G#4'],b:2.5},{n:'E4',b:0.5,sync:true},{n:'G#4',b:0.5},{n:'A4',b:0.5,sync:true},
-        {n:['A2','E4'],b:2.5},{n:'E3',b:0.5,sync:true},{n:'A3',b:0.5},{n:'C#4',b:0.5,sync:true},
-        {n:['E3','D4'],b:2},{n:'E4',b:0.5,sync:true},{n:'D4',b:0.5},{n:'C#4',b:0.5,sync:true},{n:'B3',b:0.5},
-        {n:'A4',b:0.5},{n:'G#4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'G#4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'D4',b:0.5,sync:true},
-        {n:['F#3','C#4'],b:1.5},{n:'A3',b:0.5,sync:true},{n:'C#4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'B4',b:0.5,sync:true},
-        {n:['D3','G#4'],b:1.5},{n:'E4',b:0.5,sync:true},{n:'G#4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'B4',b:0.5},{n:'C#5',b:0.5,sync:true},
-        {n:['A2','A4'],b:0.5},{n:'B4',b:0.5,sync:true},{n:'C#5',b:0.5},{n:'B4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'G#4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'E4',b:0.5,sync:true},
-        {n:['E3','F#4'],b:0.5},{n:'G#4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'G#4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'D4',b:0.5},{n:'C#4',b:0.5,sync:true},
-        {n:'B3',b:0.5},{n:'C#4',b:0.5,sync:true},{n:'D4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'G#4',b:0.5,sync:true},
-        {n:['A2','E3','A3','C#4','E4','A4'],b:4}
+        // 1. 인트로
+        {rh:'A4',lh:['F#2','C#3','F#3'],b:0.5},{rh:'G#4',b:0.5},{rh:'A4',b:0.5},{rh:'G#4',b:0.5},
+        {rh:'A4',b:0.5},{rh:'E4',b:0.5},{rh:'A4',b:0.5},{rh:'D4',b:0.5},
+        {rh:'C#4',lh:['D2','A2','D3'],b:2.5},{rh:'A3',b:0.5},{rh:'C#4',b:0.5},{rh:'E4',b:0.5},
+        {rh:'G#4',lh:['A2','E3','A3'],b:2.5},{rh:'E4',b:0.5},{rh:'G#4',b:0.5},{rh:'A4',b:0.5},
+        {rh:'E4',lh:['E2','B2','E3'],b:2.5},{rh:'E3',b:0.5},{rh:'A3',b:0.5},{rh:'C#4',b:0.5},
+        {rh:'D4',lh:['F#2','C#3','F#3'],b:2},{rh:'E4',b:0.5},{rh:'D4',b:0.5},{rh:'C#4',b:0.5},{rh:'B3',b:0.5},
+
+        // 2. 메인 16분음표 선율
+        {rh:'A4',lh:['F#2','C#3','F#3'],b:0.5},{rh:'G#4',b:0.5},{rh:'A4',b:0.5},{rh:'G#4',b:0.5},
+        {rh:'A4',b:0.5},{rh:'E4',b:0.5},{rh:'A4',b:0.5},{rh:'D4',b:0.5},
+        {rh:'C#4',lh:['D2','A2','D3'],b:1.5},{rh:'A3',b:0.5},{rh:'C#4',b:0.5},{rh:'E4',b:0.5},{rh:'A4',b:0.5},{rh:'B4',b:0.5},
+        {rh:'G#4',lh:['A2','E3','A3'],b:1.5},{rh:'E4',b:0.5},{rh:'G#4',b:0.5},{rh:'A4',b:0.5},{rh:'B4',b:0.5},{rh:'C#5',b:0.5},
+        {rh:'A4',lh:['E2','B2','E3'],b:0.5},{rh:'B4',b:0.5},{rh:'C#5',b:0.5},{rh:'B4',b:0.5},{rh:'A4',b:0.5},{rh:'G#4',b:0.5},{rh:'A4',b:0.5},{rh:'E4',b:0.5},
+
+        // 3. 클라이맥스 옥타브 변주
+        {rh:['A4','A5'],lh:['F#2','C#3','F#3'],b:0.5},{rh:['G#4','G#5'],b:0.5},{rh:['A4','A5'],b:0.5},{rh:['G#4','G#5'],b:0.5},
+        {rh:['A4','A5'],b:0.5},{rh:['E4','E5'],b:0.5},{rh:['A4','A5'],b:0.5},{rh:['D4','D5'],b:0.5},
+        {rh:['C#4','C#5'],lh:['D2','A2','D3'],b:1.5},{rh:['A3','A4'],b:0.5},{rh:['C#4','C#5'],b:0.5},{rh:['E4','E5'],b:0.5},{rh:['A4','A5'],b:0.5},{rh:['B4','B5'],b:0.5},
+        {rh:['G#4','G#5'],lh:['A2','E3','A3'],b:1.5},{rh:['E4','E5'],b:0.5},{rh:['G#4','G#5'],b:0.5},{rh:['A4','A5'],b:0.5},{rh:['B4','B5'],b:0.5},{rh:['C#5','C#6'],b:0.5},
+        {rh:['C#4','E4','A4'],lh:['A2','E3','A3'],b:4}
       ]
     },
     merrygoround: {
-      bpm: 106,
-      speed: 275,
+      bpm: 136,
+      speed: 295,
       mini: [
-        {n:'D4',b:1},{n:'G4',b:1},{n:'Bb4',b:1},{n:['G2','D5'],b:2},{n:'C5',b:1},
-        {n:['C3','Bb4'],b:1},{n:'A4',b:1},{n:'Bb4',b:1},{n:['D3','C5'],b:2},{n:'Bb4',b:1},
-        {n:['Eb3','A4'],b:1},{n:'G4',b:1},{n:'F#4',b:1},{n:['D3','G4'],b:2},{n:'D4',b:1},
-        {n:['G2','D3','G3','Bb3','D4','G4'],b:4}
+        {rh:'D4',lh:['G2','D3'],b:1},{rh:'G4',b:1},{rh:'Bb4',b:1},{rh:'D5',lh:['G2','Bb3','D4'],b:2},{rh:'C5',b:1},
+        {rh:'Bb4',lh:['C3','G3','Eb4'],b:1},{rh:'A4',b:1},{rh:'Bb4',b:1},{rh:'C5',lh:['D3','A3','F#4'],b:2},{rh:'Bb4',b:1},
+        {rh:'A4',lh:['Eb3','Bb3','G4'],b:1},{rh:'G4',b:1},{rh:'F#4',b:1},{rh:'G4',lh:['D3','A3'],b:2},{rh:'D4',b:1},
+        {rh:['Bb3','D4','G4'],lh:['G2','D3','G3'],b:3}
       ],
       full: [
-        {n:'D4',b:1},{n:'G4',b:1},{n:'Bb4',b:1},{n:['G2','D5'],b:2},{n:'C5',b:1},
-        {n:['C3','Bb4'],b:1},{n:'A4',b:1},{n:'Bb4',b:1},{n:['D3','C5'],b:2},{n:'Bb4',b:1},
-        {n:['Eb3','A4'],b:1},{n:'G4',b:1},{n:'F#4',b:1},{n:['D3','G4'],b:2},{n:'D4',b:1},
-        {n:['G2','D4'],b:3},
-        {n:'D4',b:1},{n:'G4',b:1},{n:'Bb4',b:1},{n:['G2','D5'],b:2},{n:'F5',b:1},
-        {n:['C3','Eb5'],b:1},{n:'D5',b:1},{n:'C5',b:1},{n:['F2','D5'],b:2},{n:'C5',b:1},
-        {n:['Bb2','Bb4'],b:1},{n:'A4',b:1},{n:'G4',b:1},{n:['D3','A4'],b:2},{n:'Bb4',b:1},
-        {n:['Eb3','C5'],b:1},{n:'Bb4',b:1},{n:'A4',b:1},{n:['D3','G4'],b:2},{n:'F#4',b:1},
-        {n:['G2','D3','G3','Bb3','D4','G4'],b:4}
-      ]
-    },
-    catdance: {
-      bpm: 102,
-      speed: 275,
-      mini: [
-        {n:'F#4',b:0.5},{n:'D#4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'D#4',b:0.5,sync:true},
-        {n:'G#4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'G#4',b:0.5},{n:'E4',b:0.5,sync:true},
-        {n:'A#4',b:0.5},{n:'F#4',b:0.5,sync:true},{n:'A#4',b:0.5},{n:'F#4',b:0.5,sync:true},
-        {n:'B4',b:1},{n:['F#3','B4'],b:1},{n:['B3','B4'],b:2},
-        {n:'A#4',b:0.5},{n:'F#4',b:0.5,sync:true},{n:'G#4',b:0.5},{n:'E4',b:0.5,sync:true},
-        {n:'F#4',b:0.5},{n:'D#4',b:0.5,sync:true},{n:['B2','F#3','B3','D#4','F#4','B4'],b:4}
-      ],
-      full: [
-        {n:'F#4',b:0.5},{n:'D#4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'D#4',b:0.5,sync:true},
-        {n:'G#4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'G#4',b:0.5},{n:'E4',b:0.5,sync:true},
-        {n:'A#4',b:0.5},{n:'F#4',b:0.5,sync:true},{n:'A#4',b:0.5},{n:'F#4',b:0.5,sync:true},
-        {n:'B4',b:1},{n:['F#3','B4'],b:1},{n:['B3','B4'],b:2},
-        {n:'A#4',b:0.5},{n:'F#4',b:0.5,sync:true},{n:'A#4',b:0.5},{n:'F#4',b:0.5,sync:true},
-        {n:'G#4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'G#4',b:0.5},{n:'E4',b:0.5,sync:true},
-        {n:'F#4',b:0.5},{n:'D#4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'D#4',b:0.5,sync:true},
-        {n:'B3',b:1},{n:['F#3','B3'],b:1},{n:['B2','B3'],b:2},
-        {n:'D#5',b:0.5},{n:'B4',b:0.5,sync:true},{n:'D#5',b:0.5},{n:'B4',b:0.5,sync:true},
-        {n:'E5',b:0.5},{n:'C#5',b:0.5,sync:true},{n:'E5',b:0.5},{n:'C#5',b:0.5,sync:true},
-        {n:'F#5',b:0.5},{n:'D#5',b:0.5,sync:true},{n:'F#5',b:0.5},{n:'D#5',b:0.5,sync:true},
-        {n:'G#5',b:1},{n:'F#5',b:1},{n:'E5',b:2},
-        {n:'D#5',b:0.5},{n:'B4',b:0.5,sync:true},{n:'C#5',b:0.5},{n:'A#4',b:0.5,sync:true},
-        {n:['B2','F#3','B3','D#4','F#4','B4'],b:4}
-      ]
-    },
-    summer: {
-      // [완전 재작성] 히사이시 조 - Summer 원곡 D장조 8분음표 싱코페이션 & 하이라이트 선율 그대로!
-      bpm: 106,
-      speed: 285,
-      mini: [
-        // 인트로 / 메인 모티브 ("따라라라 라라라~")
-        {n:'D4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'D4',b:1},
-        {n:'B4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'D4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'F#4',b:1},
-        {n:'D4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'B4',b:0.5},{n:'D5',b:0.5,sync:true},{n:'B4',b:0.5},{n:'A4',b:0.5,sync:true},
-        {n:'F#4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'B4',b:1},{n:'A4',b:2},
-        // 후렴구 클라이맥스
-        {n:['G2','B4'],b:1},{n:'A4',b:0.5,sync:true},{n:'B4',b:0.5},{n:['A2','C#5'],b:1},{n:'B4',b:0.5,sync:true},{n:'A4',b:0.5},
-        {n:['F#2','F#4'],b:1},{n:'A4',b:0.5,sync:true},{n:'B4',b:0.5},{n:['B2','D5'],b:1},{n:'B4',b:0.5,sync:true},{n:'A4',b:0.5},
-        {n:['G2','G4'],b:0.5},{n:'A4',b:0.5,sync:true},{n:'B4',b:0.5},{n:'D5',b:0.5,sync:true},{n:['A2','E5'],b:1},{n:'D5',b:0.5,sync:true},{n:'C#5',b:0.5},
-        {n:['D3','F#4','A4','D5'],b:4}
-      ],
-      full: [
-        // A파트: 원곡 메인 테마
-        {n:'D4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'D4',b:1},
-        {n:'B4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'D4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'F#4',b:1},
-        {n:'D4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'B4',b:0.5},{n:'D5',b:0.5,sync:true},{n:'B4',b:0.5},{n:'A4',b:0.5,sync:true},
-        {n:'F#4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'B4',b:1},{n:'A4',b:2},
-
-        // A'파트: 응답 선율
-        {n:'D4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'D4',b:1},
-        {n:'B4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'D4',b:0.5},{n:'F#4',b:0.5,sync:true},{n:'E4',b:1},
-        {n:'D4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'B4',b:0.5},{n:'D5',b:0.5,sync:true},{n:'E5',b:0.5},{n:'D5',b:0.5,sync:true},
-        {n:'B4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'E4',b:0.5,sync:true},{n:['D3','D4'],b:2},
-
-        // B파트: 원곡 후렴구 (서정적 고음 도약)
-        {n:['G2','B4'],b:1},{n:'A4',b:0.5,sync:true},{n:'B4',b:0.5},{n:['A2','C#5'],b:1},{n:'B4',b:0.5,sync:true},{n:'A4',b:0.5},
-        {n:['F#2','F#4'],b:1},{n:'A4',b:0.5,sync:true},{n:'B4',b:0.5},{n:['B2','D5'],b:1},{n:'B4',b:0.5,sync:true},{n:'A4',b:0.5},
-        {n:['G2','G4'],b:0.5},{n:'A4',b:0.5,sync:true},{n:'B4',b:0.5},{n:'D5',b:0.5,sync:true},{n:['A2','E5'],b:1},{n:'D5',b:0.5,sync:true},{n:'C#5',b:0.5},
-        {n:['D3','D5'],b:1.5},{n:'A4',b:0.5,sync:true},{n:'B4',b:0.5},{n:'C#5',b:0.5,sync:true},
-
-        // B'파트: 클라이맥스 변주
-        {n:['G2','D5'],b:1},{n:'C#5',b:0.5,sync:true},{n:'D5',b:0.5},{n:['A2','E5'],b:1},{n:'D5',b:0.5,sync:true},{n:'C#5',b:0.5},
-        {n:['F#2','A4'],b:1},{n:'B4',b:0.5,sync:true},{n:'D5',b:0.5},{n:['B2','F#5'],b:1},{n:'E5',b:0.5,sync:true},{n:'D5',b:0.5},
-        {n:['G2','B4'],b:0.5},{n:'D5',b:0.5,sync:true},{n:'E5',b:0.5},{n:'F#5',b:0.5,sync:true},{n:['A2','E5'],b:1},{n:'D5',b:0.5,sync:true},{n:'C#5',b:0.5},
-        {n:'D5',b:0.5},{n:'C#5',b:0.5,sync:true},{n:'B4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'F#4',b:0.5,sync:true},{n:'E4',b:0.5},{n:'D4',b:0.5,sync:true},
-        {n:['D3','F#4','A4','D5'],b:4}
-      ]
-    },
-    kissrain: {
-      bpm: 74,
-      speed: 265,
-      mini: [
-        {n:'Bb3',b:0.5},{n:'F4',b:0.5,sync:true},{n:'Bb4',b:0.5},{n:'C5',b:0.5,sync:true},{n:['Eb3','D5'],b:1.5},{n:'C5',b:0.5,sync:true},
-        {n:['F3','Bb4'],b:1.5},{n:'A4',b:0.5,sync:true},{n:['G3','Bb4'],b:2},
-        {n:'Bb3',b:0.5},{n:'C4',b:0.5,sync:true},{n:['Eb3','D4'],b:1},{n:'Eb4',b:0.5,sync:true},{n:'D4',b:0.5},{n:'C4',b:0.5,sync:true},{n:['F3','Bb3'],b:1.5},
-        {n:['Bb2','F3','Bb3','D4','F4','Bb4'],b:4}
-      ],
-      full: [
-        {n:'Bb3',b:0.5},{n:'F4',b:0.5,sync:true},{n:'Bb4',b:0.5},{n:'C5',b:0.5,sync:true},{n:['Eb3','D5'],b:1.5},{n:'C5',b:0.5,sync:true},
-        {n:['F3','Bb4'],b:1.5},{n:'A4',b:0.5,sync:true},{n:['G3','Bb4'],b:2},
-        {n:'Bb3',b:0.5},{n:'F4',b:0.5,sync:true},{n:'Bb4',b:0.5},{n:'C5',b:0.5,sync:true},{n:['Eb3','D5'],b:1.5},{n:'Eb5',b:0.5,sync:true},
-        {n:['F3','F5'],b:1.5},{n:'D5',b:0.5,sync:true},{n:['Bb2','C5'],b:2},
-        {n:'Bb3',b:0.5},{n:'C4',b:0.5,sync:true},{n:['Eb3','D4'],b:1},{n:'Eb4',b:0.5,sync:true},{n:'D4',b:0.5},{n:'C4',b:0.5,sync:true},{n:['F3','Bb3'],b:1.5},
-        {n:'Bb3',b:0.5},{n:'C4',b:0.5,sync:true},{n:['G2','D4'],b:1},{n:'G4',b:0.5,sync:true},{n:'F4',b:0.5},{n:'D4',b:0.5,sync:true},{n:['D3','C4'],b:1.5},
-        {n:'D4',b:0.5},{n:'Eb4',b:0.5,sync:true},{n:'F4',b:0.5},{n:'G4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'Bb4',b:0.5,sync:true},{n:'C5',b:0.5},{n:'D5',b:0.5,sync:true},
-        {n:['Eb3','Eb5'],b:1.5},{n:'D5',b:0.5,sync:true},{n:['F3','C5'],b:1.5},{n:'Bb4',b:0.5,sync:true},
-        {n:['G2','Bb4'],b:1},{n:'A4',b:0.5,sync:true},{n:'Bb4',b:0.5},{n:['F3','F4'],b:2},
-        {n:['Bb2','F3','Bb3','D4','F4','Bb4'],b:4}
-      ]
-    },
-    nocturne: {
-      bpm: 64,
-      speed: 255,
-      mini: [
-        {n:'Bb3',b:0.5,sync:true},{n:['Eb3','G4'],b:2.5},{n:'F4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'F4',b:0.5,sync:true},{n:'Eb4',b:0.5},{n:'Bb3',b:0.5,sync:true},
-        {n:['G2','G4'],b:2},{n:'C4',b:0.5,sync:true},{n:['C3','C5'],b:2},{n:'G4',b:0.5,sync:true},
-        {n:['F2','Ab4'],b:1.5},{n:'G4',b:0.5,sync:true},{n:'F4',b:0.5},{n:['Bb2','Eb4'],b:1.5},{n:'D4',b:0.5,sync:true},{n:'Eb4',b:0.5},{n:'F4',b:0.5,sync:true},
-        {n:['Eb2','Bb2','G3','Eb4','G4','Bb4','Eb5'],b:4}
-      ],
-      full: [
-        {n:'Bb3',b:0.5,sync:true},{n:['Eb3','G4'],b:2.5},{n:'F4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'F4',b:0.5,sync:true},{n:'Eb4',b:0.5},{n:'Bb3',b:0.5,sync:true},
-        {n:['G2','G4'],b:2},{n:'C4',b:0.5,sync:true},{n:['C3','C5'],b:2},{n:'G4',b:0.5,sync:true},
-        {n:['F2','Ab4'],b:1.5},{n:'G4',b:0.5,sync:true},{n:'F4',b:0.5},{n:['Bb2','Eb4'],b:1.5},{n:'D4',b:0.5,sync:true},{n:'Eb4',b:0.5},{n:'F4',b:0.5,sync:true},
-        {n:['Eb3','G4'],b:2},{n:'Eb4',b:0.5,sync:true},{n:['Bb2','Bb3'],b:2},{n:'Bb3',b:0.5,sync:true},
-        {n:['Eb3','G4'],b:1.5},{n:'Ab4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'F#4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'Bb4',b:0.5,sync:true},{n:'Ab4',b:0.5},{n:'F4',b:0.5,sync:true},{n:'Eb4',b:0.5},
-        {n:['G2','G4'],b:1.5},{n:'C4',b:0.5,sync:true},{n:['C3','C5'],b:1.5},{n:'D5',b:0.5,sync:true},{n:'C5',b:0.5},{n:'B4',b:0.5,sync:true},{n:'C5',b:0.5},{n:'G4',b:0.5,sync:true},
-        {n:['F2','Ab4'],b:1.5},{n:'G4',b:0.5,sync:true},{n:'F4',b:0.5},{n:'Eb4',b:0.5,sync:true},{n:['Bb2','D4'],b:1},{n:'Eb4',b:0.5,sync:true},{n:'F4',b:0.5},{n:'G4',b:0.5,sync:true},{n:'Ab4',b:0.5},
-        {n:'Bb4',b:0.5},{n:'Ab4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'F4',b:0.5,sync:true},{n:'Eb4',b:0.5},{n:'D4',b:0.5,sync:true},{n:'C4',b:0.5},{n:'Bb3',b:0.5,sync:true},
-        {n:['Eb2','Bb2','G3','Eb4','G4','Bb4','Eb5'],b:4}
-      ]
-    },
-    elise: {
-      bpm: 102,
-      speed: 285,
-      mini: [
-        {n:'E5',b:0.5},{n:'D#5',b:0.5,sync:true},{n:'E5',b:0.5},{n:'D#5',b:0.5,sync:true},{n:'E5',b:0.5},{n:'B4',b:0.5,sync:true},{n:'D5',b:0.5},{n:'C5',b:0.5,sync:true},{n:['A2','A4'],b:1.5},
-        {n:'C4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'A4',b:0.5},{n:['E2','B4'],b:1.5},
-        {n:'E4',b:0.5},{n:'G#4',b:0.5,sync:true},{n:'B4',b:0.5},{n:['A2','C5'],b:1.5},
-        {n:'E4',b:0.5},{n:'C5',b:0.5,sync:true},{n:'B4',b:0.5},{n:['A2','E3','A3','C4','E4','A4'],b:4}
-      ],
-      full: [
-        {n:'E5',b:0.5},{n:'D#5',b:0.5,sync:true},{n:'E5',b:0.5},{n:'D#5',b:0.5,sync:true},{n:'E5',b:0.5},{n:'B4',b:0.5,sync:true},{n:'D5',b:0.5},{n:'C5',b:0.5,sync:true},{n:['A2','A4'],b:1.5},
-        {n:'C4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'A4',b:0.5},{n:['E2','B4'],b:1.5},
-        {n:'E4',b:0.5},{n:'G#4',b:0.5,sync:true},{n:'B4',b:0.5},{n:['A2','C5'],b:1.5},
-        {n:'E4',b:0.5},{n:'E5',b:0.5,sync:true},{n:'D#5',b:0.5},{n:'E5',b:0.5,sync:true},{n:'D#5',b:0.5},{n:'E5',b:0.5,sync:true},{n:'B4',b:0.5},{n:'D5',b:0.5,sync:true},{n:'C5',b:0.5},{n:['A2','A4'],b:1.5},
-        {n:'C4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'A4',b:0.5},{n:['E2','B4'],b:1.5},
-        {n:'E4',b:0.5},{n:'C5',b:0.5,sync:true},{n:'B4',b:0.5},{n:['A2','A4'],b:2},
-        {n:'B4',b:0.5},{n:'C5',b:0.5,sync:true},{n:'D5',b:0.5},{n:['C3','E5'],b:1.5},
-        {n:'G4',b:0.5},{n:'F5',b:0.5,sync:true},{n:'E5',b:0.5},{n:['G2','D5'],b:1.5},
-        {n:'F4',b:0.5},{n:'E5',b:0.5,sync:true},{n:'D5',b:0.5},{n:['A2','C5'],b:1.5},
-        {n:'E4',b:0.5},{n:'D5',b:0.5,sync:true},{n:'C5',b:0.5},{n:['E2','B4'],b:1.5},
-        {n:'E5',b:0.5},{n:'D#5',b:0.5,sync:true},{n:'E5',b:0.5},{n:'D#5',b:0.5,sync:true},{n:'E5',b:0.5},{n:'B4',b:0.5,sync:true},{n:'D5',b:0.5},{n:'C5',b:0.5,sync:true},{n:['A2','A4'],b:1.5},
-        {n:'C4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'A4',b:0.5},{n:['E2','B4'],b:1.5},
-        {n:'E4',b:0.5},{n:'C5',b:0.5,sync:true},{n:'B4',b:0.5},{n:['A2','E3','A3','C4','E4','A4'],b:4}
+        // 1. 인트로 루바토 & 메인 왈츠 1부
+        {rh:'D4',lh:['G2','D3'],b:1},{rh:'G4',b:1},{rh:'Bb4',b:1},{rh:'D5',lh:['G2','Bb3','D4'],b:2},{rh:'C5',b:1},
+        {rh:'Bb4',lh:['C3','G3','Eb4'],b:1},{rh:'A4',b:1},{rh:'Bb4',b:1},{rh:'C5',lh:['D3','A3','F#4'],b:2},{rh:'Bb4',b:1},
+        {rh:'A4',lh:['Eb3','Bb3','G4'],b:1},{rh:'G4',b:1},{rh:'F#4',b:1},{rh:'G4',lh:['D3','A3'],b:2},{rh:'D4',b:1},
+        {rh:'D5',lh:['G2','Bb3','D4'],b:2},{rh:'F5',b:1},{rh:'Eb5',lh:['C3','G3','C4'],b:1},{rh:'D5',b:1},{rh:'C5',b:1},
+        {rh:'D5',lh:['F2','C3','A3'],b:2},{rh:'C5',b:1},{rh:'Bb4',lh:['Bb2','F3','D4'],b:1},{rh:'A4',b:1},{rh:'G4',b:1},
+        {rh:'A4',lh:['D3','A3','F#4'],b:2},{rh:'Bb4',b:1},{rh:'C5',lh:['Eb3','Bb3','G4'],b:1},{rh:'Bb4',b:1},{rh:'A4',b:1},
+        {rh:'G4',lh:['G2','D3','G3'],b:3},
+        // 2. 화려한 클라이맥스 왈츠 (옥타브 화음)
+        {rh:['D4','D5'],lh:['G2','Bb3','D4'],b:1},{rh:['G4','G5'],b:1},{rh:['Bb4','Bb5'],b:1},{rh:['D5','D6'],lh:['G2','Bb3','D4'],b:2},{rh:['C5','C6'],b:1},
+        {rh:['Bb4','Bb5'],lh:['C3','G3','Eb4'],b:1},{rh:['A4','A5'],b:1},{rh:['Bb4','Bb5'],b:1},{rh:['C5','C6'],lh:['D3','A3','F#4'],b:2},{rh:['Bb4','Bb5'],b:1},
+        {rh:['A4','A5'],lh:['Eb3','Bb3','G4'],b:1},{rh:['G4','G5'],b:1},{rh:['F#4','F#5'],b:1},{rh:['G4','G5'],lh:['D3','A3'],b:2},{rh:['D4','D5'],b:1},
+        {rh:['Bb3','D4','G4'],lh:['G2','D3','G3'],b:4}
       ]
     },
     pianoman: {
-      // [재편곡] 동일음 연타("G4-G4-G4-G4")를 제거하고 원곡의 화음/아르페지오/보컬 멜로디 교차로 풍부하게 개선!
-      bpm: 110,
-      speed: 280,
+      // Billy Joel - Piano Man (BPM 178, 3/4박자 왈츠 + 하모니카 리프 + 코러스 풀편곡)
+      bpm: 178,
+      speed: 295,
       mini: [
-        {n:'G4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'G4',b:1},{n:'A4',b:0.5},{n:'G4',b:0.5,sync:true},
-        {n:['C3','E4'],b:1},{n:'C4',b:1},{n:'D4',b:1},
-        {n:['B2','E4'],b:0.5},{n:'F4',b:0.5,sync:true},{n:'G4',b:1},{n:'A4',b:0.5},{n:'E4',b:0.5,sync:true},
-        {n:['G2','D4'],b:2},{n:'C4',b:1},
-        {n:['C3','C5'],b:1},{n:'B4',b:0.5},{n:'C5',b:0.5,sync:true},{n:'D5',b:0.5},{n:'E5',b:0.5,sync:true},
-        {n:['B2','D5'],b:1.5},{n:'B4',b:0.5,sync:true},{n:'G4',b:1},
-        {n:['C3','E4','G4','C5'],b:4}
+        {rh:['E4','G4'],lh:['C2','C3'],b:1},{rh:'A4',lh:['E3','G3'],b:1},{rh:'G4',lh:['E3','G3'],b:1},
+        {rh:'E4',lh:['C2','C3'],b:1},{rh:'C4',lh:['E3','G3'],b:1},{rh:'D4',lh:['E3','G3'],b:1},
+        {rh:'E4',lh:['B1','B2'],b:1},{rh:'F4',lh:['D3','G3'],b:1},{rh:'G4',lh:['D3','G3'],b:1},
+        {rh:'D4',lh:['G1','G2'],b:2},{rh:'C4',lh:['B2','D3'],b:1},
+        {rh:['E4','C5'],lh:['C2','C3'],b:1},{rh:'G4',lh:['E3','G3'],b:1},{rh:'C5',lh:['E3','G3'],b:1},
+        {rh:['G4','D5'],lh:['C2','C3'],b:1.5},{rh:['G4','E5'],lh:['E3','G3'],b:1.5},
+        {rh:['E4','G4','C5'],lh:['C2','G2','C3'],b:3.5}
       ],
       full: [
-        // 하모니카 오프닝 (연타 없이 멜로디와 내성 화음 교차)
-        {n:'G4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'G4',b:1},{n:'A4',b:0.5},{n:'G4',b:0.5,sync:true},
-        {n:['C3','E4'],b:1},{n:'C4',b:1},{n:'D4',b:1},
-        {n:['B2','E4'],b:0.5},{n:'F4',b:0.5,sync:true},{n:'G4',b:1},{n:'A4',b:0.5},{n:'E4',b:0.5,sync:true},
-        {n:['G2','D4'],b:2},{n:'C4',b:1},
-        {n:['A2','C4'],b:0.5},{n:'D4',b:0.5,sync:true},{n:'E4',b:1},{n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},
-        {n:['F2','A4'],b:1},{n:'G4',b:1},{n:'F4',b:1},
-        {n:['E2','E4'],b:1},{n:'D4',b:1},{n:'C4',b:1},
-        {n:['G2','D4'],b:2},{n:'G4',b:1},
+        // 1. 시그니처 하모니카 & 피아노 인트로 (16마디)
+        {rh:['E4','G4'],lh:['C2','C3'],b:1},{rh:'A4',lh:['E3','G3'],b:1},{rh:'G4',lh:['E3','G3'],b:1},
+        {rh:'E4',lh:['C2','C3'],b:1},{rh:'C4',lh:['E3','G3'],b:1},{rh:'D4',lh:['E3','G3'],b:1},
+        {rh:'E4',lh:['B1','B2'],b:1},{rh:'F4',lh:['D3','G3'],b:1},{rh:'G4',lh:['D3','G3'],b:1},
+        {rh:'D4',lh:['G1','G2'],b:2},{rh:'C4',lh:['B2','D3'],b:1},
+        {rh:'C4',lh:['A1','A2'],b:1},{rh:'D4',lh:['C3','E3'],b:1},{rh:'E4',lh:['C3','E3'],b:1},
+        {rh:'A4',lh:['F1','F2'],b:1},{rh:'G4',lh:['A2','C3'],b:1},{rh:'F4',lh:['A2','C3'],b:1},
+        {rh:'E4',lh:['E1','E2'],b:1},{rh:'D4',lh:['G2','C3'],b:1},{rh:'C4',lh:['G2','C3'],b:1},
+        {rh:'D4',lh:['G1','G2'],b:2},{rh:'G4',lh:['B2','D3'],b:1},
 
-        // 보컬 벌스 ("It's nine o'clock on a Saturday...")
-        {n:['C3','E4'],b:1},{n:'C4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'F4',b:0.5},{n:'E4',b:0.5,sync:true},
-        {n:['B2','D4'],b:1},{n:'B3',b:1},{n:'G3',b:1},
-        {n:['A2','C4'],b:1},{n:'A3',b:0.5},{n:'C4',b:0.5,sync:true},{n:'D4',b:0.5},{n:'C4',b:0.5,sync:true},
-        {n:['G2','B3'],b:1},{n:'G3',b:1},{n:'E3',b:1},
-        {n:['F2','A3'],b:1},{n:'A3',b:0.5},{n:'B3',b:0.5,sync:true},{n:'C4',b:0.5},{n:'D4',b:0.5,sync:true},
-        {n:['E2','C4'],b:1.5},{n:'G3',b:0.5,sync:true},{n:'C4',b:1},
-        {n:['D2','D4'],b:1},{n:'C4',b:1},{n:'B3',b:1},
-        {n:['G2','D4'],b:2},{n:'G4',b:1},
+        // 2. 벌스 ("It's nine o'clock on a Saturday...")
+        {rh:'E4',lh:['C2','C3'],b:1},{rh:'C4',lh:['E3','G3'],b:1},{rh:'E4',lh:['E3','G3'],b:1},
+        {rh:'D4',lh:['B1','B2'],b:1},{rh:'B3',lh:['D3','G3'],b:1},{rh:'G3',lh:['D3','G3'],b:1},
+        {rh:'C4',lh:['A1','A2'],b:1},{rh:'A3',lh:['C3','E3'],b:1},{rh:'C4',lh:['C3','E3'],b:1},
+        {rh:'B3',lh:['G1','G2'],b:1},{rh:'G3',lh:['B2','E3'],b:1},{rh:'E3',lh:['B2','E3'],b:1},
+        {rh:'A3',lh:['F1','F2'],b:1},{rh:'A3',lh:['A2','C3'],b:1},{rh:'B3',lh:['A2','C3'],b:1},
+        {rh:'C4',lh:['E1','E2'],b:1.5},{rh:'G3',b:0.5},{rh:'C4',lh:['G2','C3'],b:1},
+        {rh:'D4',lh:['D2','D3'],b:1},{rh:'C4',lh:['F#3','A3'],b:1},{rh:'B3',lh:['F#3','A3'],b:1},
+        {rh:'D4',lh:['G1','G2'],b:2},{rh:'G4',lh:['B2','D3'],b:1},
 
-        // 코러스 ("Sing us a song, you're the piano man!")
-        {n:['C3','C5'],b:1},{n:'G4',b:0.5},{n:'C5',b:0.5,sync:true},{n:'D5',b:0.5},{n:'E5',b:0.5,sync:true},
-        {n:['B2','D5'],b:1.5},{n:'B4',b:0.5,sync:true},{n:'G4',b:1},
-        {n:['A2','C5'],b:1},{n:'A4',b:0.5},{n:'C5',b:0.5,sync:true},{n:'D5',b:0.5},{n:'E5',b:0.5,sync:true},
-        {n:['G2','C5'],b:1.5},{n:'G4',b:0.5,sync:true},{n:'E4',b:1},
-        {n:['F2','A4'],b:1},{n:'B4',b:1},{n:'C5',b:1},
-        {n:['E2','C5'],b:1},{n:'G4',b:1},{n:'C5',b:1},
-        {n:['D2','D5'],b:1},{n:'E5',b:1},{n:['G2','D5'],b:1},
-        {n:['C3','E4','G4','C5'],b:4}
+        // 3. 코러스 ("Sing us a song, you're the piano man!")
+        {rh:['E4','C5'],lh:['C2','C3'],b:1},{rh:'G4',lh:['E3','G3'],b:1},{rh:'C5',lh:['E3','G3'],b:1},
+        {rh:['G4','D5'],lh:['C2','C3'],b:1.5},{rh:['G4','E5'],lh:['E3','G3'],b:1.5},
+        {rh:['G4','D5'],lh:['B1','B2'],b:1.5},{rh:'B4',b:0.5},{rh:'G4',lh:['D3','G3'],b:1},
+        {rh:'D4',lh:['B1','B2'],b:2},{rh:'G4',lh:['D3','G3'],b:1},
+        {rh:['E4','C5'],lh:['A1','A2'],b:1},{rh:'A4',lh:['C3','E3'],b:1},{rh:'C5',lh:['C3','E3'],b:1},
+        {rh:['A4','D5'],lh:['A1','A2'],b:1.5},{rh:['A4','E5'],lh:['C3','E3'],b:1.5},
+        {rh:['E4','C5'],lh:['G1','G2'],b:1.5},{rh:['G4',b:0.5},{rh:'E4',lh:['C3','E3'],b:1},
+        {rh:'C4',lh:['G1','G2'],b:2},{rh:'G4',lh:['C3','E3'],b:1},
+
+        // 4. 코러스 피날레 & 하모니카 앵콜
+        {rh:['C4','A4'],lh:['F1','F2'],b:1},{rh:'B4',lh:['A2','C3'],b:1},{rh:'C5',lh:['A2','C3'],b:1},
+        {rh:['E4','C5'],lh:['E1','E2'],b:1},{rh:'G4',lh:['G2','C3'],b:1},{rh:'C5',lh:['G2','C3'],b:1},
+        {rh:['F4','D5'],lh:['D2','D3'],b:1},{rh:'E5',lh:['A2','C3'],b:1},{rh:['F4','D5'],lh:['G1','G2'],b:1},
+        {rh:['E4','C5'],lh:['C2','C3'],b:2},{rh:'G4',lh:['E3','G3'],b:1},
+        {rh:['E4','G4','C5'],lh:['C2','G2','C3'],b:4}
+      ]
+    },
+    summer: {
+      // 히사이시 조 - Summer (BPM 136, 원곡 D장조 정확한 음계 & 스타카토 반주 풀버전)
+      bpm: 136,
+      speed: 295,
+      mini: [
+        {rh:'A4',lh:['D2','A2'],b:0.5},{rh:'F#4',b:0.5},{rh:'E4',b:0.5},{rh:'D4',b:0.5},
+        {rh:'E4',lh:['G2','D3'],b:0.5},{rh:'F#4',b:0.5},{rh:'A4',b:1},
+        {rh:'B4',lh:['A2','E3'],b:0.5},{rh:'A4',b:0.5},{rh:'F#4',b:0.5},{rh:'E4',b:0.5},
+        {rh:'D4',lh:['D2','A2'],b:0.5},{rh:'E4',b:0.5},{rh:'F#4',b:1},
+        {rh:['D4','B4'],lh:['G2','D3','G3'],b:1},{rh:'A4',b:0.5},{rh:'B4',b:0.5},
+        {rh:['E4','C#5'],lh:['A2','E3','A3'],b:1},{rh:'B4',b:0.5},{rh:'A4',b:0.5},
+        {rh:['F#4','A4','D5'],lh:['D2','A2','D3'],b:3.5}
+      ],
+      full: [
+        // 1. 인트로 & A파트 메인 테마 (원곡 악보 정밀 채보)
+        {rh:'A4',lh:['D2','A2'],b:0.5},{rh:'F#4',b:0.5},{rh:'E4',b:0.5},{rh:'D4',b:0.5},
+        {rh:'E4',lh:['G2','D3'],b:0.5},{rh:'F#4',b:0.5},{rh:'A4',b:1},
+        {rh:'B4',lh:['A2','E3'],b:0.5},{rh:'A4',b:0.5},{rh:'F#4',b:0.5},{rh:'E4',b:0.5},
+        {rh:'D4',lh:['D2','A2'],b:0.5},{rh:'E4',b:0.5},{rh:'F#4',b:1},
+        {rh:'A4',lh:['B2','F#3'],b:0.5},{rh:'F#4',b:0.5},{rh:'E4',b:0.5},{rh:'D4',b:0.5},
+        {rh:'E4',lh:['G2','D3'],b:0.5},{rh:'F#4',b:0.5},{rh:'A4',b:0.5},{rh:'B4',b:0.5},
+        {rh:'A4',lh:['A2','E3'],b:0.5},{rh:'F#4',b:0.5},{rh:'E4',b:0.5},{rh:'D4',b:0.5},{rh:'D4',lh:['D2','A2','D3'],b:2},
+
+        // 2. A'파트 변주 선율
+        {rh:'A4',lh:['D2','A2'],b:0.5},{rh:'F#4',b:0.5},{rh:'E4',b:0.5},{rh:'D4',b:0.5},
+        {rh:'E4',lh:['G2','D3'],b:0.5},{rh:'F#4',b:0.5},{rh:'A4',b:1},
+        {rh:'B4',lh:['A2','E3'],b:0.5},{rh:'A4',b:0.5},{rh:'F#4',b:0.5},{rh:'E4',b:0.5},
+        {rh:'D4',lh:['D2','A2'],b:0.5},{rh:'F#4',b:0.5},{rh:'E4',b:1},
+        {rh:'D4',lh:['B2','F#3'],b:0.5},{rh:'E4',b:0.5},{rh:'F#4',b:0.5},{rh:'A4',b:0.5},
+        {rh:'B4',lh:['G2','D3'],b:0.5},{rh:'D5',b:0.5},{rh:'E5',b:0.5},{rh:'D5',b:0.5},
+        {rh:'B4',lh:['A2','E3'],b:0.5},{rh:'A4',b:0.5},{rh:'F#4',b:0.5},{rh:'E4',b:0.5},{rh:'D4',lh:['D2','A2','D3'],b:2},
+
+        // 3. B파트 원곡 후렴구
+        {rh:['D4','B4'],lh:['G2','D3','G3'],b:1},{rh:'A4',b:0.5},{rh:'B4',b:0.5},
+        {rh:['E4','C#5'],lh:['A2','E3','A3'],b:1},{rh:'B4',b:0.5},{rh:'A4',b:0.5},
+        {rh:['D4','F#4'],lh:['F#2','C#3','F#3'],b:1},{rh:'A4',b:0.5},{rh:'B4',b:0.5},
+        {rh:['F#4','D5'],lh:['B2','F#3','B3'],b:1},{rh:'B4',b:0.5},{rh:'A4',b:0.5},
+        {rh:['D4','G4'],lh:['G2','D3','G3'],b:0.5},{rh:'A4',b:0.5},{rh:'B4',b:0.5},{rh:'D5',b:0.5},
+        {rh:['E4','E5'],lh:['A2','E3','A3'],b:1},{rh:'D5',b:0.5},{rh:'C#5',b:0.5},
+        {rh:['F#4','D5'],lh:['D2','A2','D3'],b:2},
+
+        // 4. B'파트 옥타브 클라이맥스
+        {rh:['G4','D5'],lh:['G2','D3','G3'],b:1},{rh:'C#5',b:0.5},{rh:'D5',b:0.5},
+        {rh:['A4','E5'],lh:['A2','E3','A3'],b:1},{rh:'D5',b:0.5},{rh:'C#5',b:0.5},
+        {rh:['D4','A4'],lh:['F#2','C#3','F#3'],b:1},{rh:'B4',b:0.5},{rh:'D5',b:0.5},
+        {rh:['A4','F#5'],lh:['B2','F#3','B3'],b:1},{rh:'E5',b:0.5},{rh:'D5',b:0.5},
+        {rh:['D4','B4'],lh:['G2','D3','G3'],b:0.5},{rh:'D5',b:0.5},{rh:'E5',b:0.5},{rh:'F#5',b:0.5},
+        {rh:['A4','E5'],lh:['A2','E3','A3'],b:1},{rh:'D5',b:0.5},{rh:'C#5',b:0.5},
+        {rh:['F#4','A4','D5'],lh:['D2','A2','D3'],b:4}
+      ]
+    },
+    kissrain: {
+      bpm: 80,
+      speed: 280,
+      mini: [
+        {rh:'Bb3',b:0.5},{rh:'F4',b:0.5},{rh:'Bb4',b:0.5},{rh:'C5',b:0.5},{rh:'D5',lh:['Eb2','Bb2','Eb3'],b:1.5},{rh:'C5',b:0.5},
+        {rh:'Bb4',lh:['F2','C3','F3'],b:1.5},{rh:'A4',b:0.5},{rh:'Bb4',lh:['G2','D3','G3'],b:2},
+        {rh:['D4','F4','Bb4'],lh:['Bb1','F2','Bb2'],b:3.5}
+      ],
+      full: [
+        {rh:'Bb3',b:0.5},{rh:'F4',b:0.5},{rh:'Bb4',b:0.5},{rh:'C5',b:0.5},{rh:'D5',lh:['Eb2','Bb2','Eb3'],b:1.5},{rh:'C5',b:0.5},
+        {rh:'Bb4',lh:['F2','C3','F3'],b:1.5},{rh:'A4',b:0.5},{rh:'Bb4',lh:['G2','D3','G3'],b:2},
+        {rh:'Bb3',b:0.5},{rh:'F4',b:0.5},{rh:'Bb4',b:0.5},{rh:'C5',b:0.5},{rh:'D5',lh:['Eb2','Bb2','Eb3'],b:1.5},{rh:'Eb5',b:0.5},
+        {rh:'F5',lh:['F2','C3','F3'],b:1.5},{rh:'D5',b:0.5},{rh:'C5',lh:['Bb2','F3','Bb3'],b:2},
+        {rh:'Bb3',b:0.5},{rh:'C4',b:0.5},{rh:'D4',lh:['Eb2','Bb2','Eb3'],b:1},{rh:'Eb4',b:0.5},{rh:'D4',b:0.5},{rh:'C4',b:0.5},
+        {rh:'Bb3',lh:['F2','C3','F3'],b:1.5},{rh:'Bb3',b:0.5},{rh:'C4',b:0.5},{rh:'D4',lh:['G2','D3','G3'],b:1},
+        {rh:'G4',b:0.5},{rh:'F4',b:0.5},{rh:'D4',b:0.5},{rh:'C4',lh:['F2','C3','F3'],b:1.5},{rh:'Bb3',b:1},
+        // 옥타브 재현
+        {rh:'Bb4',b:0.5},{rh:'F5',b:0.5},{rh:'Bb5',b:0.5},{rh:'C6',b:0.5},{rh:['D5','D6'],lh:['Eb2','Bb2','Eb3'],b:1.5},{rh:['C5','C6'],b:0.5},
+        {rh:['Bb4','Bb5'],lh:['F2','C3','F3'],b:1.5},{rh:['A4','A5'],b:0.5},{rh:['D4','F4','Bb4'],lh:['Bb1','F2','Bb2'],b:4}
+      ]
+    },
+    nocturne: {
+      bpm: 72,
+      speed: 275,
+      mini: [
+        {rh:'Bb3',b:0.5},{rh:'G4',lh:['Eb2','Bb2','G3'],b:2.5},{rh:'F4',b:0.5},{rh:'G4',b:0.5},{rh:'F4',b:0.5},{rh:'Eb4',b:0.5},{rh:'Bb3',b:0.5},
+        {rh:'G4',lh:['G2','D3','Bb3'],b:2},{rh:'C4',b:0.5},{rh:'C5',lh:['C2','G2','Eb3'],b:2},{rh:'G4',b:0.5},
+        {rh:['G4','Bb4','Eb5'],lh:['Eb2','Bb2','Eb3'],b:3.5}
+      ],
+      full: [
+        {rh:'Bb3',b:0.5},{rh:'G4',lh:['Eb2','Bb2','G3'],b:2.5},{rh:'F4',b:0.5},{rh:'G4',b:0.5},{rh:'F4',b:0.5},{rh:'Eb4',b:0.5},{rh:'Bb3',b:0.5},
+        {rh:'G4',lh:['G2','D3','Bb3'],b:2},{rh:'C4',b:0.5},{rh:'C5',lh:['C2','G2','Eb3'],b:2},{rh:'G4',b:0.5},
+        {rh:'Ab4',lh:['F2','C3','Ab3'],b:1.5},{rh:'G4',b:0.5},{rh:'F4',b:0.5},{rh:'Eb4',lh:['Bb1','Bb2','Ab3'],b:1.5},{rh:'D4',b:0.5},{rh:'Eb4',b:0.5},{rh:'F4',b:0.5},
+        {rh:'G4',lh:['Eb2','Bb2','G3'],b:2},{rh:'Eb4',b:0.5},{rh:'Bb3',lh:['Bb1','F2','D3'],b:2},{rh:'Bb3',b:0.5},
+        {rh:'G4',lh:['Eb2','Bb2','G3'],b:1.5},{rh:'Ab4',b:0.5},{rh:'G4',b:0.5},{rh:'F#4',b:0.5},{rh:'G4',b:0.5},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},{rh:'F4',b:0.5},{rh:'Eb4',b:0.5},
+        {rh:'G4',lh:['G2','D3','Bb3'],b:1.5},{rh:'C4',b:0.5},{rh:'C5',lh:['C2','G2','Eb3'],b:1.5},{rh:'D5',b:0.5},{rh:'C5',b:0.5},{rh:'B4',b:0.5},{rh:'C5',b:0.5},{rh:'G4',b:0.5},
+        {rh:'Ab4',lh:['F2','C3','Ab3'],b:1.5},{rh:'G4',b:0.5},{rh:'F4',b:0.5},{rh:'Eb4',lh:['Bb1','Bb2','Ab3'],b:1.5},{rh:'D4',b:0.5},{rh:'F4',b:0.5},{rh:'Eb4',b:0.5},
+        {rh:['G4','Bb4','Eb5'],lh:['Eb2','Bb2','Eb3'],b:4}
+      ]
+    },
+    elise: {
+      bpm: 130,
+      speed: 295,
+      mini: [
+        {rh:'E5',b:0.5},{rh:'D#5',b:0.5},{rh:'E5',b:0.5},{rh:'D#5',b:0.5},{rh:'E5',b:0.5},{rh:'B4',b:0.5},{rh:'D5',b:0.5},{rh:'C5',b:0.5},{rh:'A4',lh:['A2','E3','A3'],b:1.5},
+        {rh:'C4',b:0.5},{rh:'E4',b:0.5},{rh:'A4',b:0.5},{rh:'B4',lh:['E2','E3','G#3'],b:1.5},
+        {rh:['C4','E4','A4'],lh:['A1','E2','A2'],b:3.5}
+      ],
+      full: [
+        {rh:'E5',b:0.5},{rh:'D#5',b:0.5},{rh:'E5',b:0.5},{rh:'D#5',b:0.5},{rh:'E5',b:0.5},{rh:'B4',b:0.5},{rh:'D5',b:0.5},{rh:'C5',b:0.5},{rh:'A4',lh:['A2','E3','A3'],b:1.5},
+        {rh:'C4',b:0.5},{rh:'E4',b:0.5},{rh:'A4',b:0.5},{rh:'B4',lh:['E2','E3','G#3'],b:1.5},
+        {rh:'E4',b:0.5},{rh:'G#4',b:0.5},{rh:'B4',b:0.5},{rh:'C5',lh:['A2','E3','A3'],b:1.5},
+        {rh:'E4',b:0.5},{rh:'E5',b:0.5},{rh:'D#5',b:0.5},{rh:'E5',b:0.5},{rh:'D#5',b:0.5},{rh:'E5',b:0.5},{rh:'B4',b:0.5},{rh:'D5',b:0.5},{rh:'C5',b:0.5},{rh:'A4',lh:['A2','E3','A3'],b:1.5},
+        {rh:'C4',b:0.5},{rh:'E4',b:0.5},{rh:'A4',b:0.5},{rh:'B4',lh:['E2','E3','G#3'],b:1.5},
+        {rh:'E4',b:0.5},{rh:'C5',b:0.5},{rh:'B4',b:0.5},{rh:'A4',lh:['A2','E3','A3'],b:2},
+        // B파트 F장조
+        {rh:'B4',b:0.5},{rh:'C5',b:0.5},{rh:'D5',b:0.5},{rh:'E5',lh:['C3','G3','C4'],b:1.5},
+        {rh:'G4',b:0.5},{rh:'F5',b:0.5},{rh:'E5',b:0.5},{rh:'D5',lh:['G2','D3','G3'],b:1.5},
+        {rh:'F4',b:0.5},{rh:'E5',b:0.5},{rh:'D5',b:0.5},{rh:'C5',lh:['A2','E3','A3'],b:1.5},
+        {rh:'E4',b:0.5},{rh:'D5',b:0.5},{rh:'C5',b:0.5},{rh:'B4',lh:['E2','E3','G#3'],b:1.5},
+        // A파트 재현
+        {rh:'E5',b:0.5},{rh:'D#5',b:0.5},{rh:'E5',b:0.5},{rh:'D#5',b:0.5},{rh:'E5',b:0.5},{rh:'B4',b:0.5},{rh:'D5',b:0.5},{rh:'C5',b:0.5},{rh:'A4',lh:['A2','E3','A3'],b:1.5},
+        {rh:'C4',b:0.5},{rh:'E4',b:0.5},{rh:'A4',b:0.5},{rh:'B4',lh:['E2','E3','G#3'],b:1.5},
+        {rh:'E4',b:0.5},{rh:'C5',b:0.5},{rh:'B4',b:0.5},{rh:['C4','E4','A4'],lh:['A1','E2','A2'],b:4}
       ]
     },
     pirates: {
-      bpm: 112,
-      speed: 295,
+      bpm: 142,
+      speed: 310,
       mini: [
-        {n:'A3',b:0.5},{n:'C4',b:0.5,sync:true},{n:['D3','D4'],b:1},{n:['A3','D4'],b:1},
-        {n:'D4',b:0.5},{n:'E4',b:0.5,sync:true},{n:['Bb2','F4'],b:1},{n:['D4','F4'],b:1},
-        {n:'F4',b:0.5},{n:'G4',b:0.5,sync:true},{n:['C3','E4'],b:1},{n:['C4','E4'],b:1},
-        {n:'D4',b:0.5},{n:'C4',b:0.5,sync:true},{n:['D3','D4'],b:2},
-        {n:['D3','F4','A4','D5'],b:4}
+        {rh:'A3',b:0.5},{rh:'C4',b:0.5},{rh:'D4',lh:['D2','A2','D3'],b:1},{rh:'D4',b:1},
+        {rh:'D4',b:0.5},{rh:'E4',b:0.5},{rh:'F4',lh:['Bb1','F2','Bb2'],b:1},{rh:'F4',b:1},
+        {rh:['F4','A4','D5'],lh:['D2','A2','D3'],b:3.5}
       ],
       full: [
-        {n:'A3',b:0.5},{n:'C4',b:0.5,sync:true},{n:['D3','D4'],b:1},{n:['A3','D4'],b:1},
-        {n:'D4',b:0.5},{n:'E4',b:0.5,sync:true},{n:['Bb2','F4'],b:1},{n:['D4','F4'],b:1},
-        {n:'F4',b:0.5},{n:'G4',b:0.5,sync:true},{n:['C3','E4'],b:1},{n:['C4','E4'],b:1},
-        {n:'D4',b:0.5},{n:'C4',b:0.5,sync:true},{n:['D3','D4'],b:2},
-        {n:'A3',b:0.5},{n:'C4',b:0.5,sync:true},{n:['D3','D4'],b:1},{n:['A3','D4'],b:1},
-        {n:'D4',b:0.5},{n:'F4',b:0.5,sync:true},{n:['G2','G4'],b:1},{n:['D4','G4'],b:1},
-        {n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},{n:['Bb2','Bb4'],b:1},{n:['F4','Bb4'],b:1},
-        {n:'A4',b:0.5},{n:'G4',b:0.5,sync:true},{n:'A4',b:0.5},{n:['D3','D4'],b:1.5},
-        {n:'D4',b:0.5},{n:'E4',b:0.5,sync:true},{n:['Bb2','F4'],b:1},{n:['D4','F4'],b:1},
-        {n:['G2','G4'],b:1},{n:'A4',b:0.5,sync:true},{n:['D3','D4'],b:1.5},
-        {n:'D4',b:0.5},{n:'F4',b:0.5,sync:true},{n:['A2','E4'],b:1},{n:['C#4','E4'],b:1},
-        {n:'F4',b:0.5},{n:'D4',b:0.5,sync:true},{n:['A2','E4'],b:2},
-        {n:['D3','A4'],b:1.5},{n:'Bb4',b:0.5,sync:true},{n:['Bb2','A4'],b:1},{n:'G4',b:1},
-        {n:['C3','F4'],b:1},{n:'E4',b:1},{n:['D3','D4'],b:2},
-        {n:['D3','F4','A4','D5'],b:4}
-      ]
-    },
-    flyingpetals: {
-      bpm: 108,
-      speed: 295,
-      mini: [
-        {n:'E4',b:0.5},{n:'B3',b:0.5,sync:true},{n:'C4',b:0.5},{n:'D4',b:0.5,sync:true},{n:'E4',b:0.5},{n:'F4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},
-        {n:['C3','G4'],b:1},{n:'E4',b:0.5,sync:true},{n:'C4',b:0.5},{n:['G2','D4'],b:1.5},{n:'E4',b:0.5,sync:true},
-        {n:'E4',b:0.5},{n:'F4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'B4',b:0.5},{n:'C5',b:0.5,sync:true},{n:'D5',b:0.5},{n:'E5',b:0.5,sync:true},
-        {n:['C3','E4','G4','C5'],b:4}
-      ],
-      full: [
-        {n:'E4',b:0.5},{n:'B3',b:0.5,sync:true},{n:'C4',b:0.5},{n:'D4',b:0.5,sync:true},{n:'E4',b:0.5},{n:'F4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},
-        {n:['C3','G4'],b:1},{n:'E4',b:0.5,sync:true},{n:'C4',b:0.5},{n:['G2','D4'],b:1.5},{n:'E4',b:0.5,sync:true},
-        {n:['A2','F4'],b:1},{n:'E4',b:0.5,sync:true},{n:'D4',b:0.5},{n:['E2','C4'],b:1.5},{n:'D4',b:0.5,sync:true},
-        {n:'E4',b:0.5},{n:'F4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'B4',b:0.5},{n:'C5',b:0.5,sync:true},{n:'D5',b:0.5},{n:'E5',b:0.5,sync:true},
-        {n:['F2','C5'],b:1},{n:'B4',b:0.5,sync:true},{n:'A4',b:0.5},{n:['G2','G4'],b:1},{n:'A4',b:0.5,sync:true},{n:'B4',b:0.5},
-        {n:['E2','E4'],b:1},{n:'G4',b:0.5,sync:true},{n:'A4',b:0.5},{n:['A2','A4'],b:1.5},{n:'B4',b:0.5,sync:true},
-        {n:'C5',b:0.5},{n:'B4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'G4',b:0.5,sync:true},{n:'F4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'D4',b:0.5},{n:'C4',b:0.5,sync:true},
-        {n:'D4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'F4',b:0.5},{n:'G4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'B4',b:0.5,sync:true},
-        {n:['C3','E4','G4','C5'],b:4}
-      ]
-    },
-    hungarian: {
-      bpm: 106,
-      speed: 295,
-      mini: [
-        {n:['F#2','A4'],b:1.5},{n:'C#5',b:0.5,sync:true},{n:['F#2','D5'],b:1.5},{n:'A4',b:0.5,sync:true},
-        {n:'G#4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'B4',b:1.5},{n:'G#4',b:0.5,sync:true},{n:'A4',b:2},
-        {n:'F#5',b:0.5},{n:'E5',b:0.5,sync:true},{n:'D5',b:0.5},{n:'C#5',b:0.5,sync:true},{n:'B4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'G#4',b:0.5},{n:'F#4',b:0.5,sync:true},
-        {n:['F#2','C#3','A4','C#5','F#5'],b:4}
-      ],
-      full: [
-        {n:['F#2','A4'],b:1.5},{n:'C#5',b:0.5,sync:true},{n:['F#2','D5'],b:1.5},{n:'A4',b:0.5,sync:true},
-        {n:'G#4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'B4',b:1.5},{n:'G#4',b:0.5,sync:true},{n:'A4',b:2},
-        {n:['A2','C#5'],b:1.5},{n:'E5',b:0.5,sync:true},{n:['A2','F#5'],b:1.5},{n:'C#5',b:0.5,sync:true},
-        {n:'B4',b:0.5},{n:'C#5',b:0.5,sync:true},{n:'D5',b:1.5},{n:'B4',b:0.5,sync:true},{n:'C#5',b:2},
-        {n:'F#5',b:0.5},{n:'E5',b:0.5,sync:true},{n:'D5',b:0.5},{n:'C#5',b:0.5,sync:true},{n:'B4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'G#4',b:0.5},{n:'F#4',b:0.5,sync:true},
-        {n:'G#4',b:1},{n:'C#5',b:1},{n:['F#2','F#4'],b:2},
-        {n:'A5',b:0.5},{n:'G#5',b:0.5,sync:true},{n:'F#5',b:0.5},{n:'E5',b:0.5,sync:true},{n:'D5',b:0.5},{n:'C#5',b:0.5,sync:true},{n:'B4',b:0.5},{n:'A4',b:0.5,sync:true},
-        {n:'B4',b:1},{n:'E5',b:1},{n:['A2','A4'],b:2},
-        {n:'F#5',b:0.5},{n:'E5',b:0.5,sync:true},{n:'D5',b:0.5},{n:'C#5',b:0.5,sync:true},{n:'B4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'G#4',b:0.5},
-        {n:['F#2','C#3','A4','C#5','F#5'],b:4}
+        {rh:'A3',b:0.5},{rh:'C4',b:0.5},{rh:'D4',lh:['D2','A2','D3'],b:1},{rh:'D4',b:1},
+        {rh:'D4',b:0.5},{rh:'E4',b:0.5},{rh:'F4',lh:['Bb1','F2','Bb2'],b:1},{rh:'F4',b:1},
+        {rh:'F4',b:0.5},{rh:'G4',b:0.5},{rh:'E4',lh:['C2','G2','C3'],b:1},{rh:'E4',b:1},
+        {rh:'D4',b:0.5},{rh:'C4',b:0.5},{rh:'D4',lh:['D2','A2','D3'],b:2},
+        {rh:'A3',b:0.5},{rh:'C4',b:0.5},{rh:'D4',lh:['D2','A2','D3'],b:1},{rh:'D4',b:1},
+        {rh:'D4',b:0.5},{rh:'F4',b:0.5},{rh:'G4',lh:['G1','D2','G2'],b:1},{rh:'G4',b:1},
+        {rh:'G4',b:0.5},{rh:'A4',b:0.5},{rh:'Bb4',lh:['Bb1','F2','Bb2'],b:1},{rh:'Bb4',b:1},
+        {rh:'A4',b:0.5},{rh:'G4',b:0.5},{rh:'A4',b:0.5},{rh:'D4',lh:['D2','A2','D3'],b:1.5},
+        {rh:['D4','D5'],lh:['D2','A2','D3'],b:1.5},{rh:['E4','E5'],b:0.5},{rh:['F4','F5'],lh:['Bb1','F2','Bb2'],b:1},{rh:['F4','F5'],b:1},
+        {rh:['G4','G5'],lh:['G1','D2','G2'],b:1},{rh:['A4','A5'],b:0.5},{rh:['D4','D5'],lh:['D2','A2','D3'],b:1.5},
+        {rh:['Bb4','Bb5'],lh:['Bb1','F2','Bb2'],b:1},{rh:['A4','A5'],b:1},{rh:['G4','G5'],lh:['C2','G2','C3'],b:1},{rh:['F4','F5'],b:1},
+        {rh:['E4','E5'],lh:['A1','E2','A2'],b:1},{rh:['D4','D5'],b:1},{rh:['F4','A4','D5'],lh:['D2','A2','D3'],b:4}
       ]
     },
     canon: {
-      bpm: 84,
-      speed: 295,
+      bpm: 98,
+      speed: 300,
       mini: [
-        {n:['D3','F#4'],b:2},{n:['A2','E4'],b:2},{n:['B2','D4'],b:2},{n:['F#2','C#4'],b:2},
-        {n:'D4',b:0.5},{n:'F#4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'G4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'D4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'E4',b:0.5,sync:true},
-        {n:'D4',b:0.5},{n:'B3',b:0.5,sync:true},{n:'D4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'B4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'G4',b:0.5,sync:true},
-        {n:['D3','F#4','A4','D5'],b:4}
+        {rh:'F#4',lh:['D2','A2','F#3'],b:2},{rh:'E4',lh:['A1','E2','C#3'],b:2},{rh:'D4',lh:['B1','F#2','D3'],b:2},{rh:'C#4',lh:['F#1','C#2','A2'],b:2},
+        {rh:['F#4','A4','D5'],lh:['D2','A2','D3'],b:3.5}
       ],
       full: [
-        {n:['D3','F#4'],b:2},{n:['A2','E4'],b:2},{n:['B2','D4'],b:2},{n:['F#2','C#4'],b:2},
-        {n:['G2','B3'],b:2},{n:['D3','A3'],b:2},{n:['G2','B3'],b:2},{n:['A2','C#4'],b:2},
-        {n:'D4',b:0.5},{n:'F#4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'G4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'D4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'E4',b:0.5,sync:true},
-        {n:'D4',b:0.5},{n:'B3',b:0.5,sync:true},{n:'D4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'B4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'G4',b:0.5,sync:true},
-        {n:'F#4',b:0.5},{n:'D4',b:0.5,sync:true},{n:'E4',b:0.5},{n:'C#4',b:0.5,sync:true},{n:'D4',b:0.5},{n:'F#4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'A3',b:0.5,sync:true},
-        {n:'B3',b:0.5},{n:'G3',b:0.5,sync:true},{n:'A3',b:0.5},{n:'F#3',b:0.5,sync:true},{n:'D3',b:0.5},{n:'A3',b:0.5,sync:true},{n:'D4',b:0.5},{n:'C#4',b:0.5,sync:true},
-        {n:'D4',b:0.5},{n:'F#4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'D5',b:0.5,sync:true},{n:'F#5',b:0.5},{n:'A5',b:0.5,sync:true},
-        {n:['D3','F#4','A4','D5'],b:4}
+        {rh:'F#4',lh:['D2','A2','F#3'],b:2},{rh:'E4',lh:['A1','E2','C#3'],b:2},{rh:'D4',lh:['B1','F#2','D3'],b:2},{rh:'C#4',lh:['F#1','C#2','A2'],b:2},
+        {rh:'B3',lh:['G1','D2','B2'],b:2},{rh:'A3',lh:['D2','A2','F#3'],b:2},{rh:'B3',lh:['G1','D2','B2'],b:2},{rh:'C#4',lh:['A1','E2','C#3'],b:2},
+        {rh:'D4',lh:['D2','A2','F#3'],b:0.5},{rh:'F#4',b:0.5},{rh:'A4',b:0.5},{rh:'G4',b:0.5},
+        {rh:'F#4',lh:['A1','E2','C#3'],b:0.5},{rh:'D4',b:0.5},{rh:'F#4',b:0.5},{rh:'E4',b:0.5},
+        {rh:'D4',lh:['B1','F#2','D3'],b:0.5},{rh:'B3',b:0.5},{rh:'D4',b:0.5},{rh:'A4',b:0.5},
+        {rh:'G4',lh:['F#1','C#2','A2'],b:0.5},{rh:'B4',b:0.5},{rh:'A4',b:0.5},{rh:'G4',b:0.5},
+        {rh:'F#5',lh:['D2','A2','F#3'],b:0.5},{rh:'D5',b:0.5},{rh:'E5',b:0.5},{rh:'C#5',b:0.5},
+        {rh:'D5',lh:['A1','E2','C#3'],b:0.5},{rh:'B4',b:0.5},{rh:'C#5',b:0.5},{rh:'A4',b:0.5},
+        {rh:['F#4','A4','D5'],lh:['D2','A2','D3'],b:4}
       ]
     },
     turkish: {
-      bpm: 106,
-      speed: 305,
-      mini: [
-        {n:'B4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'G#4',b:0.5},{n:'A4',b:0.5,sync:true},{n:['A2','C5'],b:1.5},
-        {n:'D5',b:0.5},{n:'C5',b:0.5,sync:true},{n:'B4',b:0.5},{n:'C5',b:0.5,sync:true},{n:['A2','E5'],b:1.5},
-        {n:'B5',b:0.5},{n:'A5',b:0.5,sync:true},{n:'G#5',b:0.5},{n:'A5',b:0.5,sync:true},{n:'B5',b:0.5},{n:'A5',b:0.5,sync:true},{n:'G#5',b:0.5},{n:'A5',b:0.5,sync:true},{n:['A2','C6'],b:1.5},
-        {n:['A2','C#4','E4','A4','C#5','E5','A5'],b:4}
-      ],
-      full: [
-        {n:'B4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'G#4',b:0.5},{n:'A4',b:0.5,sync:true},{n:['A2','C5'],b:1.5},
-        {n:'D5',b:0.5},{n:'C5',b:0.5,sync:true},{n:'B4',b:0.5},{n:'C5',b:0.5,sync:true},{n:['A2','E5'],b:1.5},
-        {n:'F5',b:0.5},{n:'E5',b:0.5,sync:true},{n:'D#5',b:0.5},{n:'E5',b:0.5,sync:true},
-        {n:'B5',b:0.5},{n:'A5',b:0.5,sync:true},{n:'G#5',b:0.5},{n:'A5',b:0.5,sync:true},{n:'B5',b:0.5},{n:'A5',b:0.5,sync:true},{n:'G#5',b:0.5},{n:'A5',b:0.5,sync:true},{n:['A2','C6'],b:1.5},
-        {n:'A5',b:0.5},{n:'C6',b:0.5,sync:true},{n:'G5',b:0.5},{n:'A5',b:0.5,sync:true},{n:'B5',b:0.5},{n:'A5',b:0.5,sync:true},{n:'G5',b:0.5},{n:'A5',b:0.5,sync:true},
-        {n:'G5',b:0.5},{n:'A5',b:0.5,sync:true},{n:'B5',b:0.5},{n:'A5',b:0.5,sync:true},{n:'G5',b:0.5},{n:'F#5',b:0.5,sync:true},{n:['E2','E5'],b:1.5},
-        {n:'C#5',b:0.5},{n:'D5',b:0.5,sync:true},{n:'E5',b:0.5},{n:'F#5',b:0.5,sync:true},{n:'G#5',b:0.5},{n:'A5',b:0.5,sync:true},{n:'G#5',b:0.5},{n:'F#5',b:0.5,sync:true},{n:['B2','B4'],b:1.5},
-        {n:'B5',b:0.5},{n:'A5',b:0.5,sync:true},{n:'G#5',b:0.5},{n:'A5',b:0.5,sync:true},{n:'B5',b:0.5},{n:'A5',b:0.5,sync:true},{n:'G#5',b:0.5},{n:'A5',b:0.5,sync:true},
-        {n:['A2','C#4','E4','A4','C#5','E5','A5'],b:4}
-      ]
-    },
-    campanella: {
-      // [재편곡] 고음 D#6 페달포인트를 원곡의 화음 분산화음(G#4-B4-D#5-G#5)과 교차시켜 피로도와 연타감 대폭 완화
-      bpm: 102,
-      speed: 310,
-      mini: [
-        {n:'D#5',b:0.5},{n:'G#5',b:0.5,sync:true},{n:'D#5',b:0.5},{n:'B5',b:0.5,sync:true},{n:'C#5',b:0.5},{n:'A#5',b:0.5,sync:true},{n:'B4',b:0.5},{n:'G#5',b:0.5,sync:true},
-        {n:'B4',b:0.5},{n:'G#5',b:0.5,sync:true},{n:'A#4',b:0.5},{n:'F#5',b:0.5,sync:true},{n:'G#4',b:0.5},{n:'E5',b:0.5,sync:true},{n:'A#4',b:0.5},{n:'F#5',b:0.5,sync:true},
-        {n:'B4',b:0.5},{n:'G#5',b:0.5,sync:true},{n:'G#4',b:0.5},{n:'E5',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'D#5',b:0.5,sync:true},{n:'E4',b:0.5},{n:'C#5',b:0.5,sync:true},
-        {n:['G#2','D#3','G#3','B3','D#4','G#4','D#5'],b:4}
-      ],
-      full: [
-        {n:'D#5',b:0.5},{n:'G#5',b:0.5,sync:true},{n:'D#5',b:0.5},{n:'B5',b:0.5,sync:true},{n:'C#5',b:0.5},{n:'A#5',b:0.5,sync:true},{n:'B4',b:0.5},{n:'G#5',b:0.5,sync:true},
-        {n:'B4',b:0.5},{n:'G#5',b:0.5,sync:true},{n:'A#4',b:0.5},{n:'F#5',b:0.5,sync:true},{n:'G#4',b:0.5},{n:'E5',b:0.5,sync:true},{n:'A#4',b:0.5},{n:'F#5',b:0.5,sync:true},
-        {n:'B4',b:0.5},{n:'G#5',b:0.5,sync:true},{n:'G#4',b:0.5},{n:'E5',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'D#5',b:0.5,sync:true},{n:'E4',b:0.5},{n:'C#5',b:0.5,sync:true},
-        {n:'D#4',b:1},{n:'D#5',b:1},{n:['G#2','D#4'],b:2},
-        {n:'D#5',b:0.5},{n:'G#5',b:0.5,sync:true},{n:'E5',b:0.5},{n:'G#5',b:0.5,sync:true},{n:'F#5',b:0.5},{n:'A#5',b:0.5,sync:true},{n:'G#5',b:0.5},{n:'B5',b:0.5,sync:true},
-        {n:'A#5',b:0.5},{n:'C#6',b:0.5,sync:true},{n:'B5',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'C#6',b:0.5},{n:'B5',b:0.5,sync:true},{n:'D#6',b:1.5},
-        {n:['G#2','D#3','G#3','B3','D#4','G#4','D#5'],b:4}
-      ]
-    },
-    impromptu: {
-      bpm: 104,
+      bpm: 140,
       speed: 315,
       mini: [
-        {n:['C#2','C#3'],b:1.5},{n:'G#4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'G#4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'G#4',b:0.5,sync:true},{n:'C#5',b:0.5},{n:'E5',b:0.5,sync:true},{n:'D#5',b:0.5},
-        {n:'C#5',b:0.5,sync:true},{n:'D#5',b:0.5},{n:'C#5',b:0.5,sync:true},{n:'C5',b:0.5},{n:'C#5',b:0.5,sync:true},{n:'E5',b:0.5},{n:'G#5',b:0.5,sync:true},{n:'F#5',b:0.5},
-        {n:['C#2','G#3','E4','C#5','G#5'],b:4}
+        {rh:'B4',b:0.5},{rh:'A4',b:0.5},{rh:'G#4',b:0.5},{rh:'A4',b:0.5},{rh:'C5',lh:['A2','E3','A3'],b:1.5},
+        {rh:'D5',b:0.5},{rh:'C5',b:0.5},{rh:'B4',b:0.5},{rh:'C5',b:0.5},{rh:'E5',lh:['A2','E3','A3'],b:1.5},
+        {rh:['C5','E5','A5'],lh:['A1','E2','A2'],b:3.5}
       ],
       full: [
-        {n:['C#2','C#3'],b:1.5},{n:'G#4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'G#4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'G#4',b:0.5,sync:true},{n:'C#5',b:0.5},{n:'E5',b:0.5,sync:true},{n:'D#5',b:0.5},
-        {n:'C#5',b:0.5,sync:true},{n:'D#5',b:0.5},{n:'C#5',b:0.5,sync:true},{n:'C5',b:0.5},{n:'C#5',b:0.5,sync:true},{n:'E5',b:0.5},{n:'G#5',b:0.5,sync:true},{n:'F#5',b:0.5},
-        {n:'A5',b:0.5,sync:true},{n:'G#5',b:0.5},{n:'F#5',b:0.5,sync:true},{n:'E5',b:0.5},{n:'D#5',b:0.5,sync:true},{n:'C#5',b:0.5},{n:'C5',b:0.5,sync:true},{n:'C#5',b:0.5},
-        {n:'D#5',b:0.5,sync:true},{n:'E5',b:0.5},{n:'F#5',b:0.5,sync:true},{n:'G#5',b:0.5},{n:'A5',b:0.5,sync:true},{n:'B5',b:0.5},{n:'C#6',b:1.5},
-        {n:['C#2','G#3','E4','C#5','G#5'],b:4}
+        {rh:'B4',b:0.5},{rh:'A4',b:0.5},{rh:'G#4',b:0.5},{rh:'A4',b:0.5},{rh:'C5',lh:['A2','E3','A3'],b:1.5},
+        {rh:'D5',b:0.5},{rh:'C5',b:0.5},{rh:'B4',b:0.5},{rh:'C5',b:0.5},{rh:'E5',lh:['A2','E3','A3'],b:1.5},
+        {rh:'F5',b:0.5},{rh:'E5',b:0.5},{rh:'D#5',b:0.5},{rh:'E5',b:0.5},
+        {rh:'B5',b:0.5},{rh:'A5',b:0.5},{rh:'G#5',b:0.5},{rh:'A5',b:0.5},{rh:'B5',b:0.5},{rh:'A5',b:0.5},{rh:'G#5',b:0.5},{rh:'A5',b:0.5},{rh:'C6',lh:['A2','E3','A3'],b:1.5},
+        {rh:['A4','A5'],lh:['A2','E3','A3'],b:1},{rh:['B4','B5'],lh:['E2','B2','E3'],b:1},{rh:['C#5','C#6'],lh:['A2','E3','A3'],b:1},{rh:['B4','B5'],lh:['E2','B2','E3'],b:1},
+        {rh:['A4','A5'],lh:['D2','A2','D3'],b:1},{rh:['G#4','G#5'],lh:['E2','B2','E3'],b:1},{rh:['F#4','F#5'],lh:['B1','F#2','B2'],b:1},{rh:['E4','E5'],lh:['E2','B2','E3'],b:1},
+        {rh:['C#5','E5','A5'],lh:['A1','E2','A2'],b:4}
       ]
     },
     moonlight: {
-      // [재편곡] 속도 완화 + 탑노트 동일음 연타를 옥타브/화음 응답으로 변경하여 손맛과 클리어 가능성 극대화
-      bpm: 106,
-      speed: 315,
+      bpm: 138,
+      speed: 325,
       mini: [
-        {n:'G#3',b:0.5},{n:'C#4',b:0.5,sync:true},{n:'E4',b:0.5},{n:'G#4',b:0.5,sync:true},{n:'C#5',b:0.5},{n:'E5',b:0.5,sync:true},
-        {n:['C#3','G#5'],b:1},{n:['E4','C#5','G#5'],b:1},
-        {n:'E5',b:0.5},{n:'C#5',b:0.5,sync:true},{n:'G#4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'C#4',b:0.5},{n:'G#3',b:0.5,sync:true},
-        {n:['C#2','G#3','E4','C#5','G#5'],b:4}
+        {rh:'G#3',lh:['C#2','G#2','C#3'],b:0.5},{rh:'C#4',b:0.5},{rh:'E4',b:0.5},{rh:'G#4',b:0.5},{rh:'C#5',b:0.5},{rh:'E5',b:0.5},
+        {rh:['G#4','G#5'],lh:['C#2','G#2','C#3'],b:1},{rh:['G#4','G#5'],b:1},
+        {rh:['E4','G#4','C#5','G#5'],lh:['C#2','G#2','C#3'],b:3.5}
       ],
       full: [
-        {n:'G#3',b:0.5},{n:'C#4',b:0.5,sync:true},{n:'E4',b:0.5},{n:'G#4',b:0.5,sync:true},{n:'C#5',b:0.5},{n:'E5',b:0.5,sync:true},
-        {n:['C#3','G#5'],b:1},{n:['E4','C#5','G#5'],b:1},
-        {n:'A3',b:0.5},{n:'C#4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'C#5',b:0.5},{n:'F#5',b:0.5,sync:true},
-        {n:['F#2','A5'],b:1},{n:['F#4','C#5','A5'],b:1},
-        {n:'C4',b:0.5},{n:'D#4',b:0.5,sync:true},{n:'G#4',b:0.5},{n:'C5',b:0.5,sync:true},{n:'D#5',b:0.5},{n:'G#5',b:0.5,sync:true},
-        {n:'C6',b:0.5},{n:'D#6',b:0.5,sync:true},{n:['G#2','G#5'],b:1},{n:['D#4','C5','G#5'],b:1},
-        {n:'E5',b:0.5},{n:'C#5',b:0.5,sync:true},{n:'G#4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'C#4',b:0.5},{n:'G#3',b:0.5,sync:true},
-        {n:['C#2','G#3','E4','C#5','G#5'],b:4}
+        {rh:'G#3',lh:['C#2','G#2','C#3'],b:0.5},{rh:'C#4',b:0.5},{rh:'E4',b:0.5},{rh:'G#4',b:0.5},{rh:'C#5',b:0.5},{rh:'E5',b:0.5},
+        {rh:['G#4','G#5'],lh:['C#2','G#2','C#3'],b:1},{rh:['G#4','G#5'],b:1},
+        {rh:'A3',lh:['F#1','C#2','F#2'],b:0.5},{rh:'C#4',b:0.5},{rh:'F#4',b:0.5},{rh:'A4',b:0.5},{rh:'C#5',b:0.5},{rh:'F#5',b:0.5},
+        {rh:['A4','A5'],lh:['F#1','C#2','F#2'],b:1},{rh:['A4','A5'],b:1},
+        {rh:'C4',lh:['G#1','D#2','G#2'],b:0.5},{rh:'D#4',b:0.5},{rh:'G#4',b:0.5},{rh:'C5',b:0.5},{rh:'D#5',b:0.5},{rh:'G#5',b:0.5},
+        {rh:['G#4','G#5'],lh:['G#1','D#2','G#2'],b:1},{rh:['G#4','G#5'],b:1},
+        {rh:'E5',b:0.5},{rh:'C#5',b:0.5},{rh:'G#4',b:0.5},{rh:'E4',b:0.5},{rh:'C#4',b:0.5},{rh:'G#3',b:0.5},
+        {rh:['E4','G#4','C#5','G#5'],lh:['C#2','G#2','C#3'],b:4}
       ]
     },
     bumblebee: {
-      bpm: 108,
-      speed: 325,
+      bpm: 148,
+      speed: 335,
       mini: [
-        {n:'E5',b:0.5},{n:'D#5',b:0.5,sync:true},{n:'D5',b:0.5},{n:'C#5',b:0.5,sync:true},{n:'C5',b:0.5},{n:'B4',b:0.5,sync:true},{n:'A#4',b:0.5},{n:'A4',b:0.5,sync:true},
-        {n:'G#4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'A#4',b:0.5},{n:'B4',b:0.5,sync:true},{n:'C5',b:0.5},{n:'B4',b:0.5,sync:true},{n:'A#4',b:0.5},{n:'A4',b:0.5,sync:true},
-        {n:'G#4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'B4',b:0.5},{n:'C5',b:0.5,sync:true},{n:'D5',b:0.5},{n:'E5',b:0.5,sync:true},
-        {n:['A2','E3','A3','C4','E4','A4','E5'],b:4}
+        {rh:'E5',lh:['A1','E2','A2'],b:0.5},{rh:'D#5',b:0.5},{rh:'D5',b:0.5},{rh:'C#5',b:0.5},{rh:'C5',b:0.5},{rh:'B4',b:0.5},{rh:'A#4',b:0.5},{rh:'A4',b:0.5},
+        {rh:['C5','E5','A5'],lh:['A1','E2','A2'],b:3.5}
       ],
       full: [
-        {n:'E5',b:0.5},{n:'D#5',b:0.5,sync:true},{n:'D5',b:0.5},{n:'C#5',b:0.5,sync:true},{n:'C5',b:0.5},{n:'B4',b:0.5,sync:true},{n:'A#4',b:0.5},{n:'A4',b:0.5,sync:true},
-        {n:'G#4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'A#4',b:0.5},{n:'B4',b:0.5,sync:true},{n:'C5',b:0.5},{n:'B4',b:0.5,sync:true},{n:'A#4',b:0.5},{n:'A4',b:0.5,sync:true},
-        {n:'G#4',b:0.5},{n:'G4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'F4',b:0.5,sync:true},{n:'E4',b:0.5},{n:'F4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'G4',b:0.5,sync:true},
-        {n:'G#4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'A#4',b:0.5},{n:'B4',b:0.5,sync:true},{n:'C5',b:0.5},{n:'C#5',b:0.5,sync:true},{n:'D5',b:0.5},{n:'D#5',b:0.5,sync:true},
-        {n:'E5',b:0.5},{n:'D#5',b:0.5,sync:true},{n:'D5',b:0.5},{n:'C#5',b:0.5,sync:true},{n:'C5',b:0.5},{n:'B4',b:0.5,sync:true},{n:'A#4',b:0.5},{n:'A4',b:0.5,sync:true},
-        {n:'G#4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'B4',b:0.5},{n:'C5',b:0.5,sync:true},{n:'D5',b:0.5},{n:'E5',b:0.5,sync:true},
-        {n:['A2','E3','A3','C4','E4','A4','E5'],b:4}
+        {rh:'E5',lh:['A1','E2','A2'],b:0.5},{rh:'D#5',b:0.5},{rh:'D5',b:0.5},{rh:'C#5',b:0.5},{rh:'C5',b:0.5},{rh:'B4',b:0.5},{rh:'A#4',b:0.5},{rh:'A4',b:0.5},
+        {rh:'G#4',lh:['E1','B1','E2'],b:0.5},{rh:'A4',b:0.5},{rh:'A#4',b:0.5},{rh:'B4',b:0.5},{rh:'C5',b:0.5},{rh:'B4',b:0.5},{rh:'A#4',b:0.5},{rh:'A4',b:0.5},
+        {rh:'G#4',lh:['D1','A1','D2'],b:0.5},{rh:'G4',b:0.5},{rh:'F#4',b:0.5},{rh:'F4',b:0.5},{rh:'E4',b:0.5},{rh:'F4',b:0.5},{rh:'F#4',b:0.5},{rh:'G4',b:0.5},
+        {rh:'G#4',lh:['E1','B1','E2'],b:0.5},{rh:'A4',b:0.5},{rh:'A#4',b:0.5},{rh:'B4',b:0.5},{rh:'C5',b:0.5},{rh:'C#5',b:0.5},{rh:'D5',b:0.5},{rh:'D#5',b:0.5},
+        {rh:'E5',lh:['A1','E2','A2'],b:0.5},{rh:'D#5',b:0.5},{rh:'D5',b:0.5},{rh:'C#5',b:0.5},{rh:'C5',b:0.5},{rh:'B4',b:0.5},{rh:'A#4',b:0.5},{rh:'A4',b:0.5},
+        {rh:'G#4',lh:['E1','B1','E2'],b:0.5},{rh:'A4',b:0.5},{rh:'B4',b:0.5},{rh:'C5',b:0.5},{rh:'D5',b:0.5},{rh:'E5',b:0.5},
+        {rh:['C5','E5','A5'],lh:['A1','E2','A2'],b:4}
       ]
     }
   };
@@ -1357,16 +1395,10 @@
       labels: ['A', 'S', 'D', 'F', 'J', 'K', 'L', ';'],
       colors: ['#00f0ff', '#00b8ff', '#5b7fff', '#9d5cff', '#ff2a85', '#ff6b4a', '#ffd700', '#00ffa3'],
       keyMap: {
-        'a': 0, 'ㅁ': 0,
-        's': 1, 'ㄴ': 1,
-        'd': 2, 'ㅇ': 2,
-        'f': 3, 'ㄹ': 3,
-        'j': 4, 'ㅓ': 4,
-        'k': 5, 'ㅏ': 5,
-        'l': 6, 'ㅣ': 6,
-        ';': 7
+        'a': 0, 'ㅁ': 0, 's': 1, 'ㄴ': 1, 'd': 2, 'ㅇ': 2, 'f': 3, 'ㄹ': 3,
+        'j': 4, 'ㅓ': 4, 'k': 5, 'ㅏ': 5, 'l': 6, 'ㅣ': 6, ';': 7
       },
-      scoreMult: 1.5
+      scoreMult: 1.6
     }
   };
 
@@ -1387,13 +1419,11 @@
   let maxCombo = 0;
   let lives = 3;
   let bestScore = Number(localStorage.getItem('askl_piano_best') || 0);
-  let baseSpeed = 235;
+  let baseSpeed = 280;
   let totalNotes = 0;
   let processedNotes = 0;
   let lastTime = 0;
   let holdTickTimer = 0;
-
-  const TAP_TILE_HEIGHT = 104;
 
   function renderKeyGuide() {
     const guide = document.getElementById('key-guide');
@@ -1446,10 +1476,9 @@
   });
 
   function startGame() {
-    if (!audioCtx) audioCtx = new AudioCtx();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-
+    initPianoEngine();
     resizeCanvas();
+
     const cfg = MODE_CONFIGS[selectedKeyMode];
     const numLanes = cfg.lanes;
 
@@ -1467,59 +1496,102 @@
     processedNotes = 0;
 
     const songData = SONGS[selectedSong];
-    const activeNotes = songData[selectedLength] || songData.full;
+    const rawNotes = songData[selectedLength] || songData.full;
     baseSpeed = songData.speed;
-    totalNotes = activeNotes.length;
 
+    // 절대 박자 시간(secPerBeat)과 낙하 픽셀(pxPerBeat)의 완벽한 1:1 비례 배치
     const secPerBeat = 60 / songData.bpm;
     const pxPerBeat = baseSpeed * secPerBeat;
-    const mapTo8Lane = buildPitchTo8LaneMapper(activeNotes);
+    const startAnchorY = -160;
 
-    let currentBottomY = -180;
-    let lastLane = -1;
+    if (selectedKeyMode === 'hard') {
+      const groupedEvents = expandForHard(rawNotes);
+      totalNotes = groupedEvents.reduce((acc, g) => acc + g.items.length, 0);
 
-    activeNotes.forEach((item, idx) => {
-      let lane;
-      if (selectedKeyMode === 'hard') {
-        lane = mapTo8Lane(item.n, lastLane, idx);
-      } else {
+      let beatCursor = 0;
+      groupedEvents.forEach(group => {
+        const eventBottomY = startAnchorY - (beatCursor * pxPerBeat);
+
+        group.items.forEach(ev => {
+          const exactBeatPx = ev.b * pxPerBeat;
+          const isHold = ev.b >= 1.5;
+          // 8분음표(0.5박) 연속 연타 시에도 타일이 서로 겹치거나 밀리지 않도록 정확한 비율 높이 적용
+          const tapHeight = Math.max(56, Math.min(110, Math.round(exactBeatPx * 0.88)));
+          const tileHeight = isHold ? Math.max(120, Math.round(exactBeatPx * 0.92)) : tapHeight;
+          const holdDurationSec = isHold ? (ev.b * secPerBeat) : 0;
+
+          let beatLabel = 'HOLD';
+          if (ev.b >= 4) beatLabel = '4 BEAT';
+          else if (ev.b >= 2) beatLabel = `${ev.b} BEAT`;
+
+          tiles.push({
+            lane: ev.lane,
+            y: eventBottomY - tileHeight,
+            height: tileHeight,
+            note: ev.n,
+            beat: ev.b,
+            beatLabel,
+            holdDurationSec,
+            isHold,
+            isChordPair: ev.isChordPair,
+            hand: ev.hand,
+            holding: false,
+            holdProgress: 0,
+            soundCtrl: null,
+            hit: false,
+            missed: false
+          });
+        });
+
+        beatCursor += group.stepBeat;
+      });
+    } else {
+      const easyNotes = simplifyForEasy(rawNotes);
+      totalNotes = easyNotes.length;
+      let lastLane = -1;
+      let beatCursor = 0;
+
+      easyNotes.forEach(item => {
+        let lane;
         do {
           lane = Math.floor(Math.random() * 4);
         } while (lane === lastLane);
-      }
-      lastLane = lane;
+        lastLane = lane;
 
-      const exactBeatPx = item.b * pxPerBeat;
-      const isHold = item.b >= 1.5;
-      const isSync = Boolean(item.sync);
+        const eventBottomY = startAnchorY - (beatCursor * pxPerBeat);
+        const exactBeatPx = item.b * pxPerBeat;
+        const isHold = item.b >= 1.5;
+        const tapHeight = Math.max(58, Math.min(110, Math.round(exactBeatPx * 0.88)));
+        const tileHeight = isHold ? Math.max(120, Math.round(exactBeatPx * 0.92)) : tapHeight;
+        const holdDurationSec = isHold ? (item.b * secPerBeat) : 0;
 
-      const tileHeight = isHold ? Math.max(125, Math.round(exactBeatPx * 0.88)) : TAP_TILE_HEIGHT;
-      const holdDurationSec = isHold ? (item.b * secPerBeat) : 0;
+        let beatLabel = 'HOLD';
+        if (item.b >= 4) beatLabel = '4 BEAT';
+        else if (item.b >= 2) beatLabel = `${item.b} BEAT`;
 
-      let beatLabel = 'HOLD';
-      if (item.b >= 4) beatLabel = '4 BEAT';
-      else if (item.b >= 2) beatLabel = `${item.b} BEAT`;
+        tiles.push({
+          lane,
+          y: eventBottomY - tileHeight,
+          height: tileHeight,
+          note: item.n,
+          beat: item.b,
+          beatLabel,
+          holdDurationSec,
+          isHold,
+          isChordPair: false,
+          hand: 'RH',
+          holding: false,
+          holdProgress: 0,
+          soundCtrl: null,
+          hit: false,
+          missed: false
+        });
 
-      tiles.push({
-        index: idx,
-        lane,
-        y: currentBottomY - tileHeight,
-        height: tileHeight,
-        note: item.n,
-        beat: item.b,
-        beatLabel,
-        holdDurationSec,
-        isHold,
-        isSync,
-        holding: false,
-        holdProgress: 0,
-        soundCtrl: null,
-        hit: false,
-        missed: false
+        beatCursor += item.b;
       });
+    }
 
-      currentBottomY -= exactBeatPx;
-    });
+    tiles.sort((a, b) => (b.y + b.height) - (a.y + a.height));
 
     updateHUD();
     document.getElementById('start-screen').classList.add('hidden');
@@ -1608,8 +1680,7 @@
       const angle = Math.random() * Math.PI * 2;
       const speed = 70 + Math.random() * 200;
       particles.push({
-        x,
-        y,
+        x, y,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
         alpha: 1,
@@ -1626,7 +1697,7 @@
   function checkAllNotesDone() {
     if (processedNotes >= totalNotes && !activeHoldTiles.some(t => t !== null)) {
       const lenStr = selectedLength === 'mini' ? 'MINI' : 'FULL';
-      const keyStr = selectedKeyMode === 'hard' ? 'HARD · 8K' : 'EASY · 4K';
+      const keyStr = selectedKeyMode === 'hard' ? 'HARD · 양손 화음' : 'EASY · 4K';
       setTimeout(() => {
         if (gameState === 'PLAYING') {
           finishGame(true, `[${lenStr} / ${keyStr}] 완주 성공!`);
@@ -1663,14 +1734,14 @@
     const tileTop = targetTile.y;
 
     if (targetTile.isHold) {
-      if (tileBottom >= hitLineY - 150 && tileBottom <= hitLineY + 115) {
+      if (tileBottom >= hitLineY - 150 && tileBottom <= hitLineY + 120) {
         targetTile.holding = true;
         activeHoldTiles[lane] = targetTile;
         targetTile.soundCtrl = playPianoNote(targetTile.note, targetTile.holdDurationSec);
 
         combo++;
         if (combo > maxCombo) maxCombo = combo;
-        score += Math.round(100 * cfg.scoreMult);
+        score += Math.round(110 * cfg.scoreMult);
         updateHUD();
 
         createParticles(centerX, hitLineY - 20, cfg.colors[lane], 14);
@@ -1681,7 +1752,7 @@
       return;
     }
 
-    if (tileBottom >= hitLineY - 150 && tileTop <= hitLineY + 110) {
+    if (tileBottom >= hitLineY - 150 && tileTop <= hitLineY + 115) {
       targetTile.hit = true;
       processedNotes++;
       playPianoNote(targetTile.note, 0);
@@ -1693,10 +1764,10 @@
       let points = 100;
       let judgeColor = '#00f0ff';
 
-      if (diff < 70) {
-        judge = targetTile.isSync ? 'SYNC!' : 'PERFECT!';
-        points = targetTile.isSync ? 180 : 150;
-        judgeColor = targetTile.isSync ? '#ff88ff' : '#ffd700';
+      if (diff < 75) {
+        judge = targetTile.isChordPair ? 'CHORD!' : 'PERFECT!';
+        points = targetTile.isChordPair ? 180 : 150;
+        judgeColor = targetTile.isChordPair ? '#00ffa3' : '#ffd700';
       }
 
       combo++;
@@ -1774,24 +1845,25 @@
     }
   });
 
-  let pointerLane = -1;
+  let activePointers = new Map();
   canvas.addEventListener('pointerdown', (e) => {
     const cfg = MODE_CONFIGS[selectedKeyMode];
     const rect = canvas.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const lane = Math.floor(x / (rect.width / cfg.lanes));
     if (lane >= 0 && lane < cfg.lanes) {
-      pointerLane = lane;
+      activePointers.set(e.pointerId, lane);
       keyPressed[lane] = true;
       handleLaneDown(lane);
     }
   });
 
-  window.addEventListener('pointerup', () => {
-    if (pointerLane !== -1) {
-      keyPressed[pointerLane] = false;
-      handleLaneUp(pointerLane);
-      pointerLane = -1;
+  window.addEventListener('pointerup', (e) => {
+    if (activePointers.has(e.pointerId)) {
+      const lane = activePointers.get(e.pointerId);
+      activePointers.delete(e.pointerId);
+      keyPressed[lane] = false;
+      handleLaneUp(lane);
     }
   });
 
@@ -1832,8 +1904,8 @@
       }
 
       if (selectedKeyMode === 'hard' && i === 4) {
-        ctx.strokeStyle = 'rgba(255, 42, 133, 0.45)';
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(255, 42, 133, 0.5)';
+        ctx.lineWidth = 2.5;
       } else {
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
         ctx.lineWidth = 1;
@@ -1906,7 +1978,7 @@
       }
 
       const checkY = t.isHold ? (t.y + t.height) : t.y;
-      if (!t.hit && !t.missed && !t.holding && checkY > hitLineY + 95) {
+      if (!t.hit && !t.missed && !t.holding && checkY > hitLineY + 100) {
         t.missed = true;
         processedNotes++;
         const centerX = t.lane * laneWidth + laneWidth / 2;
@@ -1932,9 +2004,9 @@
           tileGrad.addColorStop(0, '#ffd700');
           tileGrad.addColorStop(0.4, color);
           tileGrad.addColorStop(1, '#1a2342');
-        } else if (t.isSync) {
+        } else if (t.isChordPair) {
           tileGrad.addColorStop(0, '#ffffff');
-          tileGrad.addColorStop(0.22, color);
+          tileGrad.addColorStop(0.2, color);
           tileGrad.addColorStop(1, '#161d38');
         } else {
           tileGrad.addColorStop(0, color);
@@ -1967,31 +2039,31 @@
             ctx.textAlign = 'center';
             ctx.fillText(`${pct}%`, x + tw / 2, Math.max(drawY + 34, hitLineY - 58));
           }
-        } else if (t.isSync && !t.missed) {
+        } else if (t.isChordPair && !t.missed && drawHeight >= 56) {
           ctx.fillStyle = 'rgba(10, 14, 28, 0.78)';
           ctx.beginPath();
-          ctx.roundRect(x + tw / 2 - 13, drawY + 8, 26, 15, 5);
+          ctx.roundRect(x + tw / 2 - 14, drawY + 6, 28, 13, 5);
           ctx.fill();
 
-          ctx.fillStyle = '#ff6ba9';
-          ctx.font = '900 9px Orbitron, sans-serif';
+          ctx.fillStyle = t.hand === 'LH' ? '#00f0ff' : '#ffd700';
+          ctx.font = '900 8.5px Orbitron, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('½', x + tw / 2, drawY + 18);
+          ctx.fillText(t.hand, x + tw / 2, drawY + 15.5);
         }
 
-        ctx.strokeStyle = t.holding ? '#ffd700' : (t.isSync ? 'rgba(255, 130, 210, 0.85)' : 'rgba(255,255,255,0.55)');
+        ctx.strokeStyle = t.holding ? '#ffd700' : (t.isChordPair ? 'rgba(255, 255, 255, 0.75)' : 'rgba(255,255,255,0.5)');
         ctx.lineWidth = t.holding ? 2.5 : 1.5;
         ctx.stroke();
 
         ctx.fillStyle = '#ffffff';
         ctx.font = selectedKeyMode === 'hard' ? '700 15px Orbitron, sans-serif' : '700 18px Orbitron, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(cfg.labels[t.lane], x + tw / 2, drawY + drawHeight - 16);
+        ctx.fillText(cfg.labels[t.lane], x + tw / 2, drawY + drawHeight - 12);
 
         if (t.isHold && drawHeight > 65) {
           ctx.font = '700 8px Orbitron, sans-serif';
           ctx.fillStyle = '#ffd700';
-          ctx.fillText(t.beatLabel, x + tw / 2, drawY + drawHeight - 36);
+          ctx.fillText(t.beatLabel, x + tw / 2, drawY + drawHeight - 32);
         }
       }
     }
