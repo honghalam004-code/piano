@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ASKL Piano Tiles 3D Neon - Balanced & Original Pitch</title>
+<title>ASKL Piano Tiles 3D Neon - 8-Key Full Range & New Songs</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+KR:wght@400;700&display=swap');
 
@@ -191,7 +191,7 @@
     flex-direction: column;
     gap: 6px;
     width: 100%;
-    max-width: 380px;
+    max-width: 390px;
     margin-bottom: 10px;
   }
 
@@ -237,7 +237,7 @@
     flex-direction: column;
     gap: 6px;
     width: 100%;
-    max-width: 380px;
+    max-width: 390px;
     max-height: 275px;
     overflow-y: auto;
     padding-right: 4px;
@@ -285,6 +285,18 @@
     font-family: 'Orbitron', sans-serif;
     font-size: 9px;
     color: #00f0ff;
+  }
+
+  .new-badge {
+    display: inline-block;
+    background: #ff2a85;
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 8px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    margin-left: 5px;
+    vertical-align: middle;
   }
 
   .song-btn span.diff {
@@ -441,7 +453,7 @@
   <!-- 시작 화면 -->
   <div id="start-screen" class="overlay">
     <h1>ASKL PIANO</h1>
-    <p class="subtitle">원곡 음역대 & 리듬 밸런스 최적화<br>(<b>MINI / FULL</b> & <b>EASY 4키 / HARD 8키</b>)</p>
+    <p class="subtitle">전 레인 8손가락 밸런스 패치 & 신곡 4곡 추가<br>(<b>MINI / FULL</b> & <b>EASY 4키 / HARD 8키</b>)</p>
 
     <div class="toggle-row">
       <div class="mode-toggle" id="length-toggle">
@@ -457,126 +469,154 @@
     <div class="song-select" id="song-list">
       <button class="song-btn active" data-song="twinkle" data-diff="VERY EASY">
         <div class="song-info">
-          <span class="song-lv">LV.1 · BPM 96 (C장조 정박 기초)</span>
+          <span class="song-lv">LV.1 · BPM 94 (C장조 정박 기초)</span>
           <span>작은 별 변주곡 (모차르트)</span>
         </div>
         <span class="diff">VERY EASY</span>
       </button>
       <button class="song-btn" data-song="minuet" data-diff="EASY">
         <div class="song-info">
-          <span class="song-lv">LV.2 · BPM 104 (G장조 3박자 왈츠)</span>
+          <span class="song-lv">LV.2 · BPM 100 (G장조 3박자 왈츠)</span>
           <span>미뉴에트 G장조 (바흐)</span>
         </div>
         <span class="diff">EASY</span>
       </button>
       <button class="song-btn" data-song="ode" data-diff="EASY+">
         <div class="song-info">
-          <span class="song-lv">LV.3 · BPM 108 (D장조 원곡 합창 선율)</span>
+          <span class="song-lv">LV.3 · BPM 104 (D장조 원곡 합창 선율)</span>
           <span>환희의 송가 (베토벤)</span>
+        </div>
+        <span class="diff">EASY+</span>
+      </button>
+      <button class="song-btn" data-song="avemaria" data-diff="EASY+">
+        <div class="song-info">
+          <span class="song-lv">LV.4 · BPM 68 (Bb장조 서정적 명곡)</span>
+          <span>아베 마리아 (슈베르트)<span class="new-badge">NEW</span></span>
         </div>
         <span class="diff">EASY+</span>
       </button>
       <button class="song-btn" data-song="chopsticks" data-diff="NORMAL">
         <div class="song-info">
-          <span class="song-lv">LV.4 · BPM 116 (C장조 경쾌한 화음)</span>
+          <span class="song-lv">LV.5 · BPM 112 (C장조 경쾌한 화음)</span>
           <span>젓가락 행진곡 (원곡 악보)</span>
         </div>
         <span class="diff">NORMAL</span>
       </button>
       <button class="song-btn" data-song="river" data-diff="NORMAL+">
         <div class="song-info">
-          <span class="song-lv">LV.5 · BPM 72 (A장조 서정적 원곡 선율)</span>
+          <span class="song-lv">LV.6 · BPM 72 (A장조 서정적 원곡 선율)</span>
           <span>River Flows in You (이루마)</span>
+        </div>
+        <span class="diff">NORMAL+</span>
+      </button>
+      <button class="song-btn" data-song="merrygoround" data-diff="NORMAL+">
+        <div class="song-info">
+          <span class="song-lv">LV.7 · BPM 108 (Gm 왈츠 메인 테마)</span>
+          <span>인생의 회전목마 (하울 OST)<span class="new-badge">NEW</span></span>
         </div>
         <span class="diff">NORMAL+</span>
       </button>
       <button class="song-btn" data-song="catdance" data-diff="NORMAL+">
         <div class="song-info">
-          <span class="song-lv">LV.6 · BPM 106 (F#장조 경쾌한 스윙)</span>
+          <span class="song-lv">LV.8 · BPM 104 (F#장조 경쾌한 스윙)</span>
           <span>고양이 춤 (프랭크 밀스)</span>
         </div>
         <span class="diff">NORMAL+</span>
       </button>
       <button class="song-btn" data-song="kissrain" data-diff="HARD">
         <div class="song-info">
-          <span class="song-lv">LV.7 · BPM 76 (Bb장조 빗방울 멜로디)</span>
+          <span class="song-lv">LV.9 · BPM 74 (Bb장조 빗방울 멜로디)</span>
           <span>Kiss the Rain (이루마)</span>
         </div>
         <span class="diff">HARD</span>
       </button>
       <button class="song-btn" data-song="summer" data-diff="HARD">
         <div class="song-info">
-          <span class="song-lv">LV.8 · BPM 112 (D장조 청량한 메인 테마)</span>
+          <span class="song-lv">LV.10 · BPM 108 (D장조 청량한 메인 테마)</span>
           <span>Summer (히사이시 조)</span>
         </div>
         <span class="diff">HARD</span>
       </button>
       <button class="song-btn" data-song="nocturne" data-diff="HARD+">
         <div class="song-info">
-          <span class="song-lv">LV.9 · BPM 64 (Eb장조 야상곡 주선율)</span>
+          <span class="song-lv">LV.11 · BPM 64 (Eb장조 야상곡 주선율)</span>
           <span>녹턴 Op.9 No.2 (쇼팽)</span>
         </div>
         <span class="diff">HARD+</span>
       </button>
       <button class="song-btn" data-song="elise" data-diff="HARD+">
         <div class="song-info">
-          <span class="song-lv">LV.10 · BPM 108 (Am 원곡 선율 & 중간부)</span>
+          <span class="song-lv">LV.12 · BPM 104 (Am 원곡 선율 & 중간부)</span>
           <span>엘리제를 위하여 (베토벤)</span>
         </div>
         <span class="diff">HARD+</span>
       </button>
       <button class="song-btn" data-song="pianoman" data-diff="HARD+">
         <div class="song-info">
-          <span class="song-lv">LV.11 · BPM 122 (C장조 하모니카 & 코러스)</span>
+          <span class="song-lv">LV.13 · BPM 114 (C장조 밸런스 리마스터)</span>
           <span>Piano Man (빌리 조엘)</span>
         </div>
         <span class="diff">HARD+</span>
       </button>
+      <button class="song-btn" data-song="pirates" data-diff="EXPERT">
+        <div class="song-info">
+          <span class="song-lv">LV.14 · BPM 116 (Dm 웅장한 메인 테마)</span>
+          <span>캐리비안의 해적 (He's a Pirate)<span class="new-badge">NEW</span></span>
+        </div>
+        <span class="diff">EXPERT</span>
+      </button>
       <button class="song-btn" data-song="flyingpetals" data-diff="EXPERT">
         <div class="song-info">
-          <span class="song-lv">LV.12 · BPM 118 (C장조 맑은 꽃날 테마)</span>
+          <span class="song-lv">LV.15 · BPM 112 (C장조 맑은 꽃날 테마)</span>
           <span>Flying Petals (꽃날)</span>
         </div>
         <span class="diff">EXPERT</span>
       </button>
       <button class="song-btn" data-song="hungarian" data-diff="EXPERT">
         <div class="song-info">
-          <span class="song-lv">LV.13 · BPM 112 (F#m 집시 춤곡 리듬)</span>
+          <span class="song-lv">LV.16 · BPM 108 (F#m 집시 춤곡 리듬)</span>
           <span>헝가리 무곡 5번 (브람스)</span>
         </div>
         <span class="diff">EXPERT</span>
       </button>
       <button class="song-btn" data-song="canon" data-diff="EXPERT">
         <div class="song-info">
-          <span class="song-lv">LV.14 · BPM 88 (D장조 8분음표 변주)</span>
+          <span class="song-lv">LV.17 · BPM 86 (D장조 8분음표 변주)</span>
           <span>캐논 변주곡 (파헬벨)</span>
         </div>
         <span class="diff">EXPERT</span>
       </button>
       <button class="song-btn" data-song="turkish" data-diff="MASTER">
         <div class="song-info">
-          <span class="song-lv">LV.15 · BPM 116 (Am 행진 리듬)</span>
+          <span class="song-lv">LV.18 · BPM 110 (Am 행진 리듬)</span>
           <span>터키 행진곡 (모차르트)</span>
+        </div>
+        <span class="diff">MASTER</span>
+      </button>
+      <button class="song-btn" data-song="campanella" data-diff="MASTER">
+        <div class="song-info">
+          <span class="song-lv">LV.19 · BPM 106 (G#m 종소리 메인 테마)</span>
+          <span>라 캄파넬라 (리스트)<span class="new-badge">NEW</span></span>
         </div>
         <span class="diff">MASTER</span>
       </button>
       <button class="song-btn" data-song="impromptu" data-diff="MASTER">
         <div class="song-info">
-          <span class="song-lv">LV.16 · BPM 118 (C#m 선율 아르페지오)</span>
+          <span class="song-lv">LV.20 · BPM 108 (C#m 선율 아르페지오)</span>
           <span>즉흥환상곡 (쇼팽)</span>
         </div>
         <span class="diff">MASTER</span>
       </button>
       <button class="song-btn" data-song="moonlight" data-diff="MASTER">
         <div class="song-info">
-          <span class="song-lv">LV.17 · BPM 122 (C#m 소나타 3악장 테마)</span>
+          <span class="song-lv">LV.21 · BPM 110 (C#m 밸런스 리마스터)</span>
           <span>월광 소나타 3악장 (베토벤)</span>
         </div>
         <span class="diff">MASTER</span>
       </button>
       <button class="song-btn" data-song="bumblebee" data-diff="MASTER">
         <div class="song-info">
-          <span class="song-lv">LV.18 · BPM 126 (Am 반음계 테마)</span>
+          <span class="song-lv">LV.22 · BPM 114 (Am 반음계 클리어 리듬)</span>
           <span>왕벌의 비행 (림스키코르사코프)</span>
         </div>
         <span class="diff">MASTER</span>
@@ -728,27 +768,41 @@
     osc.stop(now + 0.24);
   }
 
-  function getPitchMappedLane(noteInput, lastLane) {
+  // 곡별 실제 음역대를 자동 분석하여 8개 레인(0~7)에 고르게 매핑!
+  function getNoteFrequency(noteInput) {
     const notes = Array.isArray(noteInput) ? noteInput : [noteInput];
     const targetNote = notes[notes.length - 1];
-    const freq = NOTE_FREQS[targetNote] || 440;
-
-    const minLog = Math.log2(196); // G3
-    const maxLog = Math.log2(987); // B5
-    const norm = Math.max(0, Math.min(0.999, (Math.log2(freq) - minLog) / (maxLog - minLog)));
-    let lane = Math.floor(norm * 8);
-
-    if (lane === lastLane) {
-      lane = lane < 7 ? lane + 1 : lane - 1;
-    }
-    return lane;
+    return NOTE_FREQS[targetNote] || 440;
   }
 
-  // 원곡 음역대 및 클리어 가능한 자연스러운 리듬으로 전면 재편곡!
+  function buildPitchTo8LaneMapper(noteList) {
+    const uniqueFreqs = Array.from(new Set(noteList.map(item => getNoteFrequency(item.n)))).sort((a, b) => a - b);
+    return function mapTo8Lane(noteInput, lastLane, stepIdx) {
+      const freq = getNoteFrequency(noteInput);
+      let lane;
+
+      if (uniqueFreqs.length <= 1) {
+        lane = stepIdx % 8;
+      } else {
+        const rank = uniqueFreqs.indexOf(freq);
+        const norm = rank / (uniqueFreqs.length - 1);
+        lane = Math.min(7, Math.floor(norm * 7.999));
+      }
+
+      // 같은 음이 연속되더라도 손가락이 겹치지 않고 8개 레인을 고르게 밟도록 분산
+      if (lane === lastLane) {
+        const shift = (stepIdx % 2 === 0) ? 1 : -1;
+        lane = (lane + shift + 8) % 8;
+      }
+      return lane;
+    };
+  }
+
+  // 원곡 음역대 정밀 교정 + 클리어 가능한 밸런스 + 신곡 4곡 추가
   const SONGS = {
     twinkle: {
-      bpm: 96,
-      speed: 250,
+      bpm: 94,
+      speed: 240,
       mini: [
         {n:'C4',b:1},{n:'C4',b:1},{n:'G4',b:1},{n:'G4',b:1},{n:'A4',b:1},{n:'A4',b:1},{n:'G4',b:2},
         {n:'F4',b:1},{n:'F4',b:1},{n:'E4',b:1},{n:'E4',b:1},{n:'D4',b:1},{n:'D4',b:1},{n:'C4',b:2},
@@ -770,8 +824,8 @@
       ]
     },
     minuet: {
-      bpm: 104,
-      speed: 270,
+      bpm: 100,
+      speed: 255,
       mini: [
         {n:'D5',b:1},{n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'B4',b:0.5},{n:'C5',b:0.5,sync:true},
         {n:'D5',b:1},{n:'G4',b:1},{n:'G4',b:1},
@@ -802,9 +856,8 @@
       ]
     },
     ode: {
-      // 원곡 D장조 (F#, C#) 음역대
-      bpm: 108,
-      speed: 280,
+      bpm: 104,
+      speed: 265,
       mini: [
         {n:'F#4',b:1},{n:'F#4',b:1},{n:'G4',b:1},{n:'A4',b:1},{n:'A4',b:1},{n:'G4',b:1},{n:'F#4',b:1},{n:'E4',b:1},
         {n:'D4',b:1},{n:'D4',b:1},{n:'E4',b:1},{n:'F#4',b:1},{n:'F#4',b:1.5},{n:'E4',b:0.5,sync:true},{n:'E4',b:2},
@@ -824,9 +877,32 @@
         {n:['D3','F#4','A4','D5'],b:4}
       ]
     },
+    avemaria: {
+      // [신곡 1] 슈베르트 아베 마리아 (Bb장조 서정적 원곡 음역대)
+      bpm: 68,
+      speed: 245,
+      mini: [
+        {n:['Bb2','Bb4'],b:2},{n:'A4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'Bb4',b:0.5},
+        {n:['C3','C5'],b:2},{n:'Bb4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'F4',b:1},
+        {n:['Eb3','G4'],b:1.5},{n:'F4',b:0.5,sync:true},{n:'Eb4',b:0.5},{n:'D4',b:0.5,sync:true},{n:'C4',b:0.5},{n:'Bb3',b:0.5,sync:true},
+        {n:['Bb2','F3','Bb3','D4','F4','Bb4'],b:4}
+      ],
+      full: [
+        {n:['Bb2','Bb4'],b:2},{n:'A4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'Bb4',b:0.5},
+        {n:['C3','C5'],b:2},{n:'Bb4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'F4',b:1},
+        {n:['Eb3','G4'],b:1.5},{n:'F4',b:0.5,sync:true},{n:'Eb4',b:0.5},{n:'D4',b:0.5,sync:true},{n:'C4',b:0.5},{n:'Bb3',b:0.5,sync:true},
+        {n:['F2','C4'],b:2.5},{n:'D4',b:0.5,sync:true},{n:'Eb4',b:0.5},{n:'E4',b:0.5,sync:true},
+        {n:['F2','F4'],b:2},{n:'G4',b:0.5,sync:true},{n:'F4',b:0.5},{n:'Eb4',b:0.5,sync:true},{n:'D4',b:0.5},
+        {n:['G2','D4'],b:1.5},{n:'C4',b:0.5,sync:true},{n:['C3','Eb4'],b:1.5},{n:'D4',b:0.5,sync:true},
+        {n:['F2','C4'],b:1.5},{n:'Bb3',b:0.5,sync:true},{n:'A3',b:0.5},{n:'G3',b:0.5,sync:true},{n:'A3',b:0.5},{n:'C4',b:0.5,sync:true},
+        {n:['Bb2','Bb3'],b:2.5},{n:'D4',b:0.5,sync:true},{n:'F4',b:0.5},{n:'Bb4',b:0.5,sync:true},
+        {n:['Eb3','C5'],b:1.5},{n:'Bb4',b:0.5,sync:true},{n:['F3','A4'],b:1.5},{n:'G4',b:0.5,sync:true},
+        {n:['Bb2','F3','Bb3','D4','F4','Bb4'],b:4}
+      ]
+    },
     chopsticks: {
-      bpm: 116,
-      speed: 295,
+      bpm: 112,
+      speed: 280,
       mini: [
         {n:['F4','G4'],b:1},{n:['F4','G4'],b:1},{n:['F4','G4'],b:1},{n:['F4','G4'],b:1},{n:['F4','G4'],b:1},{n:['F4','G4'],b:1},
         {n:['E4','G4'],b:1},{n:['E4','G4'],b:1},{n:['E4','G4'],b:1},{n:['E4','G4'],b:1},{n:['E4','G4'],b:1},{n:['E4','G4'],b:1},
@@ -849,9 +925,8 @@
       ]
     },
     river: {
-      // 원곡 A장조(F#, C#, G#) 실제 선율 음역대 그대로!
       bpm: 72,
-      speed: 260,
+      speed: 255,
       mini: [
         {n:'A4',b:0.5},{n:'G#4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'G#4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'D4',b:0.5,sync:true},
         {n:['F#3','C#4'],b:2.5},{n:'A3',b:0.5,sync:true},{n:'C#4',b:0.5},{n:'E4',b:0.5,sync:true},
@@ -875,10 +950,31 @@
         {n:['A2','E3','A3','C#4','E4','A4'],b:4}
       ]
     },
+    merrygoround: {
+      // [신곡 2] 하울의 움직이는 성 - 인생의 회전목마 (G단조 원곡 음역대)
+      bpm: 108,
+      speed: 280,
+      mini: [
+        {n:'D4',b:1},{n:'G4',b:1},{n:'Bb4',b:1},{n:['G2','D5'],b:2},{n:'C5',b:1},
+        {n:['C3','Bb4'],b:1},{n:'A4',b:1},{n:'Bb4',b:1},{n:['D3','C5'],b:2},{n:'Bb4',b:1},
+        {n:['Eb3','A4'],b:1},{n:'G4',b:1},{n:'F#4',b:1},{n:['D3','G4'],b:2},{n:'D4',b:1},
+        {n:['G2','D3','G3','Bb3','D4','G4'],b:4}
+      ],
+      full: [
+        {n:'D4',b:1},{n:'G4',b:1},{n:'Bb4',b:1},{n:['G2','D5'],b:2},{n:'C5',b:1},
+        {n:['C3','Bb4'],b:1},{n:'A4',b:1},{n:'Bb4',b:1},{n:['D3','C5'],b:2},{n:'Bb4',b:1},
+        {n:['Eb3','A4'],b:1},{n:'G4',b:1},{n:'F#4',b:1},{n:['D3','G4'],b:2},{n:'D4',b:1},
+        {n:['G2','D4'],b:3},
+        {n:'D4',b:1},{n:'G4',b:1},{n:'Bb4',b:1},{n:['G2','D5'],b:2},{n:'F5',b:1},
+        {n:['C3','Eb5'],b:1},{n:'D5',b:1},{n:'C5',b:1},{n:['F2','D5'],b:2},{n:'C5',b:1},
+        {n:['Bb2','Bb4'],b:1},{n:'A4',b:1},{n:'G4',b:1},{n:['D3','A4'],b:2},{n:'Bb4',b:1},
+        {n:['Eb3','C5'],b:1},{n:'Bb4',b:1},{n:'A4',b:1},{n:['D3','G4'],b:2},{n:'F#4',b:1},
+        {n:['G2','D3','G3','Bb3','D4','G4'],b:4}
+      ]
+    },
     catdance: {
-      // 원곡 F#장조 4옥타브~5옥타브 정확한 음정
-      bpm: 106,
-      speed: 290,
+      bpm: 104,
+      speed: 280,
       mini: [
         {n:'F#4',b:0.5},{n:'D#4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'D#4',b:0.5,sync:true},
         {n:'G#4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'G#4',b:0.5},{n:'E4',b:0.5,sync:true},
@@ -905,9 +1001,8 @@
       ]
     },
     kissrain: {
-      // 원곡 Bb장조 실제 음역대 (4옥타브~5옥타브)
-      bpm: 76,
-      speed: 275,
+      bpm: 74,
+      speed: 265,
       mini: [
         {n:'Bb3',b:0.5},{n:'F4',b:0.5,sync:true},{n:'Bb4',b:0.5},{n:'C5',b:0.5,sync:true},{n:['Eb3','D5'],b:1.5},{n:'C5',b:0.5,sync:true},
         {n:['F3','Bb4'],b:1.5},{n:'A4',b:0.5,sync:true},{n:['G3','Bb4'],b:2},
@@ -928,9 +1023,8 @@
       ]
     },
     summer: {
-      // 원곡 D장조 주선율 음역대
-      bpm: 112,
-      speed: 315,
+      bpm: 108,
+      speed: 295,
       mini: [
         {n:'D4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'D4',b:1},
         {n:'E4',b:0.5},{n:'F#4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'B4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'F#4',b:0.5,sync:true},{n:'E4',b:1},
@@ -950,9 +1044,8 @@
       ]
     },
     nocturne: {
-      // 원곡 Eb장조 정확한 선율 음역대
       bpm: 64,
-      speed: 265,
+      speed: 255,
       mini: [
         {n:'Bb3',b:0.5,sync:true},{n:['Eb3','G4'],b:2.5},{n:'F4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'F4',b:0.5,sync:true},{n:'Eb4',b:0.5},{n:'Bb3',b:0.5,sync:true},
         {n:['G2','G4'],b:2},{n:'C4',b:0.5,sync:true},{n:['C3','C5'],b:2},{n:'G4',b:0.5,sync:true},
@@ -972,9 +1065,8 @@
       ]
     },
     elise: {
-      // 원곡 A단조 (E5-D#5-E5-D#5-E5-B4-D5-C5-A4) 정확한 음역대
-      bpm: 108,
-      speed: 315,
+      bpm: 104,
+      speed: 295,
       mini: [
         {n:'E5',b:0.5},{n:'D#5',b:0.5,sync:true},{n:'E5',b:0.5},{n:'D#5',b:0.5,sync:true},{n:'E5',b:0.5},{n:'B4',b:0.5,sync:true},{n:'D5',b:0.5},{n:'C5',b:0.5,sync:true},{n:['A2','A4'],b:1.5},
         {n:'C4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'A4',b:0.5},{n:['E2','B4'],b:1.5},
@@ -998,55 +1090,77 @@
       ]
     },
     pianoman: {
-      // 원곡 C장조 하모니카 테마 + 보컬 코러스 ("Sing us a song, you're the piano man!")
-      // 0.25박 초고속 연타를 제거하고 원곡 멜로디 그대로 살림!
-      bpm: 122,
-      speed: 330,
+      // 밸런스 리마스터: 속도를 낮추고 원곡 하모니카 & 코러스 선율 간격을 여유 있게 배치
+      bpm: 114,
+      speed: 295,
       mini: [
-        {n:'G4',b:0.5},{n:'G4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'G4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'G4',b:0.5,sync:true},
+        {n:'G4',b:0.5},{n:'G4',b:0.5,sync:true},{n:'G4',b:1},{n:'A4',b:0.5},{n:'G4',b:0.5,sync:true},
         {n:'E4',b:1},{n:'C4',b:1},{n:'D4',b:1},
-        {n:'E4',b:0.5},{n:'F4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'E4',b:0.5,sync:true},
+        {n:'E4',b:0.5},{n:'F4',b:0.5,sync:true},{n:'G4',b:1},{n:'G4',b:0.5},{n:'E4',b:0.5,sync:true},
         {n:'D4',b:2},{n:'C4',b:1},
-        {n:['C3','C5'],b:0.5},{n:'C5',b:0.5,sync:true},{n:'C5',b:0.5},{n:'C5',b:0.5,sync:true},{n:'D5',b:0.5},{n:'E5',b:0.5,sync:true},
-        {n:['B2','D5'],b:1},{n:'B4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'B4',b:0.5},
+        {n:['C3','C5'],b:1},{n:'C5',b:0.5},{n:'C5',b:0.5,sync:true},{n:'D5',b:0.5},{n:'E5',b:0.5,sync:true},
+        {n:['B2','D5'],b:1.5},{n:'B4',b:0.5,sync:true},{n:'G4',b:1},
         {n:['C3','E4','G4','C5'],b:4}
       ],
       full: [
-        // 하모니카 오프닝 테마 (원곡 선율 그대로)
-        {n:'G4',b:0.5},{n:'G4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'G4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'G4',b:0.5,sync:true},
+        {n:'G4',b:0.5},{n:'G4',b:0.5,sync:true},{n:'G4',b:1},{n:'A4',b:0.5},{n:'G4',b:0.5,sync:true},
         {n:['C3','E4'],b:1},{n:'C4',b:1},{n:'D4',b:1},
-        {n:['B2','E4'],b:0.5},{n:'F4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'E4',b:0.5,sync:true},
+        {n:['B2','E4'],b:0.5},{n:'F4',b:0.5,sync:true},{n:'G4',b:1},{n:'G4',b:0.5},{n:'E4',b:0.5,sync:true},
         {n:['G2','D4'],b:2},{n:'C4',b:1},
-        {n:['A2','C4'],b:0.5},{n:'D4',b:0.5,sync:true},{n:'E4',b:0.5},{n:'F4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},
+        {n:['A2','C4'],b:0.5},{n:'D4',b:0.5,sync:true},{n:'E4',b:1},{n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},
         {n:['F2','A4'],b:1},{n:'G4',b:1},{n:'F4',b:1},
         {n:['E2','E4'],b:1},{n:'D4',b:1},{n:'C4',b:1},
         {n:['G2','D4'],b:2},{n:'G4',b:1},
-
-        // 보컬 벌스 ("It's nine o'clock on a Saturday...")
-        {n:['C3','E4'],b:0.5},{n:'E4',b:0.5,sync:true},{n:'E4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'F4',b:0.5},{n:'E4',b:0.5,sync:true},
+        {n:['C3','E4'],b:1},{n:'E4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'F4',b:0.5},{n:'E4',b:0.5,sync:true},
         {n:['B2','D4'],b:1},{n:'B3',b:1},{n:'G3',b:1},
-        {n:['A2','C4'],b:0.5},{n:'C4',b:0.5,sync:true},{n:'C4',b:0.5},{n:'C4',b:0.5,sync:true},{n:'D4',b:0.5},{n:'C4',b:0.5,sync:true},
+        {n:['A2','C4'],b:1},{n:'C4',b:0.5},{n:'C4',b:0.5,sync:true},{n:'D4',b:0.5},{n:'C4',b:0.5,sync:true},
         {n:['G2','B3'],b:1},{n:'G3',b:1},{n:'E3',b:1},
-        {n:['F2','A3'],b:0.5},{n:'A3',b:0.5,sync:true},{n:'A3',b:0.5},{n:'B3',b:0.5,sync:true},{n:'C4',b:0.5},{n:'D4',b:0.5,sync:true},
+        {n:['F2','A3'],b:1},{n:'A3',b:0.5},{n:'B3',b:0.5,sync:true},{n:'C4',b:0.5},{n:'D4',b:0.5,sync:true},
         {n:['E2','C4'],b:1.5},{n:'G3',b:0.5,sync:true},{n:'C4',b:1},
         {n:['D2','D4'],b:1},{n:'C4',b:1},{n:'B3',b:1},
         {n:['G2','D4'],b:2},{n:'G4',b:1},
-
-        // 코러스 ("Sing us a song, you're the piano man!")
-        {n:['C3','C5'],b:0.5},{n:'C5',b:0.5,sync:true},{n:'C5',b:0.5},{n:'C5',b:0.5,sync:true},{n:'D5',b:0.5},{n:'E5',b:0.5,sync:true},
-        {n:['B2','D5'],b:1},{n:'B4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'B4',b:0.5},
-        {n:['A2','C5'],b:0.5},{n:'C5',b:0.5,sync:true},{n:'C5',b:0.5},{n:'C5',b:0.5,sync:true},{n:'D5',b:0.5},{n:'E5',b:0.5,sync:true},
-        {n:['G2','C5'],b:1},{n:'G4',b:0.5,sync:true},{n:'E4',b:0.5},{n:'F4',b:0.5,sync:true},{n:'G4',b:0.5},
-        {n:['F2','A4'],b:0.5},{n:'A4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'B4',b:0.5,sync:true},{n:'C5',b:0.5},{n:'D5',b:0.5,sync:true},
+        {n:['C3','C5'],b:1},{n:'C5',b:0.5},{n:'C5',b:0.5,sync:true},{n:'D5',b:0.5},{n:'E5',b:0.5,sync:true},
+        {n:['B2','D5'],b:1.5},{n:'B4',b:0.5,sync:true},{n:'G4',b:1},
+        {n:['A2','C5'],b:1},{n:'C5',b:0.5},{n:'C5',b:0.5,sync:true},{n:'D5',b:0.5},{n:'E5',b:0.5,sync:true},
+        {n:['G2','C5'],b:1.5},{n:'G4',b:0.5,sync:true},{n:'E4',b:1},
+        {n:['F2','A4'],b:1},{n:'B4',b:1},{n:'C5',b:1},
         {n:['E2','C5'],b:1},{n:'G4',b:1},{n:'C5',b:1},
         {n:['D2','D5'],b:1},{n:'E5',b:1},{n:['G2','D5'],b:1},
         {n:['C3','E4','G4','C5'],b:4}
       ]
     },
+    pirates: {
+      // [신곡 3] 캐리비안의 해적 - He's a Pirate (D단조 원곡 음역대)
+      bpm: 116,
+      speed: 305,
+      mini: [
+        {n:'A3',b:0.5},{n:'C4',b:0.5,sync:true},{n:['D3','D4'],b:1},{n:'D4',b:1},
+        {n:'D4',b:0.5},{n:'E4',b:0.5,sync:true},{n:['Bb2','F4'],b:1},{n:'F4',b:1},
+        {n:'F4',b:0.5},{n:'G4',b:0.5,sync:true},{n:['C3','E4'],b:1},{n:'E4',b:1},
+        {n:'D4',b:0.5},{n:'C4',b:0.5,sync:true},{n:['D3','D4'],b:2},
+        {n:['D3','F4','A4','D5'],b:4}
+      ],
+      full: [
+        {n:'A3',b:0.5},{n:'C4',b:0.5,sync:true},{n:['D3','D4'],b:1},{n:'D4',b:1},
+        {n:'D4',b:0.5},{n:'E4',b:0.5,sync:true},{n:['Bb2','F4'],b:1},{n:'F4',b:1},
+        {n:'F4',b:0.5},{n:'G4',b:0.5,sync:true},{n:['C3','E4'],b:1},{n:'E4',b:1},
+        {n:'D4',b:0.5},{n:'C4',b:0.5,sync:true},{n:['D3','D4'],b:2},
+        {n:'A3',b:0.5},{n:'C4',b:0.5,sync:true},{n:['D3','D4'],b:1},{n:'D4',b:1},
+        {n:'D4',b:0.5},{n:'F4',b:0.5,sync:true},{n:['G2','G4'],b:1},{n:'G4',b:1},
+        {n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},{n:['Bb2','Bb4'],b:1},{n:'Bb4',b:1},
+        {n:'A4',b:0.5},{n:'G4',b:0.5,sync:true},{n:'A4',b:0.5},{n:['D3','D4'],b:1.5},
+        {n:'D4',b:0.5},{n:'E4',b:0.5,sync:true},{n:['Bb2','F4'],b:1},{n:'F4',b:1},
+        {n:['G2','G4'],b:1},{n:'A4',b:0.5,sync:true},{n:['D3','D4'],b:1.5},
+        {n:'D4',b:0.5},{n:'F4',b:0.5,sync:true},{n:['A2','E4'],b:1},{n:'E4',b:1},
+        {n:'F4',b:0.5},{n:'D4',b:0.5,sync:true},{n:['A2','E4'],b:2},
+        {n:['D3','A4'],b:1.5},{n:'Bb4',b:0.5,sync:true},{n:['Bb2','A4'],b:1},{n:'G4',b:1},
+        {n:['C3','F4'],b:1},{n:'E4',b:1},{n:['D3','D4'],b:2},
+        {n:['D3','F4','A4','D5'],b:4}
+      ]
+    },
     flyingpetals: {
-      // 원곡 C장조(꽃날) 0.25박 연타 제거 -> 0.5박 흐르는 아르페지오
-      bpm: 118,
-      speed: 335,
+      bpm: 112,
+      speed: 305,
       mini: [
         {n:'E4',b:0.5},{n:'B3',b:0.5,sync:true},{n:'C4',b:0.5},{n:'D4',b:0.5,sync:true},{n:'E4',b:0.5},{n:'F4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},
         {n:['C3','G4'],b:1},{n:'E4',b:0.5,sync:true},{n:'C4',b:0.5},{n:['G2','D4'],b:1.5},{n:'E4',b:0.5,sync:true},
@@ -1066,9 +1180,8 @@
       ]
     },
     hungarian: {
-      // 원곡 F#단조 주선율 음역대
-      bpm: 112,
-      speed: 330,
+      bpm: 108,
+      speed: 305,
       mini: [
         {n:['F#2','A4'],b:1.5},{n:'C#5',b:0.5,sync:true},{n:['F#2','D5'],b:1.5},{n:'A4',b:0.5,sync:true},
         {n:'G#4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'B4',b:1.5},{n:'G#4',b:0.5,sync:true},{n:'A4',b:2},
@@ -1089,9 +1202,8 @@
       ]
     },
     canon: {
-      // 원곡 D장조 캐논 선율 음역대
-      bpm: 88,
-      speed: 325,
+      bpm: 86,
+      speed: 305,
       mini: [
         {n:['D3','F#4'],b:2},{n:['A2','E4'],b:2},{n:['B2','D4'],b:2},{n:['F#2','C#4'],b:2},
         {n:'D4',b:0.5},{n:'F#4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'G4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'D4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'E4',b:0.5,sync:true},
@@ -1110,9 +1222,8 @@
       ]
     },
     turkish: {
-      // 원곡 A단조 행진곡 정확한 음역대
-      bpm: 116,
-      speed: 350,
+      bpm: 110,
+      speed: 320,
       mini: [
         {n:'B4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'G#4',b:0.5},{n:'A4',b:0.5,sync:true},{n:['A2','C5'],b:1.5},
         {n:'D5',b:0.5},{n:'C5',b:0.5,sync:true},{n:'B4',b:0.5},{n:'C5',b:0.5,sync:true},{n:['A2','E5'],b:1.5},
@@ -1131,10 +1242,29 @@
         {n:['A2','C#4','E4','A4','C#5','E5','A5'],b:4}
       ]
     },
+    campanella: {
+      // [신곡 4] 리스트 - 라 캄파넬라 (G#단조 종소리 테마 원곡 음역대)
+      bpm: 106,
+      speed: 325,
+      mini: [
+        {n:'D#5',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'D#5',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'C#5',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'B4',b:0.5},{n:'D#6',b:0.5,sync:true},
+        {n:'B4',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'A#4',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'G#4',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'A#4',b:0.5},{n:'D#6',b:0.5,sync:true},
+        {n:'B4',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'G#4',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'E4',b:0.5},{n:'D#6',b:0.5,sync:true},
+        {n:['G#2','D#3','G#3','B3','D#4','G#4','D#5'],b:4}
+      ],
+      full: [
+        {n:'D#5',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'D#5',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'C#5',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'B4',b:0.5},{n:'D#6',b:0.5,sync:true},
+        {n:'B4',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'A#4',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'G#4',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'A#4',b:0.5},{n:'D#6',b:0.5,sync:true},
+        {n:'B4',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'G#4',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'E4',b:0.5},{n:'D#6',b:0.5,sync:true},
+        {n:'D#4',b:1},{n:'D#5',b:1},{n:['G#2','D#4'],b:2},
+        {n:'D#5',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'E5',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'F#5',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'G#5',b:0.5},{n:'D#6',b:0.5,sync:true},
+        {n:'A#5',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'B5',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'C#6',b:0.5},{n:'D#6',b:0.5,sync:true},{n:'D#6',b:1.5},
+        {n:['G#2','D#3','G#3','B3','D#4','G#4','D#5'],b:4}
+      ]
+    },
     impromptu: {
-      // 원곡 C#단조 (G#4-A4-G#4-F#4-G#4-C#5-E5-D#5...) 정확한 선율
-      bpm: 118,
-      speed: 365,
+      bpm: 108,
+      speed: 330,
       mini: [
         {n:['C#2','C#3'],b:1.5},{n:'G#4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'G#4',b:0.5,sync:true},{n:'F#4',b:0.5},{n:'G#4',b:0.5,sync:true},{n:'C#5',b:0.5},{n:'E5',b:0.5,sync:true},{n:'D#5',b:0.5},
         {n:'C#5',b:0.5,sync:true},{n:'D#5',b:0.5},{n:'C#5',b:0.5,sync:true},{n:'C5',b:0.5},{n:'C#5',b:0.5,sync:true},{n:'E5',b:0.5},{n:'G#5',b:0.5,sync:true},{n:'F#5',b:0.5},
@@ -1149,9 +1279,9 @@
       ]
     },
     moonlight: {
-      // 원곡 C#단조 3악장 아르페지오 상행 + 탑노트 강타
-      bpm: 122,
-      speed: 380,
+      // 밸런스 리마스터: BPM 110 & 적정 속도로 클리어 가능하게 완화
+      bpm: 110,
+      speed: 335,
       mini: [
         {n:'G#3',b:0.5},{n:'C#4',b:0.5,sync:true},{n:'E4',b:0.5},{n:'G#4',b:0.5,sync:true},{n:'C#5',b:0.5},{n:'E5',b:0.5,sync:true},
         {n:'G#5',b:1},{n:'G#5',b:1},
@@ -1170,9 +1300,9 @@
       ]
     },
     bumblebee: {
-      // 원곡 A단조 반음계 선율 (클리어 가능한 템포)
-      bpm: 126,
-      speed: 395,
+      // 밸런스 리마스터: BPM 114 & 적정 낙하 속도로 조정
+      bpm: 114,
+      speed: 345,
       mini: [
         {n:'E5',b:0.5},{n:'D#5',b:0.5,sync:true},{n:'D5',b:0.5},{n:'C#5',b:0.5,sync:true},{n:'C5',b:0.5},{n:'B4',b:0.5,sync:true},{n:'A#4',b:0.5},{n:'A4',b:0.5,sync:true},
         {n:'G#4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'A#4',b:0.5},{n:'B4',b:0.5,sync:true},{n:'C5',b:0.5},{n:'B4',b:0.5,sync:true},{n:'A#4',b:0.5},{n:'A4',b:0.5,sync:true},
@@ -1234,7 +1364,7 @@
   let maxCombo = 0;
   let lives = 3;
   let bestScore = Number(localStorage.getItem('askl_piano_best') || 0);
-  let baseSpeed = 250;
+  let baseSpeed = 240;
   let totalNotes = 0;
   let processedNotes = 0;
   let lastTime = 0;
@@ -1320,6 +1450,7 @@
 
     const secPerBeat = 60 / songData.bpm;
     const pxPerBeat = baseSpeed * secPerBeat;
+    const mapTo8Lane = buildPitchTo8LaneMapper(activeNotes);
 
     let currentBottomY = -180;
     let lastLane = -1;
@@ -1327,7 +1458,7 @@
     activeNotes.forEach((item, idx) => {
       let lane;
       if (selectedKeyMode === 'hard') {
-        lane = getPitchMappedLane(item.n, lastLane);
+        lane = mapTo8Lane(item.n, lastLane, idx);
       } else {
         do {
           lane = Math.floor(Math.random() * 4);
