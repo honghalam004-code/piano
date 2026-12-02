@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ASKL Piano Tiles 3D Neon - MINI & FULL Edition</title>
+<title>ASKL Piano Tiles 3D Neon - 4K EASY & 8K HARD</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+KR:wght@400;700&display=swap');
 
@@ -37,6 +37,14 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #game-wrapper.hard-mode {
+    width: 680px;
+    max-width: 96vw;
+    border-color: rgba(255, 42, 133, 0.45);
+    box-shadow: 0 0 45px rgba(255, 42, 133, 0.2), inset 0 0 20px rgba(0, 0, 0, 0.8);
   }
 
   canvas {
@@ -144,13 +152,13 @@
   .overlay {
     position: absolute;
     inset: 0;
-    background: rgba(8, 10, 20, 0.93);
+    background: rgba(8, 10, 20, 0.94);
     backdrop-filter: blur(8px);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 18px;
+    padding: 16px;
     text-align: center;
     z-index: 10;
     transition: opacity 0.25s ease;
@@ -163,7 +171,7 @@
 
   h1 {
     font-family: 'Orbitron', sans-serif;
-    font-size: 29px;
+    font-size: 28px;
     font-weight: 900;
     background: linear-gradient(90deg, #00f0ff, #ff2a85);
     -webkit-background-clip: text;
@@ -178,20 +186,26 @@
     line-height: 1.4;
   }
 
-  /* MINI / FULL 길이 선택 토글 바 */
-  .length-toggle {
+  .toggle-row {
     display: flex;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(0, 240, 255, 0.3);
-    border-radius: 22px;
-    padding: 3px;
-    margin-bottom: 10px;
-    gap: 4px;
+    flex-direction: column;
+    gap: 6px;
     width: 100%;
-    max-width: 345px;
+    max-width: 380px;
+    margin-bottom: 10px;
   }
 
-  .len-btn {
+  .mode-toggle {
+    display: flex;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(0, 240, 255, 0.28);
+    border-radius: 22px;
+    padding: 3px;
+    gap: 4px;
+    width: 100%;
+  }
+
+  .toggle-btn {
     flex: 1;
     border: none;
     background: transparent;
@@ -199,19 +213,20 @@
     font-family: 'Orbitron', sans-serif;
     font-size: 11px;
     font-weight: 700;
-    padding: 7px 10px;
+    padding: 7px 8px;
     border-radius: 18px;
     cursor: pointer;
     transition: all 0.2s;
   }
 
-  .len-btn.active {
+  .toggle-btn.active {
     background: linear-gradient(90deg, #00f0ff, #0088ff);
     color: #050811;
     box-shadow: 0 0 12px rgba(0, 240, 255, 0.45);
   }
 
-  .len-btn[data-len="full"].active {
+  .toggle-btn[data-len="full"].active,
+  .toggle-btn[data-keymode="hard"].active {
     background: linear-gradient(90deg, #ff2a85, #ff7b00);
     color: #fff;
     box-shadow: 0 0 12px rgba(255, 42, 133, 0.5);
@@ -222,11 +237,11 @@
     flex-direction: column;
     gap: 6px;
     width: 100%;
-    max-width: 345px;
-    max-height: 315px;
+    max-width: 380px;
+    max-height: 275px;
     overflow-y: auto;
     padding-right: 4px;
-    margin-bottom: 12px;
+    margin-bottom: 11px;
   }
 
   .song-select::-webkit-scrollbar {
@@ -316,14 +331,15 @@
 
   .key-guide {
     display: flex;
-    gap: 10px;
+    gap: 8px;
     margin-bottom: 12px;
+    align-items: center;
   }
 
   .key-cap {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
     background: linear-gradient(180deg, #252c48, #161b2e);
     border: 1px solid #00f0ff;
     box-shadow: 0 4px 0 #007788;
@@ -332,8 +348,21 @@
     align-items: center;
     font-family: 'Orbitron', sans-serif;
     font-weight: 900;
-    font-size: 16px;
+    font-size: 15px;
     color: #00f0ff;
+  }
+
+  .key-cap.hard {
+    border-color: #ff2a85;
+    box-shadow: 0 4px 0 #881446;
+    color: #ff6ba9;
+  }
+
+  .hand-divider {
+    width: 2px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.25);
+    margin: 0 2px;
   }
 
   .btn-group {
@@ -384,7 +413,7 @@
     border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.1);
     width: 100%;
-    max-width: 290px;
+    max-width: 310px;
   }
 
   .final-stats div {
@@ -426,12 +455,19 @@
   <!-- 시작 화면 -->
   <div id="start-screen" class="overlay">
     <h1>ASKL PIANO</h1>
-    <p class="subtitle">전 곡 <b>MINI / FULL</b> 길이 선택 & 고난도 디테일 편곡<br>(<b>A · S · K · L</b> 키 사용 / <b>ESC</b> 나가기)</p>
+    <p class="subtitle"><b>MINI / FULL</b> 길이 & <b>EASY (4키) / HARD (8키)</b> 선택<br>(<b>ESC</b> 나가기 · <b>SPACE</b> 바로 시작)</p>
 
-    <!-- MINI / FULL 모드 선택 -->
-    <div class="length-toggle" id="length-toggle">
-      <button class="len-btn" data-len="mini">MINI (하이라이트)</button>
-      <button class="len-btn active" data-len="full">FULL (원곡 풀버전)</button>
+    <div class="toggle-row">
+      <!-- 길이 선택: MINI / FULL -->
+      <div class="mode-toggle" id="length-toggle">
+        <button class="toggle-btn" data-len="mini">MINI (하이라이트)</button>
+        <button class="toggle-btn active" data-len="full">FULL (원곡 풀버전)</button>
+      </div>
+      <!-- 키 난이도 선택: EASY (ASKL) / HARD (ASDFJKL;) -->
+      <div class="mode-toggle" id="keymode-toggle">
+        <button class="toggle-btn active" data-keymode="easy">EASY (4키 · ASKL)</button>
+        <button class="toggle-btn" data-keymode="hard">HARD (8키 · ASDFJKL;)</button>
+      </div>
     </div>
 
     <div class="song-select" id="song-list">
@@ -563,7 +599,7 @@
       </button>
     </div>
 
-    <div class="key-guide">
+    <div class="key-guide" id="key-guide">
       <div class="key-cap">A</div>
       <div class="key-cap">S</div>
       <div class="key-cap">K</div>
@@ -592,9 +628,10 @@
 <script>
   const canvas = document.getElementById('gameCanvas');
   const ctx = canvas.getContext('2d');
+  const wrapper = document.getElementById('game-wrapper');
 
   function resizeCanvas() {
-    const rect = canvas.parentElement.getBoundingClientRect();
+    const rect = wrapper.getBoundingClientRect();
     canvas.width = rect.width;
     canvas.height = rect.height;
   }
@@ -707,7 +744,26 @@
     osc.stop(now + 0.24);
   }
 
-  // 모든 곡에 mini(하이라이트) & full(원곡 디테일 풀버전) 수록!
+  // 음높이에 따라 8레인(0~7)에 자연스럽게 매핑 (낮은음 -> 왼손 ASDF, 높은음 -> 오른손 JKL;)
+  function getPitchMappedLane(noteInput, lastLane) {
+    const notes = Array.isArray(noteInput) ? noteInput : [noteInput];
+    // 화음일 경우 최고음(멜로디)과 최저음(베이스)을 번갈아 반응하도록 선택
+    const targetNote = notes.length > 1 && Math.random() < 0.35 ? notes[0] : notes[notes.length - 1];
+    const freq = NOTE_FREQS[targetNote] || 440;
+
+    // C3(130Hz) ~ C6(1046Hz) 로그 스케일을 0~7 레인으로 변환
+    const minLog = Math.log2(130);
+    const maxLog = Math.log2(1046);
+    const norm = Math.max(0, Math.min(0.999, (Math.log2(freq) - minLog) / (maxLog - minLog)));
+    let lane = Math.floor(norm * 8);
+
+    // 같은 레인 연속 연타 방지 (인접 레인으로 부드럽게 이동)
+    if (lane === lastLane) {
+      lane = lane < 7 ? lane + 1 : lane - 1;
+    }
+    return lane;
+  }
+
   const SONGS = {
     twinkle: {
       bpm: 104,
@@ -998,11 +1054,9 @@
       ]
     },
     pianoman: {
-      // 빌리 조엘 - Piano Man (EXPERT · BPM 184! 원곡 살롱 인트로 16분 런 + 하모니카 트릴 + 왈츠 옥타브 도약 + 풀화음 코러스!)
       bpm: 184,
       speed: 525,
       mini: [
-        // 하모니카 메인 테마 + 코러스 하이라이트
         {n:['C3','E5','G5'],b:0.5},{n:'F5',b:0.5,sync:true},{n:'E5',b:0.5},{n:'D5',b:0.5,sync:true},{n:'C5',b:0.5},{n:'G4',b:0.5,sync:true},
         {n:['B2','D5','G5'],b:0.5},{n:'E5',b:0.5,sync:true},{n:'D5',b:0.5},{n:'C5',b:0.5,sync:true},{n:'B4',b:0.5},{n:'G4',b:0.5,sync:true},
         {n:['A2','C5','E5'],b:0.5},{n:'D5',b:0.5,sync:true},{n:'C5',b:0.5},{n:'B4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'G4',b:0.5,sync:true},
@@ -1012,7 +1066,6 @@
         {n:['C2','C3','G3','E4','G4','C5','E5','G5','C6'],b:8}
       ],
       full: [
-        // 1. 원곡 오프닝 재즈/살롱 피아노 16분음표 런 & 하강 아르페지오 폭풍!
         {n:'G5',b:0.25},{n:'A5',b:0.25,sync:true},{n:'G5',b:0.25},{n:'F5',b:0.25,sync:true},{n:['C3','E5'],b:0.5},{n:'C5',b:0.5,sync:true},{n:'G4',b:0.5},{n:'E4',b:0.5,sync:true},
         {n:['B2','G5'],b:0.5},{n:'F5',b:0.25,sync:true},{n:'E5',b:0.25},{n:'D5',b:0.5,sync:true},{n:'B4',b:0.5},{n:'G4',b:0.5,sync:true},{n:'D4',b:0.5},
         {n:['A2','A5'],b:0.5},{n:'G5',b:0.25,sync:true},{n:'F5',b:0.25},{n:'E5',b:0.5,sync:true},{n:'C5',b:0.5},{n:'A4',b:0.5,sync:true},{n:'E4',b:0.5},
@@ -1020,8 +1073,6 @@
         {n:['F2','F5'],b:0.5},{n:'E5',b:0.25,sync:true},{n:'D5',b:0.25},{n:'C5',b:0.5,sync:true},{n:'A4',b:0.5},{n:'F4',b:0.5,sync:true},{n:'C4',b:0.5},
         {n:['E2','E5'],b:0.5},{n:'D5',b:0.25,sync:true},{n:'C5',b:0.25},{n:'G4',b:0.5,sync:true},{n:'E4',b:0.5},{n:'C4',b:0.5,sync:true},{n:'G3',b:0.5},
         {n:['D2','F#4','A4','D5'],b:0.5},{n:'E5',b:0.25,sync:true},{n:'F#5',b:0.25},{n:'G5',b:0.5,sync:true},{n:['G2','G4','B4','D5','G5'],b:1.5},
-
-        // 2. 원곡 하모니카 리드 & 트릴 연타 ("띠리리- 띠리리- 띠-리-리-라-")
         {n:['C3','E5','G5'],b:0.5},{n:'F5',b:0.25,sync:true},{n:'G5',b:0.25},{n:'F5',b:0.25,sync:true},{n:'E5',b:0.25},{n:'D5',b:0.5,sync:true},{n:'C5',b:0.5},{n:'G4',b:0.5,sync:true},
         {n:['B2','D5','G5'],b:0.5},{n:'E5',b:0.25,sync:true},{n:'F5',b:0.25},{n:'E5',b:0.25,sync:true},{n:'D5',b:0.25},{n:'C5',b:0.5,sync:true},{n:'B4',b:0.5},{n:'G4',b:0.5,sync:true},
         {n:['A2','C5','E5'],b:0.5},{n:'D5',b:0.25,sync:true},{n:'E5',b:0.25},{n:'D5',b:0.25,sync:true},{n:'C5',b:0.25},{n:'B4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'G4',b:0.5,sync:true},
@@ -1030,8 +1081,6 @@
         {n:['E2','G4','E5'],b:0.5},{n:'F5',b:0.25,sync:true},{n:'E5',b:0.25},{n:'D5',b:0.5,sync:true},{n:'C5',b:0.5},{n:'B4',b:0.5,sync:true},{n:'G4',b:0.5},
         {n:['D2','A4','D5'],b:0.5},{n:'E5',b:0.25,sync:true},{n:'D5',b:0.25},{n:'C5',b:0.5,sync:true},{n:'B4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'F#4',b:0.5},
         {n:['G2','B3','D4','G4'],b:1.5},{n:'G4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'B4',b:0.5,sync:true},
-
-        // 3. 벌스 & 프리코러스 왈츠 반주 엇박 연타
         {n:['C3','E4','G4','C5'],b:0.5},{n:['G4','C5'],b:0.5,sync:true},{n:'G4',b:0.5},{n:'G4',b:0.5,sync:true},{n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},
         {n:['B2','D4','G4'],b:1},{n:'E4',b:0.5,sync:true},{n:'D4',b:0.5},{n:'C4',b:0.5,sync:true},{n:'D4',b:0.5},
         {n:['A2','C4','E4','A4'],b:0.5},{n:['E4','A4'],b:0.5,sync:true},{n:'A4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'B4',b:0.5,sync:true},
@@ -1040,8 +1089,6 @@
         {n:['E2','E4','G4'],b:1},{n:'C4',b:0.5,sync:true},{n:'D4',b:0.5},{n:'E4',b:0.5,sync:true},{n:'G4',b:0.5},
         {n:['D2','F#4','A4','D5'],b:1},{n:'C5',b:0.5,sync:true},{n:'B4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'F#4',b:0.5},
         {n:['G2','D4','G4','B4'],b:1.5},{n:'G4',b:0.5,sync:true},{n:'A4',b:0.5},{n:'B4',b:0.5,sync:true},
-
-        // 4. 클라이맥스 코러스 풀화음 ("Sing us a song, you're the piano man!")
         {n:['C3','G4','C5'],b:0.5},{n:['C5','E5'],b:0.5,sync:true},{n:['C5','E5'],b:0.5},{n:['C5','E5'],b:0.5,sync:true},{n:['D5','F5'],b:0.5},{n:['E5','G5'],b:0.5,sync:true},
         {n:['B2','G4','D5'],b:1},{n:['B4','D5'],b:0.5,sync:true},{n:['G4','B4'],b:0.5},{n:['A4','C5'],b:0.5,sync:true},{n:['B4','D5'],b:0.5},
         {n:['A2','A4','C5'],b:0.5},{n:['A4','C5'],b:0.5,sync:true},{n:['A4','C5'],b:0.5},{n:['A4','C5'],b:0.5,sync:true},{n:['B4','D5'],b:0.5},{n:['C5','E5'],b:0.5,sync:true},
@@ -1049,8 +1096,6 @@
         {n:['F2','F4','A4','C5'],b:0.5},{n:['A4','C5'],b:0.5,sync:true},{n:['A4','C5'],b:0.5},{n:['A4','C5'],b:0.5,sync:true},{n:['G4','B4'],b:0.5},{n:['F4','A4'],b:0.5,sync:true},
         {n:['E2','E4','G4','C5'],b:0.5},{n:['G4','C5'],b:0.5,sync:true},{n:'G4',b:0.5},{n:'A4',b:0.5,sync:true},{n:'B4',b:0.5},{n:'C5',b:0.5,sync:true},
         {n:['D2','F#4','A4','D5'],b:1},{n:'E5',b:0.5,sync:true},{n:['G2','G4','B4','D5','G5'],b:1.5},
-
-        // 5. 하모니카 아웃트로 초고속 질주 & 8박 그랜드 C장조 피날레
         {n:'G5',b:0.25},{n:'F5',b:0.25,sync:true},{n:'E5',b:0.25},{n:'D5',b:0.25,sync:true},{n:'C5',b:0.25},{n:'D5',b:0.25,sync:true},{n:'E5',b:0.25},{n:'F5',b:0.25,sync:true},
         {n:'G5',b:0.25},{n:'A5',b:0.25,sync:true},{n:'B5',b:0.25},{n:'C6',b:0.25,sync:true},{n:'D6',b:0.25},{n:'E6',b:0.25,sync:true},
         {n:['C2','C3','G3','E4','G4','C5','E5','G5','C6'],b:8}
@@ -1168,18 +1213,42 @@
     }
   };
 
-  const KEY_LABELS = ['A', 'S', 'K', 'L'];
-  const LANE_COLORS = ['#00f0ff', '#7b61ff', '#ff2a85', '#00ffa3'];
+  const MODE_CONFIGS = {
+    easy: {
+      lanes: 4,
+      labels: ['A', 'S', 'K', 'L'],
+      colors: ['#00f0ff', '#7b61ff', '#ff2a85', '#00ffa3'],
+      keyMap: { 'a': 0, 'ㅁ': 0, 's': 1, 'ㄴ': 1, 'k': 2, 'ㅏ': 2, 'l': 3, 'ㅣ': 3 },
+      scoreMult: 1.0
+    },
+    hard: {
+      lanes: 8,
+      labels: ['A', 'S', 'D', 'F', 'J', 'K', 'L', ';'],
+      colors: ['#00f0ff', '#00b8ff', '#5b7fff', '#9d5cff', '#ff2a85', '#ff6b4a', '#ffd700', '#00ffa3'],
+      keyMap: {
+        'a': 0, 'ㅁ': 0,
+        's': 1, 'ㄴ': 1,
+        'd': 2, 'ㅇ': 2,
+        'f': 3, 'ㄹ': 3,
+        'j': 4, 'ㅓ': 4,
+        'k': 5, 'ㅏ': 5,
+        'l': 6, 'ㅣ': 6,
+        ';': 7
+      },
+      scoreMult: 1.5
+    }
+  };
 
   let selectedSong = 'twinkle';
   let selectedLength = 'full';
+  let selectedKeyMode = 'easy';
   let gameState = 'MENU';
   let tiles = [];
   let particles = [];
   let floatingTexts = [];
-  let laneFlashes = [0, 0, 0, 0];
-  let keyPressed = [false, false, false, false];
-  let activeHoldTiles = [null, null, null, null];
+  let laneFlashes = [];
+  let keyPressed = [];
+  let activeHoldTiles = [];
   let damageFlash = 0;
 
   let score = 0;
@@ -1195,16 +1264,51 @@
 
   const TAP_TILE_HEIGHT = 104;
 
-  // MINI / FULL 토글 이벤트
-  document.querySelectorAll('.len-btn').forEach(btn => {
+  function renderKeyGuide() {
+    const guide = document.getElementById('key-guide');
+    const cfg = MODE_CONFIGS[selectedKeyMode];
+    guide.innerHTML = '';
+
+    cfg.labels.forEach((lbl, idx) => {
+      if (selectedKeyMode === 'hard' && idx === 4) {
+        const div = document.createElement('div');
+        div.className = 'hand-divider';
+        guide.appendChild(div);
+      }
+      const cap = document.createElement('div');
+      cap.className = selectedKeyMode === 'hard' ? 'key-cap hard' : 'key-cap';
+      cap.textContent = lbl;
+      guide.appendChild(cap);
+    });
+  }
+
+  // MINI / FULL 토글
+  document.querySelectorAll('#length-toggle .toggle-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.len-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#length-toggle .toggle-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       selectedLength = btn.dataset.len;
     });
   });
 
-  // 곡 선택 이벤트
+  // EASY (4키) / HARD (8키) 토글
+  document.querySelectorAll('#keymode-toggle .toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#keymode-toggle .toggle-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedKeyMode = btn.dataset.keymode;
+
+      if (selectedKeyMode === 'hard') {
+        wrapper.classList.add('hard-mode');
+      } else {
+        wrapper.classList.remove('hard-mode');
+      }
+      renderKeyGuide();
+      setTimeout(resizeCanvas, 320);
+    });
+  });
+
+  // 곡 선택
   document.querySelectorAll('.song-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.song-btn').forEach(b => b.classList.remove('active'));
@@ -1217,12 +1321,16 @@
     if (!audioCtx) audioCtx = new AudioCtx();
     if (audioCtx.state === 'suspended') audioCtx.resume();
 
+    resizeCanvas();
+    const cfg = MODE_CONFIGS[selectedKeyMode];
+    const numLanes = cfg.lanes;
+
     tiles = [];
     particles = [];
     floatingTexts = [];
-    laneFlashes = [0, 0, 0, 0];
-    keyPressed = [false, false, false, false];
-    activeHoldTiles = [null, null, null, null];
+    laneFlashes = new Array(numLanes).fill(0);
+    keyPressed = new Array(numLanes).fill(false);
+    activeHoldTiles = new Array(numLanes).fill(null);
     damageFlash = 0;
     score = 0;
     combo = 0;
@@ -1243,9 +1351,14 @@
 
     activeNotes.forEach((item, idx) => {
       let lane;
-      do {
-        lane = Math.floor(Math.random() * 4);
-      } while (lane === lastLane);
+      if (selectedKeyMode === 'hard') {
+        // 8키 HARD 모드: 실제 음높이(저음 -> 왼쪽 ASDF, 고음 -> 오른쪽 JKL;)에 맞춰 레인 자동 배정
+        lane = getPitchMappedLane(item.n, lastLane);
+      } else {
+        do {
+          lane = Math.floor(Math.random() * 4);
+        } while (lane === lastLane);
+      }
       lastLane = lane;
 
       const exactBeatPx = item.b * pxPerBeat;
@@ -1258,7 +1371,7 @@
       let beatLabel = 'HOLD';
       if (item.b >= 16) beatLabel = '16 BEAT!';
       else if (item.b >= 8) beatLabel = '8 BEAT!';
-      else if (item.b >= 4) beatLabel = '4 BEAT (온음표)';
+      else if (item.b >= 4) beatLabel = '4 BEAT';
       else if (item.b >= 2) beatLabel = `${item.b} BEAT`;
 
       tiles.push({
@@ -1295,7 +1408,7 @@
     activeHoldTiles.forEach(t => {
       if (t && t.soundCtrl) t.soundCtrl.stop();
     });
-    activeHoldTiles = [null, null, null, null];
+    activeHoldTiles.fill(null);
 
     gameState = 'MENU';
     tiles = [];
@@ -1321,7 +1434,7 @@
     activeHoldTiles.forEach(t => {
       if (t && t.soundCtrl) t.soundCtrl.stop();
     });
-    activeHoldTiles = [null, null, null, null];
+    activeHoldTiles.fill(null);
 
     gameState = 'RESULT';
 
@@ -1386,10 +1499,11 @@
 
   function checkAllNotesDone() {
     if (processedNotes >= totalNotes && !activeHoldTiles.some(t => t !== null)) {
-      const modeName = selectedLength === 'mini' ? 'MINI' : 'FULL';
+      const lenStr = selectedLength === 'mini' ? 'MINI' : 'FULL';
+      const keyStr = selectedKeyMode === 'hard' ? 'HARD · 8K' : 'EASY · 4K';
       setTimeout(() => {
         if (gameState === 'PLAYING') {
-          finishGame(true, `[${modeName}] 곡을 끝까지 완벽하게 연주했습니다!`);
+          finishGame(true, `[${lenStr} / ${keyStr}] 완주 성공!`);
         }
       }, 450);
     }
@@ -1398,9 +1512,12 @@
   function handleLaneDown(lane) {
     if (gameState !== 'PLAYING') return;
 
+    const cfg = MODE_CONFIGS[selectedKeyMode];
+    const numLanes = cfg.lanes;
     laneFlashes[lane] = 1.0;
+
     const hitLineY = canvas.height - 110;
-    const laneWidth = canvas.width / 4;
+    const laneWidth = canvas.width / numLanes;
     const centerX = lane * laneWidth + laneWidth / 2;
 
     let targetTile = null;
@@ -1427,10 +1544,10 @@
 
         combo++;
         if (combo > maxCombo) maxCombo = combo;
-        score += 100;
+        score += Math.round(100 * cfg.scoreMult);
         updateHUD();
 
-        createParticles(centerX, hitLineY - 20, LANE_COLORS[lane], 14);
+        createParticles(centerX, hitLineY - 20, cfg.colors[lane], 14);
         addFloatingText(centerX, hitLineY - 65, targetTile.beatLabel, '#ffd700');
       } else {
         loseLife(centerX, hitLineY - 40, 'TOO EARLY!');
@@ -1451,17 +1568,17 @@
       let judgeColor = '#00f0ff';
 
       if (diff < 65) {
-        judge = targetTile.isSync ? 'SYNC PERFECT!' : 'PERFECT!';
+        judge = targetTile.isSync ? 'SYNC!' : 'PERFECT!';
         points = targetTile.isSync ? 180 : 150;
         judgeColor = targetTile.isSync ? '#ff88ff' : '#ffd700';
       }
 
       combo++;
       if (combo > maxCombo) maxCombo = combo;
-      score += points + Math.floor(combo * 2);
+      score += Math.round((points + Math.floor(combo * 2)) * cfg.scoreMult);
 
       updateHUD();
-      createParticles(centerX, hitLineY - 20, LANE_COLORS[lane], 16);
+      createParticles(centerX, hitLineY - 20, cfg.colors[lane], 16);
       addFloatingText(centerX, hitLineY - 60, judge, judgeColor);
       checkAllNotesDone();
     } else {
@@ -1473,8 +1590,9 @@
     const holdTile = activeHoldTiles[lane];
     if (!holdTile) return;
 
+    const cfg = MODE_CONFIGS[selectedKeyMode];
     const hitLineY = canvas.height - 110;
-    const laneWidth = canvas.width / 4;
+    const laneWidth = canvas.width / cfg.lanes;
     const centerX = lane * laneWidth + laneWidth / 2;
 
     if (holdTile.soundCtrl) {
@@ -1488,7 +1606,7 @@
     processedNotes++;
 
     if (holdTile.holdProgress >= 0.85) {
-      const bonus = Math.round(holdTile.beat * 150);
+      const bonus = Math.round(holdTile.beat * 150 * cfg.scoreMult);
       score += bonus;
       createParticles(centerX, hitLineY - 20, '#ffd700', 25);
       addFloatingText(centerX, hitLineY - 70, `PERFECT +${bonus}!`, '#ffd700');
@@ -1500,13 +1618,6 @@
     checkAllNotesDone();
   }
 
-  const KEY_MAP = {
-    'a': 0, 'ㅁ': 0,
-    's': 1, 'ㄴ': 1,
-    'k': 2, 'ㅏ': 2,
-    'l': 3, 'ㅣ': 3
-  };
-
   window.addEventListener('keydown', (e) => {
     if (e.repeat) return;
     if (e.key === 'Escape' && gameState === 'PLAYING') {
@@ -1514,20 +1625,24 @@
       return;
     }
 
+    const cfg = MODE_CONFIGS[selectedKeyMode];
     const k = e.key.toLowerCase();
-    if (k in KEY_MAP) {
-      const lane = KEY_MAP[k];
+    if (k in cfg.keyMap) {
+      e.preventDefault();
+      const lane = cfg.keyMap[k];
       keyPressed[lane] = true;
       handleLaneDown(lane);
     } else if (e.code === 'Space' && gameState !== 'PLAYING') {
+      e.preventDefault();
       startGame();
     }
   });
 
   window.addEventListener('keyup', (e) => {
+    const cfg = MODE_CONFIGS[selectedKeyMode];
     const k = e.key.toLowerCase();
-    if (k in KEY_MAP) {
-      const lane = KEY_MAP[k];
+    if (k in cfg.keyMap) {
+      const lane = cfg.keyMap[k];
       keyPressed[lane] = false;
       handleLaneUp(lane);
     }
@@ -1535,10 +1650,11 @@
 
   let pointerLane = -1;
   canvas.addEventListener('pointerdown', (e) => {
+    const cfg = MODE_CONFIGS[selectedKeyMode];
     const rect = canvas.getBoundingClientRect();
     const x = e.clientX - rect.left;
-    const lane = Math.floor(x / (rect.width / 4));
-    if (lane >= 0 && lane < 4) {
+    const lane = Math.floor(x / (rect.width / cfg.lanes));
+    if (lane >= 0 && lane < cfg.lanes) {
       pointerLane = lane;
       keyPressed[lane] = true;
       handleLaneDown(lane);
@@ -1560,9 +1676,11 @@
     lastTime = now;
     holdTickTimer += dt;
 
+    const cfg = MODE_CONFIGS[selectedKeyMode];
+    const numLanes = cfg.lanes;
     const w = canvas.width;
     const h = canvas.height;
-    const laneWidth = w / 4;
+    const laneWidth = w / numLanes;
     const hitLineY = h - 110;
 
     ctx.clearRect(0, 0, w, h);
@@ -1573,8 +1691,9 @@
       damageFlash = Math.max(0, damageFlash - dt * 2.5);
     }
 
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < numLanes; i++) {
       const x = i * laneWidth;
+      const laneColor = cfg.colors[i];
 
       if (laneFlashes[i] > 0 || activeHoldTiles[i]) {
         const alpha = activeHoldTiles[i] ? 0.38 : laneFlashes[i] * 0.35;
@@ -1586,26 +1705,32 @@
         laneFlashes[i] = Math.max(0, laneFlashes[i] - dt * 4);
       }
 
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
-      ctx.lineWidth = 1;
+      // 8키 HARD 모드에서는 왼손(ASDF)과 오른손(JKL;) 경계(4번 레인 왼쪽)를 네온 선으로 강조
+      if (selectedKeyMode === 'hard' && i === 4) {
+        ctx.strokeStyle = 'rgba(255, 42, 133, 0.45)';
+        ctx.lineWidth = 2;
+      } else {
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+        ctx.lineWidth = 1;
+      }
       ctx.beginPath();
       ctx.moveTo(x, 0);
       ctx.lineTo(x, h);
       ctx.stroke();
 
       const isPressed = keyPressed[i];
-      ctx.fillStyle = isPressed ? LANE_COLORS[i] : 'rgba(20, 26, 46, 0.95)';
+      ctx.fillStyle = isPressed ? laneColor : 'rgba(20, 26, 46, 0.95)';
       ctx.fillRect(x + 2, hitLineY, laneWidth - 4, h - hitLineY - 2);
 
-      ctx.fillStyle = isPressed ? '#050811' : 'rgba(255, 255, 255, 0.7)';
-      ctx.font = '900 22px Orbitron, sans-serif';
+      ctx.fillStyle = isPressed ? '#050811' : 'rgba(255, 255, 255, 0.78)';
+      ctx.font = selectedKeyMode === 'hard' ? '900 18px Orbitron, sans-serif' : '900 22px Orbitron, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(KEY_LABELS[i], x + laneWidth / 2, hitLineY + 62);
+      ctx.fillText(cfg.labels[i], x + laneWidth / 2, hitLineY + 62);
     }
 
-    ctx.strokeStyle = '#00f0ff';
+    ctx.strokeStyle = selectedKeyMode === 'hard' ? '#ff2a85' : '#00f0ff';
     ctx.lineWidth = 3;
-    ctx.shadowColor = '#00f0ff';
+    ctx.shadowColor = selectedKeyMode === 'hard' ? '#ff2a85' : '#00f0ff';
     ctx.shadowBlur = 12;
     ctx.beginPath();
     ctx.moveTo(0, hitLineY);
@@ -1628,7 +1753,7 @@
         t.holdProgress = Math.max(0, Math.min(1, 1 - (covered / t.height)));
 
         if (shouldAddHoldScore) {
-          score += t.beat >= 8 ? 25 : 15;
+          score += Math.round((t.beat >= 8 ? 25 : 15) * cfg.scoreMult);
           updateHUD();
           const centerX = t.lane * laneWidth + laneWidth / 2;
           createParticles(centerX, hitLineY - 10, '#ffd700', t.beat >= 8 ? 5 : 3);
@@ -1639,7 +1764,7 @@
           t.hit = true;
           activeHoldTiles[t.lane] = null;
           processedNotes++;
-          const bonus = Math.round(t.beat * 150);
+          const bonus = Math.round(t.beat * 150 * cfg.scoreMult);
           score += bonus;
 
           if (t.soundCtrl) {
@@ -1666,9 +1791,10 @@
       }
 
       if (!t.hit && t.y + t.height > -50 && t.y < h + 50) {
-        const x = t.lane * laneWidth + 6;
-        const tw = laneWidth - 12;
-        const color = t.missed ? '#555b6e' : LANE_COLORS[t.lane];
+        const pad = selectedKeyMode === 'hard' ? 4 : 6;
+        const x = t.lane * laneWidth + pad;
+        const tw = laneWidth - pad * 2;
+        const color = t.missed ? '#555b6e' : cfg.colors[t.lane];
 
         let drawY = t.y;
         let drawHeight = t.height;
@@ -1700,38 +1826,38 @@
         ctx.shadowColor = t.missed ? 'transparent' : (t.holding ? '#ffd700' : color);
         ctx.shadowBlur = t.holding ? 24 : 14;
         ctx.beginPath();
-        ctx.roundRect(x, drawY, tw, drawHeight, 10);
+        ctx.roundRect(x, drawY, tw, drawHeight, 9);
         ctx.fill();
         ctx.shadowBlur = 0;
 
         if (t.isHold) {
           ctx.fillStyle = t.holding ? 'rgba(255, 255, 255, 0.9)' : 'rgba(255, 255, 255, 0.35)';
           ctx.beginPath();
-          ctx.roundRect(x + tw / 2 - 4, drawY + 14, 8, Math.max(0, drawHeight - 52), 4);
+          ctx.roundRect(x + tw / 2 - 3, drawY + 14, 6, Math.max(0, drawHeight - 52), 3);
           ctx.fill();
 
           ctx.fillStyle = '#ffd700';
           ctx.beginPath();
-          ctx.arc(x + tw / 2, drawY + 14, 7, 0, Math.PI * 2);
+          ctx.arc(x + tw / 2, drawY + 14, 6, 0, Math.PI * 2);
           ctx.fill();
 
           if (t.holding && drawHeight > 50) {
             const pct = Math.min(100, Math.round(t.holdProgress * 100));
             ctx.fillStyle = '#ffffff';
-            ctx.font = '900 14px Orbitron, sans-serif';
+            ctx.font = '900 13px Orbitron, sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText(`${pct}%`, x + tw / 2, Math.max(drawY + 34, hitLineY - 58));
           }
         } else if (t.isSync && !t.missed) {
           ctx.fillStyle = 'rgba(10, 14, 28, 0.78)';
           ctx.beginPath();
-          ctx.roundRect(x + tw / 2 - 15, drawY + 8, 30, 16, 6);
+          ctx.roundRect(x + tw / 2 - 13, drawY + 8, 26, 15, 5);
           ctx.fill();
 
           ctx.fillStyle = '#ff6ba9';
-          ctx.font = '900 10px Orbitron, sans-serif';
+          ctx.font = '900 9px Orbitron, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('½', x + tw / 2, drawY + 19);
+          ctx.fillText('½', x + tw / 2, drawY + 18);
         }
 
         ctx.strokeStyle = t.holding ? '#ffd700' : (t.isSync ? 'rgba(255, 130, 210, 0.85)' : 'rgba(255,255,255,0.55)');
@@ -1739,12 +1865,12 @@
         ctx.stroke();
 
         ctx.fillStyle = '#ffffff';
-        ctx.font = '700 18px Orbitron, sans-serif';
+        ctx.font = selectedKeyMode === 'hard' ? '700 15px Orbitron, sans-serif' : '700 18px Orbitron, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(KEY_LABELS[t.lane], x + tw / 2, drawY + drawHeight - 16);
+        ctx.fillText(cfg.labels[t.lane], x + tw / 2, drawY + drawHeight - 16);
 
         if (t.isHold && drawHeight > 65) {
-          ctx.font = '700 9px Orbitron, sans-serif';
+          ctx.font = '700 8px Orbitron, sans-serif';
           ctx.fillStyle = '#ffd700';
           ctx.fillText(t.beatLabel, x + tw / 2, drawY + drawHeight - 36);
         }
@@ -1778,7 +1904,7 @@
       }
       ctx.globalAlpha = ft.alpha;
       ctx.fillStyle = ft.color;
-      ctx.font = '900 18px Orbitron, sans-serif';
+      ctx.font = selectedKeyMode === 'hard' ? '900 15px Orbitron, sans-serif' : '900 18px Orbitron, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(ft.text, ft.x, ft.y);
     }
