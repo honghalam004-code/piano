@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASKL Piano Tiles 3D Neon</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+KR:wght@400;700&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  body {
+    background: radial-gradient(circle at center, #141829 0%, #070911 100%);
+    color: #fff;
+    font-family: 'Noto Sans KR', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  #game-wrapper {
+    position: relative;
+    width: 440px;
+    height: 92vh;
+    max-height: 820px;
+    background: rgba(16, 20, 36, 0.9);
+    border: 2px solid rgba(0, 240, 255, 0.3);
+    border-radius: 16px;
+    box-shadow: 0 0 40px rgba(0, 240, 255, 0.15), inset 0 0 20px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* 상단 HUD */
+  #hud {
+    position: absolute;
+    top: 18px;
+    left: 0;
+    width: 100%;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .score-box {
+    text-align: left;
+  }
+
+  .label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #7a8ba8;
+  }
+
+  #score {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: #00f0ff;
+    text-shadow: 0 0 12px rgba(0, 240, 255, 0.7);
+  }
+
+  .combo-box {
+    text-align: right;
+  }
+
+  #combo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #ff2a85;
+    text-shadow: 0 0 12px rgba(255, 42, 133, 0.7);
+    transition: transform 0.08s ease;
+  }
+
+  #speed-badge {
+    margin-top: 4px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    color: #ffd700;
+  }
+
+  /* 오버레이 (시작 / 게임오버 화면) */
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 10, 20, 0.88);
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    text-align: center;
+    z-index: 10;
+    transition: opacity 0.25s ease;
+  }
+
+  .hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 34px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #00f0ff, #ff2a85);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+  }
+
+  p.subtitle {
+    color: #a0aec0;
+    font-size: 14px;
+    margin-bottom: 26px;
+    line-height: 1.5;
+  }
+
+  .song-select {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 280px;
+    margin-bottom: 24px;
+  }
+
+  .song-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .song-btn:hover, .song-btn.active {
+    background: rgba(0, 240, 255, 0.18);
+    border-color: #00f0ff;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+  }
+
+  .song-btn span.diff {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: rgba(255, 42, 133, 0.25);
+    color: #ff6ba9;
+  }
+
+  .key-guide {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .key-cap {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #252c48, #161b2e);
+    border: 1px solid #00f0ff;
+    box-shadow: 0 4px 0 #007788;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: #00f0ff;
+  }
+
+  .start-btn {
+    background: linear-gradient(90deg, #00f0ff, #0088ff);
+    border: none;
+    color: #050811;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    padding: 15px 44px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(0, 240, 255, 0.6);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .start-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px rgba(0, 240, 255, 0.9);
+  }
+
+  .final-stats {
+    margin: 20px 0 28px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 16px 32px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .final-stats div {
+    margin: 6px 0;
+    font-size: 16px;
+  }
+
+  .final-stats span {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    color: #00f0ff;
+  }
+</style>
+</head>
+<body>
+
+<div id="game-wrapper">
+  <div id="hud">
+    <div class="score-box">
+      <div class="label">SCORE</div>
+      <div id="score">0</div>
+    </div>
+    <div class="combo-box">
+      <div class="label">COMBO</div>
+      <div id="combo">0</div>
+      <div id="speed-badge">1.0x SPEED</div>
+    </div>
+  </div>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- 시작 화면 -->
+  <div id="start-screen" class="overlay">
+    <h1>ASKL PIANO</h1>
+    <p class="subtitle">위에서 내려오는 피아노 타일을<br>판정선에 맞춰 <b>A · S · K · L</b> 키로 연주하세요!</p>
+
+    <div class="song-select" id="song-list">
+      <button class="song-btn active" data-song="canon">
+        <span>캐논 변주곡 (Canon)</span>
+        <span class="diff">NORMAL</span>
+      </button>
+      <button class="song-btn" data-song="elise">
+        <span>엘리제를 위하여</span>
+        <span class="diff">HARD</span>
+      </button>
+      <button class="song-btn" data-song="twinkle">
+        <span>작은 별 변주곡</span>
+        <span class="diff">EASY</span>
+      </button>
+    </div>
+
+    <div class="key-guide">
+      <div class="key-cap">A</div>
+      <div class="key-cap">S</div>
+      <div class="key-cap">K</div>
+      <div class="key-cap">L</div>
+    </div>
+
+    <button class="start-btn" id="start-btn">PLAY</button>
+  </div>
+
+  <!-- 게임 오버 화면 -->
+  <div id="gameover-screen" class="overlay hidden">
+    <h1 style="background: linear-gradient(90deg, #ff2a85, #ff8800); -webkit-background-clip: text;">GAME OVER</h1>
+    <p class="subtitle" id="gameover-reason">타일을 놓쳤습니다!</p>
+    <div class="final-stats">
+      <div>최종 점수: <span id="final-score">0</span></div>
+      <div>최대 콤보: <span id="final-combo">0</span></div>
+      <div>최고 기록: <span id="best-score">0</span></div>
+    </div>
+    <button class="start-btn" id="restart-btn">RETRY</button>
+  </div>
+</div>
+
+<script>
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+
+  // 해상도 대응
+  function resizeCanvas() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    canvas.width = rect.width;
+    canvas.height = rect.height;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  // Web Audio API 피아노 신디사이저
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let audioCtx;
+
+  const NOTE_FREQS = {
+    'C4': 261.63, 'D4': 293.66, 'E4': 329.63, 'F4': 349.23, 'F#4': 369.99, 'G4': 392.00, 'G#4': 415.30, 'A4': 440.00, 'B4': 493.88,
+    'C5': 523.25, 'C#5': 554.37, 'D5': 587.33, 'D#5': 622.25, 'E5': 659.25, 'F5': 698.46, 'F#5': 739.99, 'G5': 783.99, 'A5': 880.00
+  };
+
+  function playPianoNote(noteName) {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    const freq = NOTE_FREQS[noteName] || 440;
+    const now = audioCtx.currentTime;
+
+    // 기본음 + 배음으로 피아노 음색 구현
+    const osc1 = audioCtx.createOscillator();
+    const osc2 = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc1.type = 'triangle';
+    osc2.type = 'sine';
+    osc1.frequency.setValueAtTime(freq, now);
+    osc2.frequency.setValueAtTime(freq * 2, now);
+
+    const subGain = audioCtx.createGain();
+    subGain.gain.setValueAtTime(0.25, now);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.45, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 1.1);
+
+    osc1.connect(gain);
+    osc2.connect(subGain);
+    subGain.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc1.start(now);
+    osc2.start(now);
+    osc1.stop(now + 1.15);
+    osc2.stop(now + 1.15);
+  }
+
+  function playMissSound() {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(110, now);
+    osc.frequency.linearRampToValueAtTime(55, now + 0.35);
+    gain.gain.setValueAtTime(0.3, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.36);
+  }
+
+  // 곡 데이터
+  const SONGS = {
+    canon: [
+      'F#5','E5','D5','C#5','B4','A4','B4','C#5',
+      'D5','C#5','B4','A4','G4','F#4','G4','E4',
+      'D4','F#4','A4','G4','F#4','D4','F#4','E4',
+      'D4','B4','D5','A4','G4','B4','A4','G4'
+    ],
+    elise: [
+      'E5','D#5','E5','D#5','E5','B4','D5','C5','A4',
+      'C4','E4','A4','B4','E4','G#4','B4','C5',
+      'E4','E5','D#5','E5','D#5','E5','B4','D5','C5','A4'
+    ],
+    twinkle: [
+      'C4','C4','G4','G4','A4','A4','G4',
+      'F4','F4','E4','E4','D4','D4','C4',
+      'G4','G4','F4','F4','E4','E4','D4',
+      'G4','G4','F4','F4','E4','E4','D4'
+    ]
+  };
+
+  const KEYS = ['a', 's', 'k', 'l'];
+  const KEY_LABELS = ['A', 'S', 'K', 'L'];
+  const LANE_COLORS = ['#00f0ff', '#7b61ff', '#ff2a85', '#00ffa3'];
+
+  let selectedSong = 'canon';
+  let gameState = 'MENU'; // MENU, PLAYING, GAMEOVER
+  let tiles = [];
+  let particles = [];
+  let floatingTexts = [];
+  let laneFlashes = [0, 0, 0, 0];
+  let keyPressed = [false, false, false, false];
+
+  let score = 0;
+  let combo = 0;
+  let maxCombo = 0;
+  let bestScore = Number(localStorage.getItem('askl_piano_best') || 0);
+  let baseSpeed = 420; // px/sec
+  let speedMultiplier = 1.0;
+  let noteIndex = 0;
+  let lastLane = -1;
+  let lastTime = 0;
+
+  const TILE_HEIGHT = 135;
+
+  // 곡 선택 UI 이벤트
+  document.querySelectorAll('.song-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.song-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedSong = btn.dataset.song;
+    });
+  });
+
+  function spawnTile(yPos) {
+    let lane;
+    do {
+      lane = Math.floor(Math.random() * 4);
+    } while (lane === lastLane);
+    lastLane = lane;
+
+    const melody = SONGS[selectedSong];
+    const note = melody[noteIndex % melody.length];
+    noteIndex++;
+
+    tiles.push({
+      lane,
+      y: yPos,
+      height: TILE_HEIGHT,
+      note,
+      hit: false
+    });
+  }
+
+  function startGame() {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    tiles = [];
+    particles = [];
+    floatingTexts = [];
+    laneFlashes = [0, 0, 0, 0];
+    score = 0;
+    combo = 0;
+    maxCombo = 0;
+    noteIndex = 0;
+    speedMultiplier = 1.0;
+
+    baseSpeed = selectedSong === 'twinkle' ? 360 : (selectedSong === 'canon' ? 440 : 500);
+
+    // 초기 타일 6개 배치
+    for (let i = 0; i < 6; i++) {
+      spawnTile(-TILE_HEIGHT * (i + 1) - 100);
+    }
+
+    updateHUD();
+    document.getElementById('start-screen').classList.add('hidden');
+    document.getElementById('gameover-screen').classList.add('hidden');
+
+    gameState = 'PLAYING';
+    lastTime = performance.now();
+    requestAnimationFrame(gameLoop);
+  }
+
+  function endGame(reason) {
+    gameState = 'GAMEOVER';
+    playMissSound();
+
+    if (score > bestScore) {
+      bestScore = score;
+      localStorage.setItem('askl_piano_best', bestScore);
+    }
+
+    document.getElementById('gameover-reason').textContent = reason;
+    document.getElementById('final-score').textContent = score;
+    document.getElementById('final-combo').textContent = maxCombo;
+    document.getElementById('best-score').textContent = bestScore;
+    document.getElementById('gameover-screen').classList.remove('hidden');
+  }
+
+  function updateHUD() {
+    document.getElementById('score').textContent = score;
+    const comboEl = document.getElementById('combo');
+    comboEl.textContent = combo;
+    comboEl.style.transform = 'scale(1.25)';
+    setTimeout(() => comboEl.style.transform = 'scale(1)', 80);
+    document.getElementById('speed-badge').textContent = `${speedMultiplier.toFixed(2)}x SPEED`;
+  }
+
+  function createParticles(x, y, color) {
+    for (let i = 0; i < 18; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 80 + Math.random() * 240;
+      particles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        alpha: 1,
+        size: 3 + Math.random() * 4,
+        color
+      });
+    }
+  }
+
+  function addFloatingText(x, y, text, color) {
+    floatingTexts.push({ x, y, text, color, alpha: 1 });
+  }
+
+  function handleLaneHit(lane) {
+    if (gameState !== 'PLAYING') return;
+
+    laneFlashes[lane] = 1.0;
+    const hitLineY = canvas.height - 110;
+    const laneWidth = canvas.width / 4;
+
+    // 해당 레인에서 가장 아래에 있는 아직 안 친 타일 찾기
+    let targetTile = null;
+    for (let i = 0; i < tiles.length; i++) {
+      if (!tiles[i].hit && tiles[i].lane === lane) {
+        targetTile = tiles[i];
+        break;
+      }
+    }
+
+    if (!targetTile) {
+      endGame(`${KEY_LABELS[lane]} 키를 잘못 눌렀습니다!`);
+      return;
+    }
+
+    const tileBottom = targetTile.y + targetTile.height;
+    const tileTop = targetTile.y;
+
+    // 판정 허용 범위: 타일이 판정선 근처에 걸쳐 있을 때
+    if (tileBottom >= hitLineY - 95 && tileTop <= hitLineY + 75) {
+      targetTile.hit = true;
+      playPianoNote(targetTile.note);
+
+      const tileCenterY = targetTile.y + targetTile.height / 2;
+      const diff = Math.abs(tileCenterY - (hitLineY - 25));
+
+      let judge = 'GREAT';
+      let points = 100;
+      let judgeColor = '#00f0ff';
+
+      if (diff < 45) {
+        judge = 'PERFECT!';
+        points = 150;
+        judgeColor = '#ffd700';
+      }
+
+      combo++;
+      if (combo > maxCombo) maxCombo = combo;
+      score += points + Math.floor(combo * 2);
+      speedMultiplier = Math.min(2.2, 1.0 + Math.floor(combo / 10) * 0.05);
+
+      updateHUD();
+      const centerX = lane * laneWidth + laneWidth / 2;
+      createParticles(centerX, hitLineY - 20, LANE_COLORS[lane]);
+      addFloatingText(centerX, hitLineY - 60, judge, judgeColor);
+    } else {
+      endGame('타이밍이 너무 빨랐습니다!');
+    }
+  }
+
+  // 키보드 입력 처리 (한글 자판 ㅁ, ㄴ, ㅏ, ㅣ 도 호환)
+  const KEY_MAP = {
+    'a': 0, 'ㅁ': 0,
+    's': 1, 'ㄴ': 1,
+    'k': 2, 'ㅏ': 2,
+    'l': 3, 'ㅣ': 3
+  };
+
+  window.addEventListener('keydown', (e) => {
+    if (e.repeat) return;
+    const k = e.key.toLowerCase();
+    if (k in KEY_MAP) {
+      const lane = KEY_MAP[k];
+      keyPressed[lane] = true;
+      handleLaneHit(lane);
+    } else if (e.code === 'Space' && gameState !== 'PLAYING') {
+      startGame();
+    }
+  });
+
+  window.addEventListener('keyup', (e) => {
+    const k = e.key.toLowerCase();
+    if (k in KEY_MAP) {
+      keyPressed[KEY_MAP[k]] = false;
+    }
+  });
+
+  // 마우스/터치 지원
+  canvas.addEventListener('pointerdown', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const lane = Math.floor(x / (rect.width / 4));
+    if (lane >= 0 && lane < 4) {
+      handleLaneHit(lane);
+    }
+  });
+
+  function gameLoop(now) {
+    if (gameState !== 'PLAYING') return;
+
+    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+
+    const w = canvas.width;
+    const h = canvas.height;
+    const laneWidth = w / 4;
+    const hitLineY = h - 110;
+    const currentSpeed = baseSpeed * speedMultiplier;
+
+    // 배경 클리어
+    ctx.clearRect(0, 0, w, h);
+
+    // 4개 레인 및 키 입력 하이라이트 그리기
+    for (let i = 0; i < 4; i++) {
+      const x = i * laneWidth;
+
+      // 레인 플래시 효과
+      if (laneFlashes[i] > 0) {
+        const grad = ctx.createLinearGradient(0, hitLineY - 250, 0, h);
+        grad.addColorStop(0, 'rgba(0, 240, 255, 0)');
+        grad.addColorStop(1, `rgba(0, 240, 255, ${laneFlashes[i] * 0.35})`);
+        ctx.fillStyle = grad;
+        ctx.fillRect(x, 0, laneWidth, h);
+        laneFlashes[i] = Math.max(0, laneFlashes[i] - dt * 4);
+      }
+
+      // 레인 구분선
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+      ctx.stroke();
+
+      // 하단 피아노 건반 영역
+      const isPressed = keyPressed[i];
+      ctx.fillStyle = isPressed ? LANE_COLORS[i] : 'rgba(20, 26, 46, 0.95)';
+      ctx.fillRect(x + 2, hitLineY, laneWidth - 4, h - hitLineY - 2);
+
+      // 건반 키 텍스트 (A, S, K, L)
+      ctx.fillStyle = isPressed ? '#050811' : 'rgba(255, 255, 255, 0.7)';
+      ctx.font = '900 22px Orbitron, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(KEY_LABELS[i], x + laneWidth / 2, hitLineY + 62);
+    }
+
+    // 판정선 (네온 라인)
+    ctx.strokeStyle = '#00f0ff';
+    ctx.lineWidth = 3;
+    ctx.shadowColor = '#00f0ff';
+    ctx.shadowBlur = 12;
+    ctx.beginPath();
+    ctx.moveTo(0, hitLineY);
+    ctx.lineTo(w, hitLineY);
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // 타일 업데이트 및 렌더링
+    let highestY = h;
+    for (let i = tiles.length - 1; i >= 0; i--) {
+      const t = tiles[i];
+      t.y += currentSpeed * dt;
+
+      if (t.y < highestY) highestY = t.y;
+
+      // 놓친 타일 체크
+      if (!t.hit && t.y > hitLineY + 45) {
+        endGame('타일을 놓쳤습니다!');
+        return;
+      }
+
+      // 화면 밖으로 나간 타일 제거
+      if (t.y > h + 50) {
+        tiles.splice(i, 1);
+        continue;
+      }
+
+      if (!t.hit) {
+        const x = t.lane * laneWidth + 6;
+        const tw = laneWidth - 12;
+        const color = LANE_COLORS[t.lane];
+
+        // 타일 네온 그라데이션
+        const tileGrad = ctx.createLinearGradient(x, t.y, x, t.y + t.height);
+        tileGrad.addColorStop(0, color);
+        tileGrad.addColorStop(1, '#1a2342');
+
+        ctx.fillStyle = tileGrad;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 14;
+        ctx.beginPath();
+        ctx.roundRect(x, t.y, tw, t.height, 10);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // 타일 내부 광택 라인
+        ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // 타일 위 키 힌트
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 18px Orbitron, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(KEY_LABELS[t.lane], x + tw / 2, t.y + t.height - 20);
+      }
+    }
+
+    // 새 타일 계속 생성
+    if (highestY > -TILE_HEIGHT) {
+      spawnTile(highestY - TILE_HEIGHT - 12);
+    }
+
+    // 파티클 이펙트 렌더링
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.alpha -= dt * 2.2;
+      if (p.alpha <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // 판정 텍스트 (PERFECT / GREAT)
+    for (let i = floatingTexts.length - 1; i >= 0; i--) {
+      const ft = floatingTexts[i];
+      ft.y -= 55 * dt;
+      ft.alpha -= dt * 1.8;
+      if (ft.alpha <= 0) {
+        floatingTexts.splice(i, 1);
+        continue;
+      }
+      ctx.globalAlpha = ft.alpha;
+      ctx.fillStyle = ft.color;
+      ctx.font = '900 18px Orbitron, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(ft.text, ft.x, ft.y);
+    }
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(gameLoop);
+  }
+
+  document.getElementById('start-btn').addEventListener('click', startGame);
+  document.getElementById('restart-btn').addEventListener('click', startGame);
+</script>
+</body>
+</html>
