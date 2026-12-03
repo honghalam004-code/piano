@@ -51,6 +51,8 @@
     display: block;
     width: 100%;
     height: 100%;
+    touch-action: none;
+    cursor: pointer;
   }
 
   #hud {
@@ -156,11 +158,12 @@
     padding: 16px;
     text-align: center;
     z-index: 10;
-    transition: opacity 0.25s ease;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
   }
 
   .hidden {
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
   }
 
@@ -641,7 +644,6 @@
     'C7': 2093.00
   };
 
-  // 순수 배음 가산 합성 기반 어쿠스틱 그랜드 피아노 엔진 (화이트노이즈/전자파형 완전히 제거)
   function initPianoEngine() {
     if (!audioCtx) audioCtx = new AudioCtx();
     if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -663,18 +665,15 @@
 
     const keyEnvelope = audioCtx.createGain();
     keyEnvelope.gain.setValueAtTime(0.0001, now);
-    // 실제 피아노 해머 펠트가 현에 닿는 부드러운 어택 (클릭/노이즈 0%)
     keyEnvelope.gain.linearRampToValueAtTime(0.46 * gainScale, now + 0.018);
     keyEnvelope.gain.exponentialRampToValueAtTime((isHold ? 0.28 : 0.16) * gainScale, now + 0.24);
     keyEnvelope.gain.exponentialRampToValueAtTime(0.0003, now + decayTime);
 
-    // 따뜻한 원목 향판 공명 필터
     const bodyFilter = audioCtx.createBiquadFilter();
     bodyFilter.type = 'lowpass';
     bodyFilter.frequency.setValueAtTime(Math.min(2600, Math.max(680, freq * 3.1)), now);
     bodyFilter.frequency.exponentialRampToValueAtTime(Math.max(240, freq * 1.15), now + decayTime);
 
-    // 오직 순수 사인파 배음만으로 피아노 현의 울림 합성 (효과음 같은 거친 배음 원천 차단)
     const harmonics = [
       { ratio: 1.0,    detune: -1.4, amp: 0.48, decayMult: 1.0 },
       { ratio: 1.0,    detune: +1.5, amp: 0.48, decayMult: 1.0 },
@@ -729,7 +728,6 @@
 
   function playMissSound() {
     initPianoEngine();
-    // 미스 시에도 피아노 건반 저음 2개를 동시에 짚은 묵직한 피아노 소리로 통일
     playAcousticPianoKey(65.41, 0, 0.42);
     playAcousticPianoKey(69.30, 0, 0.42);
   }
@@ -739,7 +737,6 @@
     return NOTE_FREQS[notes[notes.length - 1]] || 440;
   }
 
-  // EASY 4키용: 원곡 박자 그대로, 깔끔한 멜로디 중심
   function simplifyForEasy(noteList) {
     return noteList.map(ev => {
       const raw = ev.rh || ev.n;
@@ -748,7 +745,6 @@
     });
   }
 
-  // HARD 8키용: 왼손(A·S·D·F) 반주와 오른손(J·K·L·;) 화음/옥타브를 양손 악보로 확장
   function expandForHard(noteList) {
     const uniqueRhFreqs = Array.from(new Set(
       noteList.map(ev => getNoteFrequency(ev.rh || ev.n))
@@ -814,7 +810,6 @@
     return groupedEvents;
   }
 
-  // 모든 곡 데이터: 원곡 실제 BPM + 인트로~1절~코러스~브릿지~클라이맥스~아웃트로 완곡 풀버전
   const SONGS = {
     twinkle: {
       bpm: 112,
@@ -826,7 +821,6 @@
         {rh:'D4',lh:['G2','G3'],b:1},{rh:'D4',b:1},{rh:['E4','G4','C5'],lh:['C2','G2','C3'],b:3}
       ],
       full: [
-        // 1. 주제 (Theme)
         {rh:'C4',lh:['C3','G3'],b:1},{rh:'C4',b:1},{rh:'G4',lh:['E3','C4'],b:1},{rh:'G4',b:1},
         {rh:'A4',lh:['F3','C4'],b:1},{rh:'A4',b:1},{rh:'G4',lh:['E3','C4'],b:2},
         {rh:'F4',lh:['D3','B3'],b:1},{rh:'F4',b:1},{rh:'E4',lh:['C3','G3'],b:1},{rh:'E4',b:1},
@@ -839,14 +833,12 @@
         {rh:'A4',lh:['F3','C4'],b:1},{rh:'A4',b:1},{rh:'G4',lh:['E3','C4'],b:2},
         {rh:'F4',lh:['D3','B3'],b:1},{rh:'F4',b:1},{rh:'E4',lh:['C3','G3'],b:1},{rh:'E4',b:1},
         {rh:'D4',lh:['G2','G3'],b:1},{rh:'D4',b:1},{rh:'C4',lh:['C3','G3'],b:2},
-        // 2. 제1변주 (모차르트 8분음표 스케일 변주)
         {rh:'C4',lh:['C3','E3'],b:0.5},{rh:'D4',b:0.5},{rh:'E4',b:0.5},{rh:'C4',b:0.5},
         {rh:'G4',lh:['E3','G3'],b:0.5},{rh:'A4',b:0.5},{rh:'B4',b:0.5},{rh:'G4',b:0.5},
         {rh:'A4',lh:['F3','A3'],b:0.5},{rh:'B4',b:0.5},{rh:'C5',b:0.5},{rh:'A4',b:0.5},{rh:'G4',lh:['E3','C4'],b:2},
         {rh:'F4',lh:['D3','F3'],b:0.5},{rh:'G4',b:0.5},{rh:'A4',b:0.5},{rh:'F4',b:0.5},
         {rh:'E4',lh:['C3','E3'],b:0.5},{rh:'F4',b:0.5},{rh:'G4',b:0.5},{rh:'E4',b:0.5},
         {rh:'D4',lh:['G2','B2'],b:0.5},{rh:'E4',b:0.5},{rh:'F4',b:0.5},{rh:'D4',b:0.5},{rh:'C4',lh:['C3','G3'],b:2},
-        // 3. 피날레 옥타브 화음
         {rh:['C4','C5'],lh:['C2','G2','C3'],b:1},{rh:['C4','C5'],b:1},{rh:['G4','G5'],lh:['E2','C3','G3'],b:1},{rh:['G4','G5'],b:1},
         {rh:['A4','A5'],lh:['F2','C3','A3'],b:1},{rh:['A4','A5'],b:1},{rh:['G4','G5'],lh:['E2','C3','G3'],b:2},
         {rh:['F4','F5'],lh:['D2','B2','F3'],b:1},{rh:['F4','F5'],b:1},{rh:['E4','E5'],lh:['C2','G2','E3'],b:1},{rh:['E4','E5'],b:1},
@@ -864,7 +856,6 @@
         {rh:['B3','D4','G4'],lh:['G2','D3','G3'],b:3}
       ],
       full: [
-        // A파트 (2회 반복 구조)
         {rh:'D5',lh:['G2','B3','D4'],b:1},{rh:'G4',b:0.5},{rh:'A4',b:0.5},{rh:'B4',b:0.5},{rh:'C5',b:0.5},
         {rh:'D5',lh:['G2','B3'],b:1},{rh:'G4',b:1},{rh:'G4',lh:['B2','D4'],b:1},
         {rh:'E5',lh:['C3','E4','G4'],b:1},{rh:'C5',b:0.5},{rh:'D5',b:0.5},{rh:'E5',b:0.5},{rh:'F#5',b:0.5},
@@ -873,7 +864,6 @@
         {rh:'B4',lh:['G2','D4'],b:1},{rh:'C5',b:0.5},{rh:'B4',b:0.5},{rh:'A4',b:0.5},{rh:'G4',b:0.5},
         {rh:'F#4',lh:['D2','A3','D4'],b:1},{rh:'G4',b:0.5},{rh:'A4',b:0.5},{rh:'B4',b:0.5},{rh:'G4',b:0.5},
         {rh:'B4',lh:['D3','F#4'],b:1},{rh:'A4',b:2},
-        // A' 종지
         {rh:'D5',lh:['G2','B3','D4'],b:1},{rh:'G4',b:0.5},{rh:'A4',b:0.5},{rh:'B4',b:0.5},{rh:'C5',b:0.5},
         {rh:'D5',lh:['G2','B3'],b:1},{rh:'G4',b:1},{rh:'G4',lh:['B2','D4'],b:1},
         {rh:'E5',lh:['C3','E4','G4'],b:1},{rh:'C5',b:0.5},{rh:'D5',b:0.5},{rh:'E5',b:0.5},{rh:'F#5',b:0.5},
@@ -881,7 +871,6 @@
         {rh:'C5',lh:['A2','E4'],b:1},{rh:'D5',b:0.5},{rh:'C5',b:0.5},{rh:'B4',b:0.5},{rh:'A4',b:0.5},
         {rh:'B4',lh:['G2','D4'],b:1},{rh:'C5',b:0.5},{rh:'B4',b:0.5},{rh:'A4',b:0.5},{rh:'G4',b:0.5},
         {rh:'A4',lh:['D3','F#4'],b:1},{rh:'B4',b:0.5},{rh:'A4',b:0.5},{rh:'G4',b:0.5},{rh:'F#4',b:0.5},{rh:'G4',lh:['G2','D3','G3'],b:3},
-        // B파트
         {rh:'B5',lh:['G2','D4','G4'],b:1},{rh:'G5',b:0.5},{rh:'A5',b:0.5},{rh:'B5',b:0.5},{rh:'G5',b:0.5},
         {rh:'A5',lh:['D3','F#4','A4'],b:1},{rh:'D5',b:0.5},{rh:'E5',b:0.5},{rh:'F#5',b:0.5},{rh:'D5',b:0.5},
         {rh:'G5',lh:['E3','G4','B4'],b:1},{rh:'E5',b:0.5},{rh:'F#5',b:0.5},{rh:'G5',b:0.5},{rh:'D5',b:0.5},
@@ -901,7 +890,6 @@
         {rh:'E4',lh:['A2','E3','A3'],b:1.5},{rh:'D4',b:0.5},{rh:['F#4','A4','D5'],lh:['D2','A2','D3'],b:3}
       ],
       full: [
-        // 1절
         {rh:'F#4',lh:['D2','A2','D3'],b:1},{rh:'F#4',b:1},{rh:'G4',lh:['A2','E3'],b:1},{rh:'A4',b:1},
         {rh:'A4',lh:['D2','F#3','A3'],b:1},{rh:'G4',b:1},{rh:'F#4',lh:['A2','E3'],b:1},{rh:'E4',b:1},
         {rh:'D4',lh:['B2','F#3'],b:1},{rh:'D4',b:1},{rh:'E4',lh:['G2','D3'],b:1},{rh:'F#4',b:1},
@@ -910,12 +898,10 @@
         {rh:'A4',lh:['D2','F#3','A3'],b:1},{rh:'G4',b:1},{rh:'F#4',lh:['A2','E3'],b:1},{rh:'E4',b:1},
         {rh:'D4',lh:['B2','F#3'],b:1},{rh:'D4',b:1},{rh:'E4',lh:['G2','D3'],b:1},{rh:'F#4',b:1},
         {rh:'E4',lh:['A2','E3','A3'],b:1.5},{rh:'D4',b:0.5},{rh:'D4',b:2},
-        // 브릿지
         {rh:'E4',lh:['A2','E3','A3'],b:1},{rh:'E4',b:1},{rh:'F#4',lh:['D2','A2'],b:1},{rh:'D4',b:1},
         {rh:'E4',lh:['A2','E3'],b:1},{rh:'F#4',b:0.5},{rh:'G4',b:0.5},{rh:'F#4',lh:['D2','A2'],b:1},{rh:'D4',b:1},
         {rh:'E4',lh:['A2','E3'],b:1},{rh:'F#4',b:0.5},{rh:'G4',b:0.5},{rh:'F#4',b:1},{rh:'E4',b:1},
         {rh:'D4',lh:['G2','D3'],b:1},{rh:'E4',b:1},{rh:'A3',lh:['A2','E3','A3'],b:2},
-        // 합창 클라이맥스
         {rh:['F#4','F#5'],lh:['D2','A2','D3'],b:1},{rh:['F#4','F#5'],b:1},{rh:['G4','G5'],lh:['A2','E3'],b:1},{rh:['A4','A5'],b:1},
         {rh:['A4','A5'],lh:['D2','F#3','A3'],b:1},{rh:['G4','G5'],b:1},{rh:['F#4','F#5'],lh:['A2','E3'],b:1},{rh:['E4','E5'],b:1},
         {rh:['D4','D5'],lh:['B2','F#3'],b:1},{rh:['D4','D5'],b:1},{rh:['E4','E5'],lh:['G2','D3'],b:1},{rh:['F#4','F#5'],b:1},
@@ -923,7 +909,6 @@
       ]
     },
     wonderwall: {
-      // Oasis - Wonderwall (BPM 87, F#m7 - A - Esus4 - B7sus4 풀버전)
       bpm: 87,
       speed: 285,
       mini: [
@@ -934,37 +919,26 @@
         {rh:['A4','C#5','F#5'],lh:['F#2','C#3','F#3'],b:3.5}
       ],
       full: [
-        // 1. 인트로 리프 (4마디 x 2)
         {rh:['F#4','A4','E5'],lh:['F#2','C#3','F#3'],b:1.5},{rh:['A4','E5'],lh:['A2','E3','A3'],b:1.5},{rh:['G#4','B4','E5'],lh:['E2','B2','E3'],b:1},
         {rh:['F#4','A4','D#5'],lh:['B2','F#3','B3'],b:2},{rh:['A4','E5'],b:1},{rh:['A4','D#5'],b:1},
         {rh:['F#4','A4','E5'],lh:['F#2','C#3','F#3'],b:1.5},{rh:['A4','E5'],lh:['A2','E3','A3'],b:1.5},{rh:['G#4','B4','E5'],lh:['E2','B2','E3'],b:1},
         {rh:['F#4','A4','D#5'],lh:['B2','F#3','B3'],b:2.5},{rh:'E4',b:0.5},{rh:'F#4',b:0.5},{rh:'A4',b:0.5},
-
-        // 2. 1절 벌스 ("Today is gonna be the day...")
         {rh:'A4',lh:['F#2','C#3'],b:0.5},{rh:'A4',b:0.5},{rh:'A4',b:0.5},{rh:'G#4',b:0.5},{rh:'F#4',lh:['A2','E3'],b:1},{rh:'E4',b:0.5},{rh:'F#4',b:0.5},
         {rh:'G#4',lh:['E2','B2'],b:0.5},{rh:'G#4',b:0.5},{rh:'F#4',b:0.5},{rh:'E4',b:0.5},{rh:'F#4',lh:['B2','F#3'],b:1.5},{rh:'E4',b:0.5},
         {rh:'A4',lh:['F#2','C#3'],b:0.5},{rh:'A4',b:0.5},{rh:'A4',b:0.5},{rh:'B4',b:0.5},{rh:'C#5',lh:['A2','E3'],b:1},{rh:'B4',b:0.5},{rh:'A4',b:0.5},
         {rh:'B4',lh:['E2','B2'],b:1},{rh:'A4',b:1},{rh:'F#4',lh:['B2','F#3'],b:1.5},{rh:'E4',b:0.5},
-
-        // 2-2. 벌스 후반 ("Backbeat, the word is on the street...")
         {rh:'A4',lh:['F#2','C#3'],b:0.5},{rh:'A4',b:0.5},{rh:'A4',b:0.5},{rh:'G#4',b:0.5},{rh:'F#4',lh:['A2','E3'],b:1},{rh:'E4',b:0.5},{rh:'F#4',b:0.5},
         {rh:'G#4',lh:['E2','B2'],b:0.5},{rh:'G#4',b:0.5},{rh:'F#4',b:0.5},{rh:'E4',b:0.5},{rh:'F#4',lh:['B2','F#3'],b:1.5},{rh:'E4',b:0.5},
         {rh:'A4',lh:['D2','A2'],b:0.5},{rh:'A4',b:0.5},{rh:'B4',b:0.5},{rh:'C#5',b:0.5},{rh:'B4',lh:['E2','B2'],b:1},{rh:'A4',b:0.5},{rh:'F#4',b:0.5},
         {rh:'A4',lh:['F#2','C#3'],b:2},{rh:'E4',b:0.5},{rh:'F#4',b:0.5},{rh:'A4',b:1},
-
-        // 3. 프리코러스 ("And all the roads we have to walk are winding...")
         {rh:'A4',lh:['D2','A2','D3'],b:0.5},{rh:'B4',b:0.5},{rh:'C#5',b:1},{rh:'B4',lh:['E2','B2','E3'],b:1},{rh:'A4',b:0.5},{rh:'F#4',b:0.5},
         {rh:'A4',lh:['F#2','C#3','F#3'],b:1.5},{rh:'B4',b:0.5},{rh:'C#5',b:1.5},{rh:'B4',b:0.5},
         {rh:'A4',lh:['D2','A2','D3'],b:0.5},{rh:'B4',b:0.5},{rh:'C#5',b:1},{rh:'B4',lh:['E2','B2','E3'],b:1},{rh:'A4',b:0.5},{rh:'B4',b:0.5},
         {rh:'C#5',lh:['G#2','D#3'],b:1.5},{rh:'B4',b:0.5},{rh:'A4',lh:['B2','F#3'],b:1.5},{rh:'E5',b:0.5},
-
-        // 4. 코러스 ("Because maybe, you're gonna be the one that saves me...")
         {rh:'C#5',lh:['D2','A2','D3'],b:0.5},{rh:'E5',b:0.5},{rh:'F#5',b:1},{rh:'E5',lh:['E2','B2','E3'],b:1},{rh:'C#5',b:0.5},{rh:'B4',b:0.5},
         {rh:'A4',lh:['F#2','C#3','F#3'],b:1.5},{rh:'B4',b:0.5},{rh:'C#5',b:1},{rh:'B4',b:0.5},{rh:'A4',b:0.5},
         {rh:'C#5',lh:['D2','A2','D3'],b:0.5},{rh:'E5',b:0.5},{rh:'F#5',b:1},{rh:'E5',lh:['E2','B2','E3'],b:1},{rh:'C#5',b:0.5},{rh:'B4',b:0.5},
         {rh:'A4',lh:['F#2','C#3','F#3'],b:1.5},{rh:'F#4',b:0.5},{rh:'A4',b:1},{rh:'B4',b:1},
-
-        // 5. 코러스 2회차 & 아웃트로 ("And after all, you're my wonderwall")
         {rh:['C#5','C#6'],lh:['D2','A2','D3'],b:0.5},{rh:['E5','E6'],b:0.5},{rh:['F#5','F#6'],b:1},{rh:['E5','E6'],lh:['E2','B2','E3'],b:1},{rh:['C#5','C#6'],b:0.5},{rh:['B4','B5'],b:0.5},
         {rh:['A4','A5'],lh:['F#2','C#3','F#3'],b:1.5},{rh:['B4','B5'],b:0.5},{rh:['C#5','C#6'],b:1},{rh:['B4','B5'],b:0.5},{rh:['A4','A5'],b:0.5},
         {rh:['C#5','C#6'],lh:['D2','A2','D3'],b:0.5},{rh:['E5','E6'],b:0.5},{rh:['F#5','F#6'],b:1},{rh:['E5','E6'],lh:['E2','B2','E3'],b:1},{rh:['C#5','C#6'],b:0.5},{rh:['B4','B5'],b:0.5},
@@ -972,7 +946,6 @@
       ]
     },
     closer: {
-      // The Chainsmokers - Closer (BPM 95, Ab장조 Db - Eb - Fm - Eb 풀버전)
       bpm: 95,
       speed: 295,
       mini: [
@@ -985,46 +958,34 @@
         {rh:['Ab4','C5','Eb5','Ab5'],lh:['Ab2','Eb3','Ab3'],b:3.5}
       ],
       full: [
-        // 1. 인트로 시그니처 테마 (2회)
         {rh:'F5',lh:['Db2','Ab2','Db3'],b:0.5},{rh:'Eb5',b:0.5},{rh:'C5',b:0.5},{rh:'Ab4',b:0.5},
         {rh:'Eb5',lh:['Eb2','Bb2','Eb3'],b:1},{rh:'C5',b:0.5},{rh:'Ab4',b:0.5},
         {rh:'C5',lh:['F2','C3','F3'],b:0.5},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},{rh:'F4',b:0.5},
         {rh:'Bb4',lh:['Eb2','Bb2','Eb3'],b:1},{rh:'Ab4',b:1},
-
         {rh:'F5',lh:['Db2','Ab2','Db3'],b:0.5},{rh:'Eb5',b:0.5},{rh:'C5',b:0.5},{rh:'Ab4',b:0.5},
         {rh:'Eb5',lh:['Eb2','Bb2','Eb3'],b:1},{rh:'C5',b:0.5},{rh:'Ab4',b:0.5},
         {rh:'C5',lh:['F2','C3','F3'],b:0.5},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},{rh:'Bb4',b:0.5},
         {rh:'C5',lh:['Eb2','Bb2','Eb3'],b:1.5},{rh:'Ab4',b:0.5},
-
-        // 2. 1절 벌스 ("Hey, I was doing just fine before I met you...")
         {rh:'C5',lh:['Db2','Ab2'],b:1},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},{rh:'Bb4',lh:['Eb2','Bb2'],b:0.5},{rh:'C5',b:0.5},{rh:'Ab4',b:1},
         {rh:'C5',lh:['F2','C3'],b:0.5},{rh:'C5',b:0.5},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},{rh:'Bb4',lh:['Eb2','Bb2'],b:1.5},{rh:'Ab4',b:0.5},
         {rh:'C5',lh:['Db2','Ab2'],b:0.5},{rh:'C5',b:0.5},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},{rh:'Bb4',lh:['Eb2','Bb2'],b:0.5},{rh:'C5',b:0.5},{rh:'Eb5',b:1},
         {rh:'C5',lh:['F2','C3'],b:1},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},{rh:'Ab4',lh:['Eb2','Bb2'],b:2},
-
-        // 3. 프리코러스 ("Stay and play that Blink-182 song...")
         {rh:'Eb5',lh:['Db2','Ab2'],b:0.5},{rh:'Eb5',b:0.5},{rh:'C5',b:0.5},{rh:'Ab4',b:0.5},{rh:'Bb4',lh:['Eb2','Bb2'],b:0.5},{rh:'C5',b:0.5},{rh:'Eb5',b:1},
         {rh:'F5',lh:['F2','C3'],b:0.5},{rh:'Eb5',b:0.5},{rh:'C5',b:0.5},{rh:'Ab4',b:0.5},{rh:'Bb4',lh:['Eb2','Bb2'],b:1.5},{rh:'Ab4',b:0.5},
         {rh:'Eb5',lh:['Db2','Ab2'],b:0.5},{rh:'Eb5',b:0.5},{rh:'C5',b:0.5},{rh:'Ab4',b:0.5},{rh:'Bb4',lh:['Eb2','Bb2'],b:0.5},{rh:'C5',b:0.5},{rh:'Eb5',b:1},
         {rh:'C5',lh:['F2','C3'],b:1},{rh:'Bb4',b:1},{rh:'Ab4',lh:['Eb2','Bb2'],b:2},
-
-        // 4. 코러스 ("So baby pull me closer in the backseat of your Rover...")
         {rh:'C5',lh:['Db2','Ab2','Db3'],b:0.5},{rh:'C5',b:0.5},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},
         {rh:'Bb4',lh:['Eb2','Bb2','Eb3'],b:0.5},{rh:'C5',b:0.5},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},
         {rh:'C5',lh:['F2','C3','F3'],b:0.5},{rh:'C5',b:0.5},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},
         {rh:'Bb4',lh:['Eb2','Bb2','Eb3'],b:0.5},{rh:'C5',b:0.5},{rh:'Eb5',b:1},
-
         {rh:'C5',lh:['Db2','Ab2','Db3'],b:0.5},{rh:'C5',b:0.5},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},
         {rh:'Bb4',lh:['Eb2','Bb2','Eb3'],b:0.5},{rh:'C5',b:0.5},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},
         {rh:'C5',lh:['F2','C3','F3'],b:1},{rh:'Bb4',b:0.5},{rh:'Ab4',b:0.5},
         {rh:'Ab4',lh:['Eb2','Bb2','Eb3'],b:2},
-
-        // 5. 메인 드롭 클라이맥스 (옥타브 화음 2회)
         {rh:['F5','F6'],lh:['Db2','Ab2','Db3'],b:0.5},{rh:['Eb5','Eb6'],b:0.5},{rh:['C5','C6'],b:0.5},{rh:['Ab4','Ab5'],b:0.5},
         {rh:['Eb5','Eb6'],lh:['Eb2','Bb2','Eb3'],b:1},{rh:['C5','C6'],b:0.5},{rh:['Ab4','Ab5'],b:0.5},
         {rh:['C5','C6'],lh:['F2','C3','F3'],b:0.5},{rh:['Bb4','Bb5'],b:0.5},{rh:['Ab4','Ab5'],b:0.5},{rh:['F4','F5'],b:0.5},
         {rh:['Bb4','Bb5'],lh:['Eb2','Bb2','Eb3'],b:1},{rh:['Ab4','Ab5'],b:1},
-
         {rh:['F5','F6'],lh:['Db2','Ab2','Db3'],b:0.5},{rh:['Eb5','Eb6'],b:0.5},{rh:['C5','C6'],b:0.5},{rh:['Ab4','Ab5'],b:0.5},
         {rh:['Eb5','Eb6'],lh:['Eb2','Bb2','Eb3'],b:1},{rh:['C5','C6'],b:0.5},{rh:['Ab4','Ab5'],b:0.5},
         {rh:['C5','C6'],lh:['F2','C3','F3'],b:0.5},{rh:['Bb4','Bb5'],b:0.5},{rh:['Ab4','Ab5'],b:0.5},{rh:['Bb4','Bb5'],b:0.5},
@@ -1041,7 +1002,6 @@
         {rh:['E4','G4','C5'],lh:['C2','G2','C3'],b:3}
       ],
       full: [
-        // 1부 기본 왈츠
         {rh:['F4','G4'],lh:['D3','G3'],b:1},{rh:['F4','G4'],b:1},{rh:['F4','G4'],lh:['G2','B2'],b:1},{rh:['F4','G4'],b:1},
         {rh:['E4','G4'],lh:['C3','G3'],b:1},{rh:['E4','G4'],b:1},{rh:['E4','G4'],lh:['E3','C4'],b:1},{rh:['E4','G4'],b:1},
         {rh:['D4','B4'],lh:['G2','D3'],b:1},{rh:['D4','B4'],b:1},{rh:['C4','A4'],b:1},{rh:['D4','B4'],b:1},
@@ -1049,7 +1009,6 @@
         {rh:['F4','G4'],lh:['D3','G3'],b:1},{rh:['F4','G4'],b:1},{rh:['F4','G4'],lh:['G2','B2'],b:1},{rh:['F4','G4'],b:1},
         {rh:['E4','G4'],lh:['C3','G3'],b:1},{rh:['E4','G4'],b:1},{rh:['E4','G4'],lh:['E3','C4'],b:1},{rh:['E4','G4'],b:1},
         {rh:['D4','B4'],lh:['G2','D3'],b:1},{rh:['C4','A4'],b:1},{rh:['B3','G4'],b:1},{rh:['C4','C5'],lh:['C3','G3'],b:2},
-        // 2부 스타카토 고속 변주
         {rh:['F4','G4'],lh:['D3','G3'],b:0.5},{rh:['F4','G4'],b:0.5},{rh:['F4','G4'],b:0.5},{rh:['F4','G4'],b:0.5},
         {rh:['E4','G4'],lh:['C3','G3'],b:0.5},{rh:['E4','G4'],b:0.5},{rh:['E4','G4'],b:0.5},{rh:['E4','G4'],b:0.5},
         {rh:['D4','B4'],lh:['G2','D3'],b:0.5},{rh:['C4','A4'],b:0.5},{rh:['B3','G4'],b:0.5},{rh:['A3','F4'],b:0.5},
@@ -1067,22 +1026,17 @@
         {rh:['C#4','E4','A4'],lh:['A2','E3','A3'],b:3.5}
       ],
       full: [
-        // 1. 인트로
         {rh:'A4',lh:['F#2','C#3','F#3'],b:0.5},{rh:'G#4',b:0.5},{rh:'A4',b:0.5},{rh:'G#4',b:0.5},
         {rh:'A4',b:0.5},{rh:'E4',b:0.5},{rh:'A4',b:0.5},{rh:'D4',b:0.5},
         {rh:'C#4',lh:['D2','A2','D3'],b:2.5},{rh:'A3',b:0.5},{rh:'C#4',b:0.5},{rh:'E4',b:0.5},
         {rh:'G#4',lh:['A2','E3','A3'],b:2.5},{rh:'E4',b:0.5},{rh:'G#4',b:0.5},{rh:'A4',b:0.5},
         {rh:'E4',lh:['E2','B2','E3'],b:2.5},{rh:'E3',b:0.5},{rh:'A3',b:0.5},{rh:'C#4',b:0.5},
         {rh:'D4',lh:['F#2','C#3','F#3'],b:2},{rh:'E4',b:0.5},{rh:'D4',b:0.5},{rh:'C#4',b:0.5},{rh:'B3',b:0.5},
-
-        // 2. 메인 16분음표 선율
         {rh:'A4',lh:['F#2','C#3','F#3'],b:0.5},{rh:'G#4',b:0.5},{rh:'A4',b:0.5},{rh:'G#4',b:0.5},
         {rh:'A4',b:0.5},{rh:'E4',b:0.5},{rh:'A4',b:0.5},{rh:'D4',b:0.5},
         {rh:'C#4',lh:['D2','A2','D3'],b:1.5},{rh:'A3',b:0.5},{rh:'C#4',b:0.5},{rh:'E4',b:0.5},{rh:'A4',b:0.5},{rh:'B4',b:0.5},
         {rh:'G#4',lh:['A2','E3','A3'],b:1.5},{rh:'E4',b:0.5},{rh:'G#4',b:0.5},{rh:'A4',b:0.5},{rh:'B4',b:0.5},{rh:'C#5',b:0.5},
         {rh:'A4',lh:['E2','B2','E3'],b:0.5},{rh:'B4',b:0.5},{rh:'C#5',b:0.5},{rh:'B4',b:0.5},{rh:'A4',b:0.5},{rh:'G#4',b:0.5},{rh:'A4',b:0.5},{rh:'E4',b:0.5},
-
-        // 3. 클라이맥스 옥타브 변주
         {rh:['A4','A5'],lh:['F#2','C#3','F#3'],b:0.5},{rh:['G#4','G#5'],b:0.5},{rh:['A4','A5'],b:0.5},{rh:['G#4','G#5'],b:0.5},
         {rh:['A4','A5'],b:0.5},{rh:['E4','E5'],b:0.5},{rh:['A4','A5'],b:0.5},{rh:['D4','D5'],b:0.5},
         {rh:['C#4','C#5'],lh:['D2','A2','D3'],b:1.5},{rh:['A3','A4'],b:0.5},{rh:['C#4','C#5'],b:0.5},{rh:['E4','E5'],b:0.5},{rh:['A4','A5'],b:0.5},{rh:['B4','B5'],b:0.5},
@@ -1100,7 +1054,6 @@
         {rh:['Bb3','D4','G4'],lh:['G2','D3','G3'],b:3}
       ],
       full: [
-        // 1. 인트로 루바토 & 메인 왈츠 1부
         {rh:'D4',lh:['G2','D3'],b:1},{rh:'G4',b:1},{rh:'Bb4',b:1},{rh:'D5',lh:['G2','Bb3','D4'],b:2},{rh:'C5',b:1},
         {rh:'Bb4',lh:['C3','G3','Eb4'],b:1},{rh:'A4',b:1},{rh:'Bb4',b:1},{rh:'C5',lh:['D3','A3','F#4'],b:2},{rh:'Bb4',b:1},
         {rh:'A4',lh:['Eb3','Bb3','G4'],b:1},{rh:'G4',b:1},{rh:'F#4',b:1},{rh:'G4',lh:['D3','A3'],b:2},{rh:'D4',b:1},
@@ -1108,7 +1061,6 @@
         {rh:'D5',lh:['F2','C3','A3'],b:2},{rh:'C5',b:1},{rh:'Bb4',lh:['Bb2','F3','D4'],b:1},{rh:'A4',b:1},{rh:'G4',b:1},
         {rh:'A4',lh:['D3','A3','F#4'],b:2},{rh:'Bb4',b:1},{rh:'C5',lh:['Eb3','Bb3','G4'],b:1},{rh:'Bb4',b:1},{rh:'A4',b:1},
         {rh:'G4',lh:['G2','D3','G3'],b:3},
-        // 2. 화려한 클라이맥스 왈츠 (옥타브 화음)
         {rh:['D4','D5'],lh:['G2','Bb3','D4'],b:1},{rh:['G4','G5'],b:1},{rh:['Bb4','Bb5'],b:1},{rh:['D5','D6'],lh:['G2','Bb3','D4'],b:2},{rh:['C5','C6'],b:1},
         {rh:['Bb4','Bb5'],lh:['C3','G3','Eb4'],b:1},{rh:['A4','A5'],b:1},{rh:['Bb4','Bb5'],b:1},{rh:['C5','C6'],lh:['D3','A3','F#4'],b:2},{rh:['Bb4','Bb5'],b:1},
         {rh:['A4','A5'],lh:['Eb3','Bb3','G4'],b:1},{rh:['G4','G5'],b:1},{rh:['F#4','F#5'],b:1},{rh:['G4','G5'],lh:['D3','A3'],b:2},{rh:['D4','D5'],b:1},
@@ -1116,7 +1068,6 @@
       ]
     },
     pianoman: {
-      // Billy Joel - Piano Man (BPM 178, 3/4박자 왈츠 + 하모니카 리프 + 코러스 풀편곡)
       bpm: 178,
       speed: 295,
       mini: [
@@ -1129,7 +1080,6 @@
         {rh:['E4','G4','C5'],lh:['C2','G2','C3'],b:3.5}
       ],
       full: [
-        // 1. 시그니처 하모니카 & 피아노 인트로 (16마디)
         {rh:['E4','G4'],lh:['C2','C3'],b:1},{rh:'A4',lh:['E3','G3'],b:1},{rh:'G4',lh:['E3','G3'],b:1},
         {rh:'E4',lh:['C2','C3'],b:1},{rh:'C4',lh:['E3','G3'],b:1},{rh:'D4',lh:['E3','G3'],b:1},
         {rh:'E4',lh:['B1','B2'],b:1},{rh:'F4',lh:['D3','G3'],b:1},{rh:'G4',lh:['D3','G3'],b:1},
@@ -1138,8 +1088,6 @@
         {rh:'A4',lh:['F1','F2'],b:1},{rh:'G4',lh:['A2','C3'],b:1},{rh:'F4',lh:['A2','C3'],b:1},
         {rh:'E4',lh:['E1','E2'],b:1},{rh:'D4',lh:['G2','C3'],b:1},{rh:'C4',lh:['G2','C3'],b:1},
         {rh:'D4',lh:['G1','G2'],b:2},{rh:'G4',lh:['B2','D3'],b:1},
-
-        // 2. 벌스 ("It's nine o'clock on a Saturday...")
         {rh:'E4',lh:['C2','C3'],b:1},{rh:'C4',lh:['E3','G3'],b:1},{rh:'E4',lh:['E3','G3'],b:1},
         {rh:'D4',lh:['B1','B2'],b:1},{rh:'B3',lh:['D3','G3'],b:1},{rh:'G3',lh:['D3','G3'],b:1},
         {rh:'C4',lh:['A1','A2'],b:1},{rh:'A3',lh:['C3','E3'],b:1},{rh:'C4',lh:['C3','E3'],b:1},
@@ -1148,18 +1096,14 @@
         {rh:'C4',lh:['E1','E2'],b:1.5},{rh:'G3',b:0.5},{rh:'C4',lh:['G2','C3'],b:1},
         {rh:'D4',lh:['D2','D3'],b:1},{rh:'C4',lh:['F#3','A3'],b:1},{rh:'B3',lh:['F#3','A3'],b:1},
         {rh:'D4',lh:['G1','G2'],b:2},{rh:'G4',lh:['B2','D3'],b:1},
-
-        // 3. 코러스 ("Sing us a song, you're the piano man!")
         {rh:['E4','C5'],lh:['C2','C3'],b:1},{rh:'G4',lh:['E3','G3'],b:1},{rh:'C5',lh:['E3','G3'],b:1},
         {rh:['G4','D5'],lh:['C2','C3'],b:1.5},{rh:['G4','E5'],lh:['E3','G3'],b:1.5},
         {rh:['G4','D5'],lh:['B1','B2'],b:1.5},{rh:'B4',b:0.5},{rh:'G4',lh:['D3','G3'],b:1},
         {rh:'D4',lh:['B1','B2'],b:2},{rh:'G4',lh:['D3','G3'],b:1},
         {rh:['E4','C5'],lh:['A1','A2'],b:1},{rh:'A4',lh:['C3','E3'],b:1},{rh:'C5',lh:['C3','E3'],b:1},
         {rh:['A4','D5'],lh:['A1','A2'],b:1.5},{rh:['A4','E5'],lh:['C3','E3'],b:1.5},
-        {rh:['E4','C5'],lh:['G1','G2'],b:1.5},{rh:['G4',b:0.5},{rh:'E4',lh:['C3','E3'],b:1},
+        {rh:['E4','C5'],lh:['G1','G2'],b:1.5},{rh:'G4',b:0.5},{rh:'E4',lh:['C3','E3'],b:1},
         {rh:'C4',lh:['G1','G2'],b:2},{rh:'G4',lh:['C3','E3'],b:1},
-
-        // 4. 코러스 피날레 & 하모니카 앵콜
         {rh:['C4','A4'],lh:['F1','F2'],b:1},{rh:'B4',lh:['A2','C3'],b:1},{rh:'C5',lh:['A2','C3'],b:1},
         {rh:['E4','C5'],lh:['E1','E2'],b:1},{rh:'G4',lh:['G2','C3'],b:1},{rh:'C5',lh:['G2','C3'],b:1},
         {rh:['F4','D5'],lh:['D2','D3'],b:1},{rh:'E5',lh:['A2','C3'],b:1},{rh:['F4','D5'],lh:['G1','G2'],b:1},
@@ -1168,7 +1112,6 @@
       ]
     },
     summer: {
-      // 히사이시 조 - Summer (BPM 136, 원곡 D장조 정확한 음계 & 스타카토 반주 풀버전)
       bpm: 136,
       speed: 295,
       mini: [
@@ -1181,7 +1124,6 @@
         {rh:['F#4','A4','D5'],lh:['D2','A2','D3'],b:3.5}
       ],
       full: [
-        // 1. 인트로 & A파트 메인 테마 (원곡 악보 정밀 채보)
         {rh:'A4',lh:['D2','A2'],b:0.5},{rh:'F#4',b:0.5},{rh:'E4',b:0.5},{rh:'D4',b:0.5},
         {rh:'E4',lh:['G2','D3'],b:0.5},{rh:'F#4',b:0.5},{rh:'A4',b:1},
         {rh:'B4',lh:['A2','E3'],b:0.5},{rh:'A4',b:0.5},{rh:'F#4',b:0.5},{rh:'E4',b:0.5},
@@ -1189,8 +1131,6 @@
         {rh:'A4',lh:['B2','F#3'],b:0.5},{rh:'F#4',b:0.5},{rh:'E4',b:0.5},{rh:'D4',b:0.5},
         {rh:'E4',lh:['G2','D3'],b:0.5},{rh:'F#4',b:0.5},{rh:'A4',b:0.5},{rh:'B4',b:0.5},
         {rh:'A4',lh:['A2','E3'],b:0.5},{rh:'F#4',b:0.5},{rh:'E4',b:0.5},{rh:'D4',b:0.5},{rh:'D4',lh:['D2','A2','D3'],b:2},
-
-        // 2. A'파트 변주 선율
         {rh:'A4',lh:['D2','A2'],b:0.5},{rh:'F#4',b:0.5},{rh:'E4',b:0.5},{rh:'D4',b:0.5},
         {rh:'E4',lh:['G2','D3'],b:0.5},{rh:'F#4',b:0.5},{rh:'A4',b:1},
         {rh:'B4',lh:['A2','E3'],b:0.5},{rh:'A4',b:0.5},{rh:'F#4',b:0.5},{rh:'E4',b:0.5},
@@ -1198,8 +1138,6 @@
         {rh:'D4',lh:['B2','F#3'],b:0.5},{rh:'E4',b:0.5},{rh:'F#4',b:0.5},{rh:'A4',b:0.5},
         {rh:'B4',lh:['G2','D3'],b:0.5},{rh:'D5',b:0.5},{rh:'E5',b:0.5},{rh:'D5',b:0.5},
         {rh:'B4',lh:['A2','E3'],b:0.5},{rh:'A4',b:0.5},{rh:'F#4',b:0.5},{rh:'E4',b:0.5},{rh:'D4',lh:['D2','A2','D3'],b:2},
-
-        // 3. B파트 원곡 후렴구
         {rh:['D4','B4'],lh:['G2','D3','G3'],b:1},{rh:'A4',b:0.5},{rh:'B4',b:0.5},
         {rh:['E4','C#5'],lh:['A2','E3','A3'],b:1},{rh:'B4',b:0.5},{rh:'A4',b:0.5},
         {rh:['D4','F#4'],lh:['F#2','C#3','F#3'],b:1},{rh:'A4',b:0.5},{rh:'B4',b:0.5},
@@ -1207,8 +1145,6 @@
         {rh:['D4','G4'],lh:['G2','D3','G3'],b:0.5},{rh:'A4',b:0.5},{rh:'B4',b:0.5},{rh:'D5',b:0.5},
         {rh:['E4','E5'],lh:['A2','E3','A3'],b:1},{rh:'D5',b:0.5},{rh:'C#5',b:0.5},
         {rh:['F#4','D5'],lh:['D2','A2','D3'],b:2},
-
-        // 4. B'파트 옥타브 클라이맥스
         {rh:['G4','D5'],lh:['G2','D3','G3'],b:1},{rh:'C#5',b:0.5},{rh:'D5',b:0.5},
         {rh:['A4','E5'],lh:['A2','E3','A3'],b:1},{rh:'D5',b:0.5},{rh:'C#5',b:0.5},
         {rh:['D4','A4'],lh:['F#2','C#3','F#3'],b:1},{rh:'B4',b:0.5},{rh:'D5',b:0.5},
@@ -1234,7 +1170,6 @@
         {rh:'Bb3',b:0.5},{rh:'C4',b:0.5},{rh:'D4',lh:['Eb2','Bb2','Eb3'],b:1},{rh:'Eb4',b:0.5},{rh:'D4',b:0.5},{rh:'C4',b:0.5},
         {rh:'Bb3',lh:['F2','C3','F3'],b:1.5},{rh:'Bb3',b:0.5},{rh:'C4',b:0.5},{rh:'D4',lh:['G2','D3','G3'],b:1},
         {rh:'G4',b:0.5},{rh:'F4',b:0.5},{rh:'D4',b:0.5},{rh:'C4',lh:['F2','C3','F3'],b:1.5},{rh:'Bb3',b:1},
-        // 옥타브 재현
         {rh:'Bb4',b:0.5},{rh:'F5',b:0.5},{rh:'Bb5',b:0.5},{rh:'C6',b:0.5},{rh:['D5','D6'],lh:['Eb2','Bb2','Eb3'],b:1.5},{rh:['C5','C6'],b:0.5},
         {rh:['Bb4','Bb5'],lh:['F2','C3','F3'],b:1.5},{rh:['A4','A5'],b:0.5},{rh:['D4','F4','Bb4'],lh:['Bb1','F2','Bb2'],b:4}
       ]
@@ -1273,12 +1208,10 @@
         {rh:'E4',b:0.5},{rh:'E5',b:0.5},{rh:'D#5',b:0.5},{rh:'E5',b:0.5},{rh:'D#5',b:0.5},{rh:'E5',b:0.5},{rh:'B4',b:0.5},{rh:'D5',b:0.5},{rh:'C5',b:0.5},{rh:'A4',lh:['A2','E3','A3'],b:1.5},
         {rh:'C4',b:0.5},{rh:'E4',b:0.5},{rh:'A4',b:0.5},{rh:'B4',lh:['E2','E3','G#3'],b:1.5},
         {rh:'E4',b:0.5},{rh:'C5',b:0.5},{rh:'B4',b:0.5},{rh:'A4',lh:['A2','E3','A3'],b:2},
-        // B파트 F장조
         {rh:'B4',b:0.5},{rh:'C5',b:0.5},{rh:'D5',b:0.5},{rh:'E5',lh:['C3','G3','C4'],b:1.5},
         {rh:'G4',b:0.5},{rh:'F5',b:0.5},{rh:'E5',b:0.5},{rh:'D5',lh:['G2','D3','G3'],b:1.5},
         {rh:'F4',b:0.5},{rh:'E5',b:0.5},{rh:'D5',b:0.5},{rh:'C5',lh:['A2','E3','A3'],b:1.5},
         {rh:'E4',b:0.5},{rh:'D5',b:0.5},{rh:'C5',b:0.5},{rh:'B4',lh:['E2','E3','G#3'],b:1.5},
-        // A파트 재현
         {rh:'E5',b:0.5},{rh:'D#5',b:0.5},{rh:'E5',b:0.5},{rh:'D#5',b:0.5},{rh:'E5',b:0.5},{rh:'B4',b:0.5},{rh:'D5',b:0.5},{rh:'C5',b:0.5},{rh:'A4',lh:['A2','E3','A3'],b:1.5},
         {rh:'C4',b:0.5},{rh:'E4',b:0.5},{rh:'A4',b:0.5},{rh:'B4',lh:['E2','E3','G#3'],b:1.5},
         {rh:'E4',b:0.5},{rh:'C5',b:0.5},{rh:'B4',b:0.5},{rh:['C4','E4','A4'],lh:['A1','E2','A2'],b:4}
@@ -1499,7 +1432,6 @@
     const rawNotes = songData[selectedLength] || songData.full;
     baseSpeed = songData.speed;
 
-    // 절대 박자 시간(secPerBeat)과 낙하 픽셀(pxPerBeat)의 완벽한 1:1 비례 배치
     const secPerBeat = 60 / songData.bpm;
     const pxPerBeat = baseSpeed * secPerBeat;
     const startAnchorY = -160;
@@ -1515,7 +1447,6 @@
         group.items.forEach(ev => {
           const exactBeatPx = ev.b * pxPerBeat;
           const isHold = ev.b >= 1.5;
-          // 8분음표(0.5박) 연속 연타 시에도 타일이 서로 겹치거나 밀리지 않도록 정확한 비율 높이 적용
           const tapHeight = Math.max(56, Math.min(110, Math.round(exactBeatPx * 0.88)));
           const tileHeight = isHold ? Math.max(120, Math.round(exactBeatPx * 0.92)) : tapHeight;
           const holdDurationSec = isHold ? (ev.b * secPerBeat) : 0;
@@ -1845,25 +1776,62 @@
     }
   });
 
-  let activePointers = new Map();
-  canvas.addEventListener('pointerdown', (e) => {
+  // 마우스 클릭 & 모바일 터치 통합 처리
+  let activeTouches = new Map();
+  let isMouseDown = false;
+  let mouseLane = -1;
+
+  function getLaneFromClientX(clientX) {
     const cfg = MODE_CONFIGS[selectedKeyMode];
     const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
+    const x = clientX - rect.left;
     const lane = Math.floor(x / (rect.width / cfg.lanes));
-    if (lane >= 0 && lane < cfg.lanes) {
-      activePointers.set(e.pointerId, lane);
+    return (lane >= 0 && lane < cfg.lanes) ? lane : -1;
+  }
+
+  canvas.addEventListener('mousedown', (e) => {
+    if (e.button !== 0) return;
+    const lane = getLaneFromClientX(e.clientX);
+    if (lane !== -1) {
+      isMouseDown = true;
+      mouseLane = lane;
       keyPressed[lane] = true;
       handleLaneDown(lane);
     }
   });
 
-  window.addEventListener('pointerup', (e) => {
-    if (activePointers.has(e.pointerId)) {
-      const lane = activePointers.get(e.pointerId);
-      activePointers.delete(e.pointerId);
-      keyPressed[lane] = false;
-      handleLaneUp(lane);
+  window.addEventListener('mouseup', (e) => {
+    if (e.button !== 0 || !isMouseDown) return;
+    isMouseDown = false;
+    if (mouseLane !== -1) {
+      keyPressed[mouseLane] = false;
+      handleLaneUp(mouseLane);
+      mouseLane = -1;
+    }
+  });
+
+  canvas.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    for (let i = 0; i < e.changedTouches.length; i++) {
+      const touch = e.changedTouches[i];
+      const lane = getLaneFromClientX(touch.clientX);
+      if (lane !== -1) {
+        activeTouches.set(touch.identifier, lane);
+        keyPressed[lane] = true;
+        handleLaneDown(lane);
+      }
+    }
+  }, { passive: false });
+
+  window.addEventListener('touchend', (e) => {
+    for (let i = 0; i < e.changedTouches.length; i++) {
+      const touch = e.changedTouches[i];
+      if (activeTouches.has(touch.identifier)) {
+        const lane = activeTouches.get(touch.identifier);
+        activeTouches.delete(touch.identifier);
+        keyPressed[lane] = false;
+        handleLaneUp(lane);
+      }
     }
   });
 
